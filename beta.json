@@ -1,41 +1,41 @@
 {
   "kind": "channel",
   "channel": "beta",
-  "version": "0.9.0-beta.1",
-  "build": "59d0f9ded77a",
-  "made": 1798837008,
-  "released": 1798837015,
-  "issued": 1798837015,
-  "notes": "https://github.com/homesm/zeesm/releases/tag/v0.9.0-beta.1",
+  "version": "0.9.0-beta.2",
+  "build": "9e975abd82f1",
+  "made": 1798845335,
+  "released": 1798845343,
+  "issued": 1798845343,
+  "notes": "https://github.com/homesm/zeesm/releases/tag/v0.9.0-beta.2",
   "files": [
     {
       "platform": "aarch64-linux-musl",
-      "url": "https://github.com/homesm/zeesm/releases/download/v0.9.0-beta.1/zeesm-0.9.0-beta.1-aarch64-linux-musl.tar.zst",
-      "sha512": "dc62facc3aeb0f4935509d4fce88e2dd062963668691b9a9797857fe4ece0ad16cef361b21ce623622fcc052cc777c386f1a84e2051317a647d1effedcc9d6e3",
-      "size": 14656635
+      "url": "https://github.com/homesm/zeesm/releases/download/v0.9.0-beta.2/zeesm-0.9.0-beta.2-aarch64-linux-musl.tar.zst",
+      "sha512": "9a793e44bb26bbb6bc9945edfce953a40f0aa76020b7c3d701c84e59d265820c75725c51c18b8b28b6c38a29f0c3d15ef8a2535cfd27a869e73d89e978eb6c30",
+      "size": 14681710
     },
     {
       "platform": "armv7-linux-musl",
-      "url": "https://github.com/homesm/zeesm/releases/download/v0.9.0-beta.1/zeesm-0.9.0-beta.1-armv7-linux-musl.tar.zst",
-      "sha512": "83c382f50d8049c891af741a8b99b14fed63b0599b2dc841c96d464c61e0faa674a658fb0d894258a32d5dad42e4501119a267ff7d3afcbb7c4e77e2df68c358",
-      "size": 15744155
+      "url": "https://github.com/homesm/zeesm/releases/download/v0.9.0-beta.2/zeesm-0.9.0-beta.2-armv7-linux-musl.tar.zst",
+      "sha512": "59f07fae79157b10442d278b65640ae94648672cfc4471ee25039994f4bb4675a29b25c61fd5ac9ace36a7da6a307146e354561780e34bd3731798555ddc16d2",
+      "size": 15741811
     },
     {
       "platform": "smhub-riscv64-linux-musl",
-      "url": "https://github.com/homesm/zeesm/releases/download/v0.9.0-beta.1/zeesm-0.9.0-beta.1-smhub-riscv64-linux-musl.tar.zst",
-      "sha512": "248e2b9dc9849598c961ff7a0a5dbe2a75a418abdb09446edb720bb5c5fd903cc78a0d76f9acb5e2e585841387184f549b1b9609b566ba677638821484eb1d11",
-      "size": 16199768
+      "url": "https://github.com/homesm/zeesm/releases/download/v0.9.0-beta.2/zeesm-0.9.0-beta.2-smhub-riscv64-linux-musl.tar.zst",
+      "sha512": "1bc4271b0f1101d95af8f225ec561ad430da60f51090095eae054cbb7f43cc26c0f03ffca6878fc37393752d893ff7e504a095f36db18b3445fcf34e37b01b33",
+      "size": 16197267
     },
     {
       "platform": "x86_64-linux-musl",
-      "url": "https://github.com/homesm/zeesm/releases/download/v0.9.0-beta.1/zeesm-0.9.0-beta.1-x86_64-linux-musl.tar.zst",
-      "sha512": "3f740079c79bbd6228ad119935c427c8418b9d7793d293a323c9a11a2b32bb37ede0162f8d1c0c8fbafdb1d31a73036332873edf8b789f627c2eb3b7729f84db",
-      "size": 15522540
+      "url": "https://github.com/homesm/zeesm/releases/download/v0.9.0-beta.2/zeesm-0.9.0-beta.2-x86_64-linux-musl.tar.zst",
+      "sha512": "8284c5a5f00fcb2a10fc84d14fc25cbabe8c7bec2f66d038a643a3b097a77b8bdf8636cc9d50ce238abc489a693dd77b3c5c911ec55494cf95d7efb87cbed3f0",
+      "size": 15523617
     },
     {
       "platform": "x86_64-windows",
-      "url": "https://github.com/homesm/zeesm/releases/download/v0.9.0-beta.1/zeesm-0.9.0-beta.1-x86_64-windows.exe",
-      "sha512": "096c6520f7600a2d5acf0ec99a56719bf5d2f243668a2050b955566e79c8b1a97852fcfd99f863dad4105d171dcbd5b9d5ba87c9a2872911d07249f57af330e7",
+      "url": "https://github.com/homesm/zeesm/releases/download/v0.9.0-beta.2/zeesm-0.9.0-beta.2-x86_64-windows.exe",
+      "sha512": "f3a4ddcfb0bdbe8b6a28f8fba9e36206597a23e5cd2eefd880ae564a526d43647b73e3d0009e45a3bfad9090f8c46eaafc3f3f2421c9692857232623753f4d80",
       "size": 49307648
     }
   ]
