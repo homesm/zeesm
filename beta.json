@@ -1,0 +1,42 @@
+{
+  "kind": "channel",
+  "channel": "beta",
+  "version": "0.9.0-beta.1",
+  "build": "59d0f9ded77a",
+  "made": 1798837008,
+  "released": 1798837015,
+  "issued": 1798837015,
+  "notes": "https://github.com/homesm/zeesm/releases/tag/v0.9.0-beta.1",
+  "files": [
+    {
+      "platform": "aarch64-linux-musl",
+      "url": "https://github.com/homesm/zeesm/releases/download/v0.9.0-beta.1/zeesm-0.9.0-beta.1-aarch64-linux-musl.tar.zst",
+      "sha512": "dc62facc3aeb0f4935509d4fce88e2dd062963668691b9a9797857fe4ece0ad16cef361b21ce623622fcc052cc777c386f1a84e2051317a647d1effedcc9d6e3",
+      "size": 14656635
+    },
+    {
+      "platform": "armv7-linux-musl",
+      "url": "https://github.com/homesm/zeesm/releases/download/v0.9.0-beta.1/zeesm-0.9.0-beta.1-armv7-linux-musl.tar.zst",
+      "sha512": "83c382f50d8049c891af741a8b99b14fed63b0599b2dc841c96d464c61e0faa674a658fb0d894258a32d5dad42e4501119a267ff7d3afcbb7c4e77e2df68c358",
+      "size": 15744155
+    },
+    {
+      "platform": "smhub-riscv64-linux-musl",
+      "url": "https://github.com/homesm/zeesm/releases/download/v0.9.0-beta.1/zeesm-0.9.0-beta.1-smhub-riscv64-linux-musl.tar.zst",
+      "sha512": "248e2b9dc9849598c961ff7a0a5dbe2a75a418abdb09446edb720bb5c5fd903cc78a0d76f9acb5e2e585841387184f549b1b9609b566ba677638821484eb1d11",
+      "size": 16199768
+    },
+    {
+      "platform": "x86_64-linux-musl",
+      "url": "https://github.com/homesm/zeesm/releases/download/v0.9.0-beta.1/zeesm-0.9.0-beta.1-x86_64-linux-musl.tar.zst",
+      "sha512": "3f740079c79bbd6228ad119935c427c8418b9d7793d293a323c9a11a2b32bb37ede0162f8d1c0c8fbafdb1d31a73036332873edf8b789f627c2eb3b7729f84db",
+      "size": 15522540
+    },
+    {
+      "platform": "x86_64-windows",
+      "url": "https://github.com/homesm/zeesm/releases/download/v0.9.0-beta.1/zeesm-0.9.0-beta.1-x86_64-windows.exe",
+      "sha512": "096c6520f7600a2d5acf0ec99a56719bf5d2f243668a2050b955566e79c8b1a97852fcfd99f863dad4105d171dcbd5b9d5ba87c9a2872911d07249f57af330e7",
+      "size": 49307648
+    }
+  ]
+}
