@@ -1,0 +1,18 @@
+/target/
+# The HomeSM module's programs (docs/homesm-module.md#builds).
+/out/
+/work/
+/ui/node_modules/
+/ui/dist/
+/ui/test-results/
+/ui/playwright-report/
+/artifacts/
+*.log
+.env
+.env.*
+!.env.example
+.DS_Store
+/dist/
+/vendor/*/Cargo.lock
+/tests/fixtures/oidc-issuer/node_modules/
+.codex

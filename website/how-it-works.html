@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How zeesm works</title>
+<meta name="description" content="Simple diagrams of how zeesm works: the big picture, memory use, several networks, the backup coordinator, ZigbeeHostStack, Zigbee 4.0 keys and Zigbee channels.">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add("js")</script>
+<script src="script.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="index.html" aria-label="zeesm home">z<span>ee</span>sm</a>
+  <nav class="site-nav" aria-label="Site">
+    <a href="index.html">Home</a>
+    <a href="features.html">Features</a>
+    <a href="how-it-works.html" aria-current="page">How it works</a>
+  </nav>
+</div></header>
+
+<main id="main">
+<div class="page-intro"><div class="wrap">
+  <p class="eyebrow">How it works</p>
+  <h1>zeesm, in pictures</h1>
+  <p class="lead">You don't need to know any of this to use zeesm. But if you're curious how the pieces fit together, here it is, one picture at a time.</p>
+</div></div>
+<nav class="toc-bar" aria-label="On this page"><div class="wrap toc">
+    <a href="#big-picture">The big picture</a>
+    <a href="#memory">Memory</a>
+    <a href="#networks">Several networks</a>
+    <a href="#backup">Backup coordinator</a>
+    <a href="#host-stack">ZigbeeHostStack</a>
+    <a href="#zigbee-4">Zigbee 4.0 keys</a>
+    <a href="#channels">Channels</a>
+</div></nav>
+
+<section class="tight" id="big-picture"><div class="wrap">
+  <div class="section-head">
+    <h2>The big picture</h2>
+    <p>Your Zigbee devices talk by radio to a <b>coordinator</b>: a USB stick, a network box or a small board with a Zigbee radio. The coordinator connects to zeesm. zeesm keeps track of every device, knows what each one can do, keeps backups, and lets your apps see and control everything.</p>
+  </div>
+  <figure class="diagram">
+    <img src="img/diagram-overview.svg" width="960" height="440" alt="Diagram: Zigbee devices talk by radio to coordinators; coordinators connect to zeesm; zeesm serves the web app, Home Assistant, MQTT tools, AI assistants and your scripts.">
+    <figcaption>Devices, coordinators, zeesm and your apps.</figcaption>
+  </figure>
+</div></section>
+
+<section class="alt" id="memory"><div class="wrap">
+  <div class="section-head">
+    <h2>How much memory zeesm needs</h2>
+    <p>Memory is what a small board runs out of first, so we measure it at three sizes: 50, 200 and 1,000 devices.</p>
+  </div>
+  <div class="grid memory">
+    <figure class="diagram chart">
+      <svg viewBox="0 0 720 220" role="img" aria-labelledby="mem-title mem-desc">
+        <title id="mem-title">zeesm memory use by number of devices</title>
+        <desc id="mem-desc">50 devices: 32.5 MiB. 200 devices: 36.6 MiB. 1,000 devices: 59.1 MiB.</desc>
+        <g>
+          <line class="axis" x1="130" y1="20" x2="130" y2="180"/>
+          <line class="axis" x1="290" y1="20" x2="290" y2="180" stroke-dasharray="3 5"/>
+          <line class="axis" x1="450" y1="20" x2="450" y2="180" stroke-dasharray="3 5"/>
+          <line class="axis" x1="610" y1="20" x2="610" y2="180" stroke-dasharray="3 5"/>
+          <text class="label" x="130" y="202" text-anchor="middle">0</text>
+          <text class="label" x="290" y="202" text-anchor="middle">20</text>
+          <text class="label" x="450" y="202" text-anchor="middle">40</text>
+          <text class="label" x="610" y="202" text-anchor="middle">60 MiB</text>
+        </g>
+        <g>
+          <text class="label" x="118" y="52" text-anchor="end">50 devices</text>
+          <path class="bar" d="M130 32 h256 a4 4 0 0 1 4 4 v24 a4 4 0 0 1 -4 4 h-256 z"><title>50 devices: 32.5 MiB</title></path>
+          <text class="value" x="400" y="52">32.5 MiB</text>
+          <text class="label" x="118" y="102" text-anchor="end">200 devices</text>
+          <path class="bar" d="M130 82 h288.8 a4 4 0 0 1 4 4 v24 a4 4 0 0 1 -4 4 h-288.8 z"><title>200 devices: 36.6 MiB</title></path>
+          <text class="value" x="432.8" y="102">36.6 MiB</text>
+          <text class="label" x="118" y="152" text-anchor="end">1,000 devices</text>
+          <path class="bar" d="M130 132 h468.8 a4 4 0 0 1 4 4 v24 a4 4 0 0 1 -4 4 h-468.8 z"><title>1,000 devices: 59.1 MiB</title></path>
+          <text class="value" x="612.8" y="152">59.1 MiB</text>
+        </g>
+      </svg>
+      <figcaption>Memory in use while devices report. One MiB is about 1.05 MB.</figcaption>
+    </figure>
+    <div>
+      <h3>How we measured</h3>
+      <p>We ran the release build of zeesm on a PC, with our coordinator emulator acting as 50, 200 or 1,000 devices that each report twelve values. Only zeesm's API was on: no web app, MQTT or AI connection.</p>
+      <p>Each size got a 5-second warm-up, 30 seconds of device reports and a 1-second burst of commands. The figure is the middle (median) value from the 30 seconds. We ran each size once. From setup to teardown the three runs took 36.5, 36.7 and 39.1 seconds, 112.3 seconds in total; building the program beforehand took 928 seconds.</p>
+      <div class="table-wrap">
+        <table class="data">
+          <thead><tr><th>Devices</th><th>Memory</th><th>Run took</th></tr></thead>
+          <tbody>
+            <tr><td>50</td><td>32.5 MiB</td><td>36.5 s</td></tr>
+            <tr><td>200</td><td>36.6 MiB</td><td>36.7 s</td></tr>
+            <tr><td>1,000</td><td>59.1 MiB</td><td>39.1 s</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note" style="margin-top:12px">Our own gateway, with two real networks on an SLZB-Ultima3, showed 30&nbsp;MiB on its Diagnostics screen after running for 5 hours and 40 minutes.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="networks"><div class="wrap">
+  <div class="section-head">
+    <h2>Several networks in one zeesm</h2>
+    <p>Each coordinator runs its own Zigbee network, on its own channel, with its own devices. zeesm runs them all at the same time and keeps them apart: stopping, backing up or changing one network leaves the others alone. That helps in a large house, in several buildings, or when you want to keep a test network next to your real one.</p>
+  </div>
+  <figure class="diagram">
+    <img src="img/diagram-networks.svg" width="960" height="420" alt="Diagram: one zeesm connected to three coordinators, each with its own network and channel: ground floor on 15, first floor on 20, garage on 25." loading="lazy">
+    <figcaption>Three networks, three channels, one zeesm.</figcaption>
+  </figure>
+</div></section>
+
+<section class="alt" id="backup"><div class="wrap">
+  <div class="section-head">
+    <h2>How the backup coordinator takes over</h2>
+    <p>zeesm keeps a snapshot of the coordinator's network: its identity, keys and devices. If the main coordinator stops answering, zeesm first tries to reconnect for the time you chose. If that fails, it writes the snapshot onto the backup coordinator and the same network carries on there. When the main coordinator answers again, zeesm keeps it quiet until you move the network back.</p>
+  </div>
+  <figure class="diagram">
+    <img src="img/diagram-backup.svg" width="960" height="360" alt="Diagram in four steps: normal operation, main coordinator stops answering, backup takes over from the latest snapshot, move back when ready." loading="lazy">
+    <figcaption>Four steps from a failed coordinator back to normal.</figcaption>
+  </figure>
+  <div class="demo" data-backup-demo>
+    <p class="demo-title"><span class="tag soft">Try it</span> A sped-up takeover</p>
+    <div class="stage">
+      <div class="devices" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="air row1" data-part="air1"></div>
+      <div class="air row2" data-part="air2"></div>
+      <div class="coord main" data-part="main"><span class="led"></span><strong>Main coordinator</strong><small>Running the network</small></div>
+      <div class="coord backup" data-part="backup"><span class="led"></span><strong>Backup coordinator</strong><small>Waiting, ready to step in</small></div>
+      <div class="wire row1" data-part="wire1"></div>
+      <div class="wire row2" data-part="wire2"></div>
+      <div class="zeesm">zeesm</div>
+    </div>
+    <div class="timer" data-part="timer" aria-hidden="true"><span></span></div>
+    <p class="demo-status" data-part="status" aria-live="polite">Everything normal. The network runs on the main coordinator, and zeesm keeps snapshots of it.</p>
+    <div class="demo-actions">
+      <button class="button primary" type="button" data-action="fail">Unplug the main coordinator</button>
+      <button class="button" type="button" data-action="return" disabled>Plug it back in</button>
+      <button class="button" type="button" data-action="back" disabled>Move back</button>
+      <button class="button" type="button" data-action="reset">Start again</button>
+    </div>
+    <p class="note" style="margin:14px 0 0">In zeesm you choose how long it keeps reconnecting before the backup steps in, for example 10 minutes. Here it takes a few seconds.</p>
+  </div>
+</div></section>
+
+<section id="host-stack"><div class="wrap">
+  <div class="section-head">
+    <h2>ZigbeeHostStack: where the Zigbee work happens</h2>
+    <p>A Zigbee network needs a "network stack": the part that forms the network, admits devices, routes messages and handles security. Usually it lives in the coordinator's firmware, and you wait for new firmware to get new features. With ZigbeeHostStack, zeesm runs the network stack itself, and the radio only sends and receives.</p>
+  </div>
+  <figure class="diagram">
+    <img src="img/diagram-host-stack.svg" width="960" height="380" alt="Diagram comparing a usual coordinator, with the network stack in firmware, and ZigbeeHostStack, with the network stack in zeesm." loading="lazy">
+    <figcaption>The same network, with the work done in a different place.</figcaption>
+  </figure>
+</div></section>
+
+<section class="alt" id="zigbee-4"><div class="wrap">
+  <div class="section-head">
+    <h2>Zigbee 4.0 keys</h2>
+    <p>Every Zigbee device needs a key to join the network safely. In Zigbee 3.0 most devices start from the same well-known key. Zigbee 4.0 lets each device agree a fresh key of its own with the network. zeesm shows which networks and devices use Zigbee 4.0 and takes these keys into account when it makes snapshots and backups.</p>
+  </div>
+  <figure class="diagram">
+    <img src="img/diagram-zigbee4.svg" width="960" height="330" alt="Diagram: in Zigbee 3.0 a new device starts from a shared well-known key; in Zigbee 4.0 the device and network agree a fresh key of their own." loading="lazy">
+    <figcaption>One shared starting key, or a key of its own.</figcaption>
+  </figure>
+</div></section>
+
+<section id="channels"><div class="wrap">
+  <div class="section-head">
+    <h2>Why some Zigbee channels are quieter</h2>
+    <p>Zigbee and Wi-Fi share the same 2.4&nbsp;GHz radio band. Most Wi-Fi uses channel 1, 6 or 11, and each of those is wide enough to cover four Zigbee channels. Zigbee channels 15, 20, 25 and 26 sit between or beyond them, so they are often quieter. Your neighbours' Wi-Fi may be different, which is why the channel analyzer measures the real noise around your coordinator. On our own gateway, for example, a scan found channel 17 the quietest.</p>
+  </div>
+  <figure class="diagram" data-channel-explorer>
+    <div class="chan-wrap"><img src="img/diagram-channels.svg" width="960" height="340" alt="Diagram of the 2.4 GHz band: Wi-Fi channels 1, 6 and 11 overlap Zigbee channels 11 to 14, 16 to 19 and 21 to 24; channels 15, 20, 25 and 26 fall between them." loading="lazy"><span class="chan-marker" aria-hidden="true"></span></div>
+    <div class="channels" role="group" aria-label="Pick a Zigbee channel"><button type="button" data-channel="11" aria-pressed="false">11</button><button type="button" data-channel="12" aria-pressed="false">12</button><button type="button" data-channel="13" aria-pressed="false">13</button><button type="button" data-channel="14" aria-pressed="false">14</button><button type="button" data-channel="15" aria-pressed="false" class="quiet">15</button><button type="button" data-channel="16" aria-pressed="false">16</button><button type="button" data-channel="17" aria-pressed="false">17</button><button type="button" data-channel="18" aria-pressed="false">18</button><button type="button" data-channel="19" aria-pressed="false">19</button><button type="button" data-channel="20" aria-pressed="false" class="quiet">20</button><button type="button" data-channel="21" aria-pressed="false">21</button><button type="button" data-channel="22" aria-pressed="false">22</button><button type="button" data-channel="23" aria-pressed="false">23</button><button type="button" data-channel="24" aria-pressed="false">24</button><button type="button" data-channel="25" aria-pressed="false" class="quiet">25</button><button type="button" data-channel="26" aria-pressed="false" class="quiet">26</button></div>
+    <p class="chan-out" aria-live="polite">Pick a channel to see where it sits.</p>
+    <figcaption>Drawn from the standard channel frequencies, not from a measurement.</figcaption>
+  </figure>
+</div></section>
+
+<section class="tight"><div class="wrap">
+  <div class="callout">
+    <div><h2>See every feature</h2><p>What each zeesm feature does, with screenshots.</p></div>
+    <a class="button primary" href="features.html">All features</a>
+  </div>
+</div></section>
+</main>
+
+<footer class="site-footer"><div class="wrap">
+  <div><a class="brand" href="index.html">z<span>ee</span>sm</a><p>Zigbee system manager. Open source under the GPL-3.0 license.</p></div>
+  <div><p>Screenshots: zeesm 0.1.0 on our gateway with an SMLIGHT SLZB-Ultima3, 7 October 2026. Network and radio addresses are hidden.</p></div>
+</div></footer>
+</body>
+</html>

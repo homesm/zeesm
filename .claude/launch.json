@@ -1,0 +1,8 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {"name": "ui-mock", "runtimeExecutable": "npm", "runtimeArgs": ["--prefix", "ui", "run", "dev:mock"], "port": 5174},
+    {"name": "ui-mock-docker", "runtimeExecutable": "docker", "runtimeArgs": ["run", "--rm", "--name", "zeesm-ui-mock", "--label", "zeesm.ephemeral=1", "-p", "127.0.0.1:5174:5174", "-v", "./:/buildsrc", "-v", "zeesm-ui-linux-deps:/buildsrc/ui/node_modules", "-w", "/buildsrc/ui", "zeesm-dev:local", "npx", "vite", "--mode", "mock", "--port", "5174", "--host", "0.0.0.0", "--strictPort"], "port": 5174},
+    {"name": "ui-mock-docker-5180", "runtimeExecutable": "docker", "runtimeArgs": ["run", "--rm", "--name", "zeesm-ui-mock-5180", "--label", "zeesm.ephemeral=1", "-p", "127.0.0.1:5180:5180", "-v", "./:/buildsrc", "-v", "zeesm-ui-linux-deps:/buildsrc/ui/node_modules", "-w", "/buildsrc/ui", "zeesm-dev:local", "npx", "vite", "--mode", "mock", "--port", "5180", "--host", "0.0.0.0", "--strictPort"], "port": 5180, "autoPort": false}
+  ]
+}

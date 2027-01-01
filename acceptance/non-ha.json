@@ -1,0 +1,1506 @@
+{
+  "schema_version": 1,
+  "target": 9.5,
+  "scope": "All product requirements except Home Assistant integration and its validation",
+  "acceptance_reached": false,
+  "rules": [
+    "Every required functional behavior must have an implementation and reproducible evidence.",
+    "Missing mandatory functionality prevents acceptance regardless of passing test count.",
+    "RAM acceptance requires the least reasonably achievable use for the complete workload, supported by representative measurements, dominant-allocation review, reasonable reductions and justified tradeoffs; no fixed daemon, connector or helper RSS threshold establishes success or ends optimization.",
+    "CPU acceptance requires the least reasonably achievable use for the complete workload, supported by representative measurements, execution-profile review, reasonable reductions and justified tradeoffs; no fixed utilization or wakeup threshold establishes success or ends optimization.",
+    "Measure and review RAM and CPU at 50, 200 and 1000 devices after significant functionality/dependency changes, at least weekly during active development and before release/acceptance. Retain comparable raw evidence, review dominant allocations/execution paths, implement reasonable reductions or justify tradeoffs, and record unexecuted coverage as pending. Historical 250-device results retain their original workload; operating capacity limits are separate.",
+    "Investigate continuing unexplained memory growth and reproducible regressions. Operational queue/cache byte limits remain safeguards, not desired usage levels.",
+    "Investigate unexplained CPU growth, busy loops, wakeup storms and reproducible regressions. Operational concurrency, scheduling and rate limits remain safeguards, not desired usage levels.",
+    "Measurements must use the stated workload and satisfy the other documented performance criteria; simpler fixtures are not substitutes.",
+    "Emulator, physical hardware and deployment evidence are recorded separately.",
+    "Unknown or unexecuted checks remain unverified; no score is inferred from test counts.",
+    "Home Assistant remains part of the product specification but is excluded from this acceptance pass."
+  ],
+  "areas": [
+    {
+      "id": "core",
+      "spec": "docs/architecture.md",
+      "status": "incomplete",
+      "remaining": [
+        "complete storage recovery and physical power-loss matrix",
+        "complete transport/global byte-budget verification and fair background/wakeup scheduling"
+      ],
+      "implemented": [
+        "out-of-band admission stop and ten-second process shutdown deadline",
+        "durable queued cancellation and bounded in-flight drain without replay",
+        "coordinator pairing closure on four native protocols and acknowledged SQLite close",
+        "16 outstanding commands per physical device across endpoints and management fan-out",
+        "512 KiB per-radio command budget with conservative owned-allocation accounting",
+        "versioned database identity, startup integrity and stored-record consistency checks",
+        "real ENOSPC and pinned-WAL pressure recovery with durable uncertainty and no replay",
+        "shared application request queue has conservative owned-allocation byte admission, retained through processing and caller cancellation",
+        "decoded coordinator queues isolate network budgets and reserve capacity for terminal outcomes",
+        "bounded raw emulator input, incremental inventory pages and explicit input-loss recovery without actuation replay",
+        "physical-device round-robin with endpoint FIFO and ordered network-wide management barriers",
+        "128 admitted radio operations per network across queued, cached and in-flight work",
+        "immutable capability definitions share storage across device records, deserialization and checkpoints through a bounded weak index",
+        "replay history conservatively accounts for owned heap and queue capacity, with explicit gaps after byte-budget eviction",
+        "coalesced observation checkpoints use bounded CBOR rows without full-inventory rewrites; atomic folding, migration, crash recovery and real ENOSPC retry verified",
+        "native WebSocket snapshots freeze bounded encoded pages in a shared byte pool; quota failure, mutation consistency and abandoned delivery release verified",
+        "four networks with 200 twelve-property devices each isolate overlapping IEEE addresses, commands, coordinator outages and durable retries across restart",
+        "live-report scope checks resolve current resource ownership directly; replay binary search skips prior sequences, preserving removal, scoped access and revocation semantics",
+        "REST pagination and native WebSocket snapshots share encoded-byte quotas; early count admission, partial-allocation release, command responsiveness and abandonment expiry verified",
+        "completed operation bodies stay in SQLite behind compact metadata and indexed principal/request lookup; bounded history reads preserve evidence, scoped retries, snapshot pagination, restart and explicit storage failure",
+        "REST/native WebSocket snapshots and MQTT publication ownership share one retained-byte pool across networks; both-profile saturation/release and 250-device daemon/emulator/broker pagination/control/recovery under MQTT 3.1.1 and 5 verified",
+        "schema-3 durable artifact metadata, count/byte quotas, expiry, interrupted-upload cleanup and additive migration; reservations follow cancelled file I/O and real ENOSPC recovery is verified",
+        "startup prepares enabled local API/UI/MQTT inputs before storage/radio activation; failed preparation preserves history and closes owned listeners, regular-file readers reject Unix FIFOs without blocking, disabled references remain unread, and stored-device counts prevent an unsafe profile reduction",
+        "shared socket wrapper forwards supported vectored writes and enforces five seconds without write progress below HTTP/TLS buffers; timer ownership exists only while a write blocks; MCP response owners also retain a five-second deadline",
+        "Catalog installation records migrate additively after validation; pending installations and installed generations share artifact storage quotas. Bounded on-demand/startup recovery removes pending files before uncharging them and refuses unsafe filesystem parents.",
+        "Schema-7 bounded catalog selection record migrates additively after record validation; active/prior generations and cleanup intentions are checked before radio startup. Pending deletion remains charged until synchronized removal and transactional completion.",
+        "Schema-9 bounded private formation records, additive migration, digest/ownership/receipt validation and protected unresolved operations; creation intent cannot be confused with verified recovery checkpoints."
+      ]
+    },
+    {
+      "id": "radio-lifecycle",
+      "spec": "docs/network-management.md",
+      "status": "incomplete",
+      "remaining": [
+        "per-network work bounds (device and work limits within the gateway's runtime limits) as an option group; the web UI's network editor still edits whole entries for administrators only",
+        "physical validation of native recovery: the EmberZNet counter bound, deCONZ and ESPZB backup and restore (XBee has none by decision)",
+        "physical sleepy-device timing over a whole passive window (25 h) and a sleepy device routing through a router (needs one paired again); a physical router availability ping timing out (the adapter's Router Reconnect makes the router announce its leave, and no other non-destructive way exists)",
+        "EmberZNet, deCONZ, XBee and ESPZB sessions still track a known device undescribed while they interview it again after its announcement or first frame; commands in that window fail with the transient device_not_ready instead of using the stored description, as the Z-Stack session now does",
+        "rejoin reports on deCONZ, XBee, Z-Stack and EmberZNet firmware, and MQTT rejoin events against a live broker",
+        "physical channel-change validation",
+        "ESPZB OTA, firmware-reported APS payload maximum and the independent zeesm physical firmware matrix (no ESP radio is available)",
+        "ESPZB/Ember sustained-load resource and allocation/execution profiling; protocol presence does not establish measured efficiency.",
+        "physical EmberZNet validation of the ASH timer and its 16 s bound, nRdy, reserved control bits, reject condition and reset codes, of EZSP overflow and invalidCommand handling, the unicast address policy and its confirmation window (audit probes 1, 4, 5 and 6 are reproduced on the emulator only; the test radio runs RCP firmware), and of the blank NCP's NOT_JOINED answer at EZSP 14+; the many-to-one routing decision, which needs a measurement on a larger physical mesh",
+        "physical validation of the Z-Stack MT link fixes that did not arise on the SLZB-Ultima3 on 2026-10-15: mid-frame attach and resynchronization (no framing error occurred), RPC errors, buffer-shortage retries (none occurred in two bursts of 12 bulb operations) and lost input under a report burst"
+      ],
+      "implemented": [
+        "reviewed network leave on four native backends",
+        "durable local deletion and recovery",
+        "explicit device re-interview",
+        "Fixed-size current-attach capability evidence and safe diagnostic codes across all native backends and emulator; firmware-reported payload bounds remain distinct from unknown bounds. Clear evidence on disconnect/startup/input loss/mismatch, recheck identity on recovery, retain saved identities and suppress duplicate identity-rejection persistence. Native/API/browser recovery coverage passes.",
+        "Independent network.start/stop/restart with scoped authority, revision/idempotency, bounded drain, queued cancellation, durable uncertainty, worker-generation isolation and startup progress. Configurable autostart defaults true, changes live without changing current session, and stopped networks initialize no radio worker. API/MQTT/MCP/browser and emulator failure coverage; final strict/resource checks recorded separately.",
+        "Typed configuration.network.set reuses durable shared activation, globally authorized preflight and current revision. Add networks and edit stopped serial/TCP/TLS/driver settings without restarting neighbors; preserve existing browser/WebSocket/MCP/MQTT consumers. Optional lazy editor and emulator/browser/failure tests pass.",
+        "separate logical network and physical coordinator registry, exclusive assignments and disconnected spares",
+        "shared atomic assignment-set review/save, existing inline configuration compatibility and stopped-only connection edits",
+        "explicit bounded native/emulated neighbor scans, saved timestamped partial maps and stale-session handling",
+        "Ember backend name and radio-ember feature reuse the native modern EZSP/ASH engine; explicit-name daemon control plus 32 shared EZSP/Ember daemon cases pass.",
+        "Native ESPZB 1.x bounded Rust framing/link and shared APS device processing; independent pinned NCP simulator verifies attach, two interviews, control, reporting, topology, loss/corruption and restarts; six wire/link unit cases pass.",
+        "Explicit ESPZB blank-coordinator network.create with durable private plan, occupied-radio rejection, independent identity/key readback, pending-autostart isolation, credential-revocation checks and atomic original/retry reconciliation; simulator evidence only.",
+        "Automatic stopped-source emulator checkpoint capture on Stop/Restart and graceful shutdown, shared bounded executor, current authority/revision checks, private atomic retention and explicit failure outcomes. Configuration restarts retain eligible checkpoints under both active and candidate limits; native restorable captures remain unavailable.",
+        "Persisted network transmit-power policy, stopped-only edits, post-identity Ember/ESPZB readback, separate requested/observed values and terminal setting failures; fixture coverage across six Ember versions and independent ESPZB simulator.",
+        "Ember/EZSP stopped-session snapshots on the existing management/storage workers; native companion retained without archive encryption, but native restoration remains disabled pending verified counters.",
+        "Ember/EZSP Start, autostart and network.recover inspect the replacement radio without initializing networking and restore blank radios from the measured-bound checkpoint; the default restore_blank policy reconciles interrupted restores before attaching. Emulator evidence only.",
+        "device availability: active/passive timeouts, bounded operation-free pings, an offline state that stays controllable and returns online on any frame",
+        "network channel change with five Mgmt_NWK_Update_req broadcasts, coordinator readback and durable channel/outcome commit on the emulator and Ember/EZSP; Networks screen review flow",
+        "per-network log levels applied live to every backend task, required expiry for debug/trace, 200 verbose events per second per network, network editor control",
+        "ZNP channel change: five MgmtNWKUpdateReq broadcasts, coordinator move and channel readback with fixture follow/refuse/ignore evidence",
+        "deCONZ channel change: NWK broadcasts, channel-mask and update-ID parameter writes, network state cycle and parameter readback with fixture evidence",
+        "XBee and ESPZB channel change (explicit-address broadcast with scan-channel restriction; NCP EXT_CHANNEL_CHANGE) with fixture and independent-simulator evidence",
+        "Per-network settings record (GET /api/v1/networks/{id}/settings, WebSocket network.settings.get, MCP network_settings, MQTT network/settings) with each option's value, default, limits, driver availability, how a change applies and the action that changes it; network.settings.set changes name, autostart, recovery, reconnection, transmit power and log level with network.manage on that network through the configuration executor, also over MQTT network/settings/set; transmit power is refused on running networks and drivers without it. HTTP, MQTT 5 and MCP tests with a network-scoped credential.",
+        "Network creation on ZNP (Z-Stack 3), EmberZNet, deCONZ, XBee, ESPZB and the host stack with the per-backend limits documented in the specification.",
+        "Rejoins: every driver reports a known device's announcement at its address or a new one; EmberZNet, Z-Stack and the host stack report trust-center secured and Trust Center rejoins; devices are online at once, the last rejoin is kept with the signal, resource.rejoined is streamed and mapped to MQTT device_announce/device_joined, and a device that left and announces at its old address gets its join interview from the gateway. ESPZB leave notifications mark devices as left. EZSP, host-stack and ESPZB emulator/simulator tests and a physical host-stack router leave and return.",
+        "Per-device availability settings (tracked, timeout 60-604,800 s, ping) through device.availability.set, MQTT device/options availability, MCP describe_device and the device page; the signal record reports the rule each device follows. Emulator, MQTT and browser tests; a physical router override was exercised on the host stack.",
+        "Network security state: key sequence, outgoing NWK counter or the host stack's durable bound, EmberZNet APS counter and hashed trust-center link key, devices with their own link key from the latest checkpoint or snapshot, and the trust-center policy EmberZNet and host-stack sessions set; never key material. EZSP, host-stack and browser tests.",
+        "The Z-Stack session gives a device the gateway has described its stored description as soon as it admits it, from an announcement or its first frame, and keeps it while it interviews the device again, and its address recovery never places a device over another tracked device's address, so a command admitted once the device is heard finds it described; a command for a device the session cannot address or describe yet fails with the transient device_not_ready (emulator E2E a_taken_over_device_answers_commands_as_soon_as_it_is_heard; the Zigbee2MQTT folder takeover test no longer fails)",
+        "Dropped verbose log events counted per network with the latest drop time in the runtime summary (also MCP and MQTT runtime) and the logs API (network_dropped), shown in Diagnostics Runtime and Logs.",
+        "ESPZB: pseudo-terminal serial and mutual TLS transports, explicit interview, groups, reporting readback, last-hop reception, reported leaves, a join back and a leave to rejoin against the independent simulator.",
+        "A host-stack network whose record the host does not hold reports blank_radio with creation and archive restore at Start and at startup, stays stopped without retrying and is created without a Stop; RCP-emulator E2E.",
+        "deCONZ and ESPZB native backup and restore of their network parameters with readback, Stop taking their radios off the air and Start resuming an offline deCONZ network; emulator and pinned-simulator evidence only.",
+        "EmberZNet ASH link per UG101: t_rx_ack from 1.6 s within 0.4-3.2 s averaged over first transmissions and doubled per timeout, four timeouts with the send's deadline bounding only the start (a sent frame unacknowledged at most 16 s), NAKs resent at once without using them, one NAK per reject condition, re-ACK only of the previous frame's retransmission, nRdy accepted and counted, ACK/NAK with the reserved bit discarded as invalid and counted without ending the link (both counts in the runtime summary's serial_link, the Diagnostics view and the diagnostic scan), XON/XOFF inside escapes, double escapes damaged, idle flags and wake-up bytes outside every bound, RST resent after 3.2 s, reset and error codes in the link error, the transport split first with a 256-byte buffer on the read half from the reset on, compile-time CRC and randomization tables and stack-encoded control frames; EZSP silence window counted from ASH's acknowledgement (never ended sooner by the caller's deadline), invalidCommand while a command is pending failing that command at once whatever its sequence while the link stays up, overflow counted, logged and reported as a coordinator_input_lost gap while the link stays up, the reserved callback type refused; unicasts addressed from the gateway's own mapping with lookupEui64ByNodeId as a conflict check skipped for a minute after the NCP confirmed the mapping (lookup answer, trust-center join or rejoin report, announcement, EZSP 14+ sender EUI64; cleared by a contradicting frame, a leave report or a changed mapping), trust-center join and rejoin reports in the mapping, delivery reports matched on frame identity, many-to-one route requests ignored, address table 16 and trust-center cache 2; NOT_JOINED (0x0017) as a blank NCP's networkInit answer at EZSP 14+; Green Power broadcasts leaving the frame observer through a bounded queue on EmberZNet, Z-Stack and the host stack. Golden-vector, scripted-NCP (through Link::send and the EZSP link) and daemon/emulator E2E evidence (unknown and taken-over addresses, lookups saved at EZSP 13 and 19, nRdy and reserved-bit counts, an overflowed response) and browser E2E of the counts.",
+        "Start, Restart and daemon autostart never start a copy the network moved away from: the start inspection compares the network's latest checkpoint (radio type, and the registered radio for radios that hold their network themselves) and reports such a copy as blank_radio with outdated_copy and the move offer, writing nothing; emulator E2E in both directions between the host stack and Z-Stack (see backup-migration)",
+        "Z-Stack MT link per the audit fixes: chunked reads into one 512-byte buffer per link with resynchronization one byte on at a start byte that begins no valid frame (length over 250, reserved type, checksum mismatch), framing errors counted and logged, more than 1,024 bytes without a valid frame ending the link, requests checked and encoded once; an RPC error while a request is pending failing that request with its code and echo whatever the echo, the link staying up; a response for another command or with none pending still ending the link; only AREQ frames to subscribers; the soft reset waiting on the open link at most 30 s for SYS_RESET_IND (restarts of 8.75 s and 11.3 s measured on the CC2674P10) and reopening only a closed transport (no fixed pause), a SYS_RESET_IND before a link's first response taken as the boot; a lagging frame observer reporting a coordinator_input_lost gap and reading on, and a full interview queue deferring and counting the device until it is heard again on Z-Stack and EmberZNet. Golden-vector, scripted-coordinator and emulator evidence (mid-frame attach, an announcement storm over an interview queue of two, a 300-report burst during an address lookup on the daemon, resets on one connection with --full-host-protocol).",
+        "A Z-Stack radio erased with the clear-state startup option pending (by zeesm, an earlier build or another application) takes the network's coordinator address: STARTUP_OPTION 0 is written before EXTADDR, so the address survives the reset that checks it, while zeesm's erase leaves the option pending for the formation that follows; the ZNP emulator models the startup options measured on the CC2674P10 in both host-protocol modes (0x02 clears again at every reset and returns EXTADDR to the factory address until a formation clears it, 0x01 cleared at the reset, an EXTADDR write answered at once). Emulator E2E of the bench sequence host stack → Z-Stack → host stack → Z-Stack holding an older copy under the network's address; physical repetition pending",
+        "Z-Stack MT link on hardware (SLZB-Ultima3 CC2674P10, Z-Stack 3.x.0 build 20260310, 2026-10-15): the radio reports SYS version product 1 and takes eight AF requests in flight; the move onto it while it held an older copy (erase, then the coordinator address) completed, with its soft resets answered on the open connection; two bursts of 12 bulb operations succeeded with no buffer retry, framing error, unexpected restart, dropped frame or deferred interview; Mgmt_Lqi pages and Simple_Desc responses were matched; a daemon restart reattached in 5.7 s"
+      ]
+    },
+    {
+      "id": "devices",
+      "spec": "docs/device-compatibility.md",
+      "status": "incomplete",
+      "remaining": [
+        "phase B and C, reactive power, AC frequency, DC and metering tier readings as friendly scaled properties (reachable as generic attributes, unscaled), remaining command-heavy clusters as friendly actions, physical validation of friendly families",
+        "smart energy clusters absent from the generated definitions and WWAH",
+        "remaining Aqara/vendor behaviors needing custom code (actions, structured attributes); manufacturer settings with custom conversion code (fzConvert, scale functions) or camelCase upstream names (43 skipped settings)",
+        "remaining device-specific Tuya converters (datapoints skipped by the import (counted by converter name in zcl/tuya_devices.json): one-device local converters such as schedules, countdowns, timers and values that depend on the device's other state or its manufacturer name, entries without a name or converter, the ZWT198 two-part schedule, the cycle schedule, TV02 schedule writes, holiday windows; a tuyaBase option that holds for some fingerprints of a definition only, the ZTH05Z); Tuya alarm-set records are published as top-level MQTT keys where Zigbee2MQTT nests them under alarm_set_N",
+        "remaining event families and manufacturer event mappings (IKEA remote binding for firmware before 2.3.075, the remote's Basic version read answer, PARASOLL, Slacky-DIY presses with configured reporting and the FreePad keypads, TERNCY WS01/WS07 presses, the MLI-404011 colour temperature direction, the SiHAS DIO-300Z input, Heiman doorbell presses, which upstream deduplicates by the report's sequence number) and physical remote validation",
+        "converters the remaining 448 partly supported or unsupported definitions (417 partial, 31 unsupported) need, among them: one-device Tuya converters written as code (12 definitions listed as inline: timers, values that depend on the device's other state or manufacturer name, a weekly schedule composite), vendor thermostat families (Namron 11, Eurotronic host flags 4, two Sinopé devices), TERNCY WS01/WS07 switch configuration (one write needs source endpoint 110 on every native backend), Shelly RPC setup and Wi-Fi setup (it carries a Wi-Fi password and is not offered), SONOFF device-specific helpers (fault codes, irrigation plans, TRV schedules, stepper sequences), legacy Tuya covers, thermostats and lights (6 covers with a 3 s running timer, inversion and command values by manufacturer name and an options composite; 5 WZ5 lights with colour written as text from the observed state; 2 thermostats), the Tuya TS030F cover options (read in hundredths, written in tenths of another value), the IKEA remotes' configure binding for old firmware (group 901), and the Slacky-DIY FreePad keypads, whose components exceed the 32-component profile bound",
+        "Smart Energy profile clusters require certificate key establishment, which is not implemented",
+        "physical validation of any device, including the KAJPLATS manufacturer name and colour temperature reporting (the test bulb was switched off during this batch) and the KAJPLATS interview with the two Basic identity reads on Z-Stack and the host stack (attempted on the host stack on 2026-10-15 at 21:50 UTC with main 6ec29f60: the bulb, last heard at 21:04, was switched off and did not acknowledge delivery)"
+      ],
+      "implemented": [
+        "bounded typed feature facts from native endpoint interviews",
+        "Color Control capability and physical-range discovery on all four backends",
+        "XY, hue/saturation and physical-range-limited color temperature with independent native wire fixtures",
+        "typed color reports, active mode, sentinels, reporting readback and durable quantized command expectations",
+        "Shared standard On/Off and Level Control command events, output-only endpoint matching, finite validated profile mappings, distinct cursor identities, scoped live/replay delivery and coordinator-loss events; independent native fixtures cover all four backends.",
+        "Bounded native On/Off and Level Control Default Responses after shared interpretation, including error statuses, manufacturer/direction/sequence headers, broadcast/group suppression and receipt/transport deadlines.",
+        "automatic setup plans: coordinator bindings and reporting applied after interview through shared operations, one per network, bounded retries and a durable per-device outcome",
+        "Generic typed capabilities for 127 generated standard ZCL clusters (herdsman MIT definitions): unclaimed exposed input clusters become components; shared zcl.read/zcl.write/zcl.command with admission validation and typed wire encoding on every backend; decoded reports; daemon/emulator E2E",
+        "Friendly capability table for 54 standard clusters (IAS zone with automatic enrollment, lock, cover, thermostat, fan, measurements, concentrations, metering, electrical) with friendly actions, multi-property bitmap decoding, MQTT/Z2M projection, device screen controls, read/write/command/wait setup steps; daemon/emulator and browser E2E on a sampled device",
+        "Shared Tuya datapoint handler (reports, time sync, writes, queries) with 473 imported device definitions (1,091 fingerprints, 4,575 declarative datapoints, unverified); MQTT and device screen projection; E2E on a seeded random sample of four devices and browser E2E",
+        "Structured Tuya datapoint families: thermostat schedule days (read/write), packed phase readings, UTF-16 text and fault flags (Tuya import now 476 definitions, 4,900 datapoints)",
+        "Tuya properties reported by several datapoints (curtain target and current position, one action per scene button) with writes through the first upstream entry, and lookup fallbacks for unlisted device values (Tuya import now 476 definitions, 4,947 datapoints, 697 skipped); unit tests and daemon/emulator E2E",
+        "Shared manufacturer-attribute handler (custom clusters and manufacturer codes, typed reads and writes, status bitmaps, decimal precision, definition-configured reporting with readback) with 180 imported definitions from 23 vendors, including hand-transcribed SONOFF, Sunricher, Legrand and Heiman helpers; daemon/emulator E2E per family",
+        "Aqara/Xiaomi model table (183 models, 203 Zigbee IDs) with model-scoped heartbeat and 0xFCC0 decoding, Multistate/On-Off button events, contact sensors, Analog Input power and settings-reset prevention; daemon/emulator E2E",
+        "IKEA remote arrows (manufacturer Scenes commands), IKEA level names, STYRBAR binding and trailing-On suppression, blind check-in setup; daemon/emulator E2E",
+        "Friendly IAS WD (warning, squawk, stop, max duration), IAS self-test and door lock PIN codes (never stored), auto-relock, volume and activity events across API, MQTT and UI; daemon/emulator, Mosquitto and browser E2E",
+        "Supported-device index of 4,509 herdsman-converters definitions (464 vendors) with definition-derived support levels counted strictly (only generic converters standard by name, vendor writers checked, definitions with skipped datapoints or settings partial, Tuya modern datapoint extends counted only through the datapoint import): 4,061 fully covered by definition (2,781 standard, 506 Tuya datapoints, 774 manufacturer), 417 partial, 31 unsupported, from 3,914 before the fourth 2026-10-14 batch, 3,811 before the third, 3,736 before the second and 3,447 for main under the same rules (3,593 under the earlier rules); lazily loaded searchable UI view; browser E2E",
+        "Tuya on/off and light settings as one transcription for 194 definitions (power-on behaviour and outage memory, switch type and mode, backlight and indicator modes, child lock, operation mode, countdown, per-endpoint inching records, curtain switch options, light brightness reading, minimum brightness, do not disturb and start-up colour as command settings), with manufacturer-name predicates evaluated per fingerprint and per-endpoint settings of multi-endpoint legacy definitions; legacy Tuya switch and water leak datapoint converters (18 definitions); Develco and frient primary versions, ORVIBO power-on behaviour, Hue motion sensor and wall switch module settings, helpers with a string or no parameter (Schneider indicator mode and switch actions); TS0726 scene buttons, SiHAS remotes, Hue wall switch module and smart button presses; held zero readings of TS011F plugs; unit tests and daemon/emulator E2E on a seeded sample",
+        "Metering and electrical readings scaled by the device's multiplier and divisor or the model's constants (herdsman with ZHA filling gaps, provenance recorded), read by setup before reporting is configured; battery percentages from voltage curves; bounded polling of plugs that do not report; daemon/emulator E2E",
+        "Device-specific presses: Tuya scene switches and knobs, IKEA motion, SOMRIG and SYMFONISK dots, SYMFONISK gen 2 volume and track buttons, BILRESA double presses, Hue dimmers and tap dial, Sengled, SONOFF ZBM5, Konke and Third Reality, Tuya TS0726 scenes, SiHAS and easyiot numbered presses, Hue wall switch modules and smart button, Slacky-DIY Multistate presses, with bounded repeat suppression; daemon/emulator E2E",
+        "IKEA STARKVIND air purifier (fan mode and state, fan speed, PM2.5 with air quality, filter age and replacement, LED, child lock; Home Assistant fan; cluster bound before reporting) and KAJPLATS bulbs shown as IKEA of Sweden; daemon/emulator and browser E2E",
+        "Per-endpoint manufacturer settings carry their upstream endpoint name in the API, MCP and device screen; the import resolves helpers called with endpoint names or a setting name, clusters named by constants, computed scales and spread or indexed lookups (500 definitions, 61 vendors, 617 fingerprints, 3,392 settings); manufacturer clusters with configured reporting are bound to the coordinator first",
+        "Colour lights bind Color Control and report colour temperature, XY and hue/saturation (10 s to 1 h); composed profiles take their newest part's version, so lights set up before gain the steps; binding quota three per device",
+        "Tuya breaker thresholds writable (one alarm per write at its record position with the observed pair; every known record of the alarm sets threshold_4 to threshold_8 with tenths, halves, RS-485 baud rate and data format), circuit breaker fault lists, TRV603 and TRV603-WZ day schedules (read/write) and TV02 day periods (read); 5,290 datapoints; unit tests and daemon/emulator E2E",
+        "Tuya converters written as code transcribed into table kinds (numbers with limits and steps, several properties per datapoint, bitmaps, byte fields, encoded text, actions, report-interval templates, the library's thermostat mode and preset maps): Tuya import 5,531 datapoints and 44 write aliases, 53 definitions with skipped converters (from 121); tuyaBase time pushes, announcement and interval queries and Basic binding for 60 definitions; unit tests and daemon/emulator E2E",
+        "TS110E dimmers: Tuya Move To Level or On first per definition, the 0xF000 level on the light's 0-254 scale, brightness limits, light or switch type and the countdown command; unit tests and daemon/emulator E2E",
+        "SONOFF detached relays (bitmap with the other outlets as observed) and eWeLink inching (flag, time and mode written together); Zigbee2MQTT's inching_control_set composite over MQTT for SONOFF channels and Tuya switches; daemon/emulator and Mosquitto E2E",
+        "Scene presses written into Basic 0x4005 (Müller Licht tint remotes, Paul Neuhaus Q-REMOTE, Paulmann 500.67, Sunricher ZG2858A) and DNCKAT key presses beside their relay state; unit and daemon/emulator E2E",
+        "Legacy Tuya datapoint converters transcribed by hand (29 converters, 51 definitions, per manufacturer-name group where a converter reads by name) and Tuya modern datapoint extends imported from their literal arguments (12 definitions; extends sharing a datapoint read as one reader with write aliases): Tuya import 558 definitions, 5,829 datapoints, 66 write aliases; unit tests and daemon/emulator E2E",
+        "Write-only manufacturer settings (never read, no report decoded, write access; 38 settings on 88 table entries), device-file settings transcribed by hand (BITUO total powers, NodOn impulse mode, window covering switch type and IR holder offset, PushOk pulse counters, SmartThings accelerometers, Keen Home pressure, CTM, Heiman radar indicator, Tuya motion sensor sensitivity and keep time, Centralite humidity, Datek and TI router), Yandex settings set by their cluster command and read from their attribute, and Lytko per-endpoint thermostat and display settings: manufacturer import 848 entries, 106 vendors, 4,548 attributes; unit tests and daemon/emulator E2E",
+        "Further device-specific presses: SONOFF SNZB-01 and Develco SBTZB-110 On/Off presses, Konke scene recalls, the Lidl FB20-002 Tuya On, BTicino K4003C Binary Input presses and ORVIBO/LivingWise raw cluster 0x0017 presses; ORVIBO covers reporting through Analog Output; unit tests and daemon/emulator E2E",
+        "Replies to device frames (Default Responses, Poll Control check-in responses, OTA, IAS, Tuya time and gateway status, Time and Keep Alive reads) leave through a bounded reply queue per session on EmberZNet, Z-Stack, deCONZ, XBee, ESPZB and the host stack (16 queued, at most 4 in flight, one task): the observer never waits for a reply, a reply takes its device's turn within its deadline (behind the device's exchange in flight and never while Touchlink holds every slot; Z-Stack replies take the air lock Touchlink holds alone), a failed, timed-out or turnless reply is counted and logged and keeps the link, a full queue drops and counts; lost input while a link stays up is a coordinator_input_lost gap. Daemon/emulator E2E with a non-acknowledging sleepy device under a 100-report flood on all six backends (ESPZB on the pinned simulator); unit tests of a reply held during a Touchlink pause and of a reply waiting for its device's exchange without deadlock.",
+        "Standard properties a manufacturer table reads its own way (Stelpro, Stello and Sinopé heating from demand, Stelpro eco mode, Acova system modes written by the standard action) and table entries decoded beside the capability that owns their attribute; Sinopé settings (off and disabled values, LED colours, the displayed clock), Schneider heaters, BITUO phase energy scaled by the meter's factors, device-file settings of 44 further definitions; Tuya thermostats whose system mode combines a power and a mode datapoint (one observed value per device), their schedule triples, and further Tuya converters written as code; presses reported as attribute values or sent as vendor commands (STREDA, JetHome, ptvo, LeTV, SONOFF, Schneider, Gewiss, Candeo, Telink, J.XUAN, Linxura, zunzunbee, IMOU, Sinopé, Legrand, Shelly, Heiman, Siglis, ADEO, TERNCY); the reversed IAS warning byte of Develco and frient sirens; Yandex switches interviewed again at every announcement; unit tests and daemon/emulator E2E per family",
+        "Z-Stack device exchanges: AF data requests bounded per session from AF_DATA_REQUEST to AF_DATA_CONFIRM or the deadline at the product's limit (8 on Z-Stack 3.x.0, SYS version product 1, which the SLZB-Ultima3 reports; 2 on earlier products), shared by commands, interviews, device setup, replies, availability reads and Green Power broadcasts; ZMemError and ZBufferFull answers resent after 40 ms doubling to 320 ms within the request's deadline and reported when they persist; ZDO responses matched on the Simple_Desc_rsp endpoint and the Mgmt_Lqi/Rtg/Bind start index; bind and unbind requests other than a 16-byte group or 23-byte IEEE destination refused. Scripted-coordinator unit tests and daemon/emulator E2E (--buffer-full 2: discovery, reads and commands succeed).",
+        "Basic identity read in two requests whose largest answers fit one unfragmented frame (80 bytes of ZCL assumed): manufacturer and model (at most 77 bytes), then software build, application version and date code (at most 50); a request left unanswered or refused is repeated one attribute at a time until one fails or the interview's deadline passes; manufacturer and model required (join interview incomplete, explicit interview failed without them), versions optional and left unknown; shared by join and explicit interviews on every native backend. ZNP emulator model of a device that does not fragment (--frame-room), KAJPLATS-like and maximum-length identity strings, unanswered version reads and a Basic read audit; daemon/emulator E2E of the join and explicit interview, the one-attribute repetition and unanswered versions; unit test of the answer bounds",
+        "Power-on behavior (On/Off StartUpOnOff) on switches and lights whose interview found the attribute: `zeesm.power_on` beside the switch, `switch.power_on.set`, read with the values and after each write, Zigbee2MQTT's `power_on_behavior` over MQTT and a Home Assistant config select; set and read back on an IKEA KAJPLATS"
+      ]
+    },
+    {
+      "id": "profiles",
+      "spec": "docs/profile-format.md",
+      "status": "incomplete",
+      "remaining": [
+        "schema fields for remaining setup and handler contracts",
+        "remaining compiled-catalog string table",
+        "complete manufacturer/profile coverage and physical-device validation"
+      ],
+      "implemented": [
+        "endpoint-scoped wire-type and masked-attribute predicates with conservative unknown handling",
+        "immutable prepared plans share identical rules through a bounded weak index; independent scaling, mapping references, release and assignment/restart verified",
+        "bounded indexed CBOR records with integrity validation, index-only retention, blocking-worker lazy loads and shared active-plan/catalog quotas; corruption, atomic file replacement, assignment/restart and quota release verified",
+        "published Draft 2020-12 schema compiled into source validation without runtime schema compilation, cache or retrieval; two compiler/daemon/emulator E2E cases, all 13 built-in profiles and 57 independent schema boundary cases verified",
+        "bounded distribution manifest and complete profile/source/notice attribution checked by catalog-verify; indexed catalog format, record integrity, archive paths/member hashes and decompression bounds verified before any activation",
+        "Shared catalog.install and bounded installed-generation listing: configured package list, owned profile artifact, one pass that hashes and unpacks into a private generation, shared disk quotas and atomic generation/operation completion. Daemon/emulator tests cover permissions, deadline/revocation, a changed list, quotas, schema migration, corrupt records, unsafe recovery parents, interrupted installation and failed completion cleanup. Installation does not itself select the generation.",
+        "Bounded retained-member integrity, provenance and private-tree checks preserve the verified lazy catalog handle across pathname replacement. Trusted manifest ownership and fresh authority are caller obligations.",
+        "Managed catalog.activate and catalog.rollback atomically select current/prior generations, definitions, assignments and sparse component identity exceptions. Ten new daemon/emulator scenarios cover fresh exact-target authority, corruption/permission/deadline rejection, failed commitment, offline restart, original-file deletion, protected collection/recovery and aliases preserving group identities across repeated renames and rollback.",
+        "setup schema with validated bind and report steps; standard profiles 1.1.0 declare their plans",
+        "catalog selection crash recovery: a selection running at startup ends failed with catalog_selection_interrupted; crashes after the rollback reservation, the saved original, plan preparation and the commit, a rollback before and after its commit and an installation after publication each recover one consistent outcome on the emulator"
+      ]
+    },
+    {
+      "id": "management",
+      "spec": "docs/network-management.md",
+      "status": "incomplete",
+      "remaining": [
+        "reconciliation, removal cleanup and device-stored hue/saturation and color temperature scenes on physical devices: on 2026-10-13 the KAJPLATS bulb and the SLZB-06P10 router were off the air and the router did not return after two Router Reconnects",
+        "on hardware: a reconciliation repair (on 2026-10-14 the answering KAJPLATS matched all five records, so nothing was reapplied), colour-temperature recall from a device scene on a bulb that keeps ColorTemperatureMireds (the KAJPLATS keeps only XY and recalls on/off and level), and a reset light rejoining at the coordinator",
+        "direct control by a remote that really binds, on hardware (the SNZB-01P sends only to the coordinator)"
+      ],
+      "implemented": [
+        "typed host scenes for on/off, level, XY, hue/saturation and color temperature",
+        "shared physical limits, quantized expectations and native typed readback",
+        "per-target partial outcomes, durable retries and browser scene editing",
+        "combined on/off, level and XY device-scene entries with endpoint-aware cleanup and strict readback",
+        "device-stored hue/saturation and color temperature scenes in the 13-byte ZCL7 Color Control set on every native backend, with View Scene readback of every requested value and recall verified by the typed values and color mode (emulator evidence, 2026-10-13)",
+        "narrow device/group rename actions use network-management permission, current revisions and atomic local commits; stable identities and group membership evidence survive rename, failure rollback and restart",
+        "automatic reconciliation: device.reconcile checks a device's group memberships, bindings and stored scenes against the records, changes only what differs and reads it back; the gateway runs it after a known device's join or return interview, after a readback finds drift and after a restart for records left waiting, one automatic operation per network, three attempts per reason, never on a timer; records show confirmed, drifted, reapplying or failed (emulator, EmberZNet emulator and browser evidence, 2026-10-13)",
+        "dependent-record cleanup: a removed device that answers is asked at once to erase its memberships, scenes and bindings; what it cannot erase is kept as left on the device, blocks nothing and still serves a replacement or a restore; bindings other devices hold towards it are erased there; a direct-control group made for it is removed when unused; group.remove with detach unbinds the bindings to the group and removes its device scenes; an unfinished scene removal keeps nothing to store (emulator and browser evidence, 2026-10-13)",
+        "device replacement and direct control tests run: replacement unit, E2E and browser workflow, direct-control unit, E2E and browser workflow (2026-10-13)",
+        "device scenes are stored with Add Scene, Enhanced Add Scene for a device that does not implement Add Scene, and only for a device that implements neither by setting the light and Store Scene, with stored_with and light_changed in each target's outcome and the change stated in the web UI; the readback requires each requested value at its ZCL position, accepting a device that adds sets of its own or keeps only the XY of a colour temperature (host-stack RCP emulator and browser evidence, 2026-10-14)",
+        "device.reconcile reads memberships, the binding table and stored scenes before changing anything, changes groups first, sends the device one request at a time and ends at the first request the device leaves unanswered, with the rest unknown and unsent; entries on endpoints without the Groups or Scenes cluster fail without a request; a refused binding table read leaves bindings unknown; the check never sets a light (host-stack RCP emulator evidence, 2026-10-14)",
+        "host-stack repair of a reset device: a known device that associates again, at the coordinator or through a router, is reported as joined anew and interviewed as a join at its old address, so its automatic setup (reporting, setup binding) and reconciliation (group, scene) put back what the reset erased (RCP emulator evidence, 2026-10-14)"
+      ]
+    },
+    {
+      "id": "ota",
+      "spec": "docs/network-management.md",
+      "status": "incomplete",
+      "remaining": [
+        "a physical transfer with apply and version confirmation, RF timing on real radios and sleepy devices behind real parents: on the SLZB-Ultima3 host-stack network no device had a newer image in an official vendor index (the KAJPLATS bulb has no Zigbee OTA client, the SNZB-02P runs SONOFF's newest build, the SNZB-01P and Aqara T1 have no vendor index) and the sleeping devices did not answer the 10-second identity read; on Z-Stack an SNZB-02P did not ask for a same-version image during 20 minutes of minute-cadence Image Notify (2026-10-14); Image Notify after the device's frames and fast polling at check-in are covered on the emulators only, and the SNZB-02P transfer is to be repeated with them",
+        "Image Page requests and Legrand 64-byte blocks on physical devices",
+        "zigpy-ota and local firmware directories with physical devices: the sources are covered on the emulators and with zigpy-ota's published files read on 2026-10-14; no device has been updated from either"
+      ],
+      "implemented": [
+        "binary image staging and transfer integrity",
+        "device.ota.update: blocking-pool validation of OTA header, sub-element tiling, upgrade image, hardware range, destination, staged length and SHA-256; artifact pinned for the job",
+        "one device-driven transfer per network: Query Next Image, Image Block and Upgrade End answered with cluster-specific replies reusing the device sequence; positioned reads of the validated bytes; five 48-byte blocks per second with WAIT_FOR_DATA; 40-byte blocks for Insta and dresden elektronik and 64-byte blocks for Legrand (herdsman and zigpy references)",
+        "Image Page requests: the first block as the reply, the rest of the page (at most 1,024 bytes, one page in flight) through the radio queue under the request's sequence at least 200 ms apart; emulator E2E with a client that requires whole pages",
+        "manufacturer, image type, hardware and version policy checked against the device query; equal versions and downgrades refused unless allow_downgrade",
+        "Image Notify through the ordinary radio queue, repeated while the device has not asked; idle gateway answers queries with no image available",
+        "success requires the restarted device to report the new file version, then submits an ordinary re-interview; failed apply, device rejection, deadline and Stop are reported with the stage reached; a later request resumes a matching image",
+        "API, generic MCP, opt-in MQTT device/ota_update/update and the device Firmware update screen; emulator and native Ember (EZSP 13/19) E2E plus browser workflow",
+        "wire-fixture E2E of the shared OTA reply path on Z-Stack, deCONZ, XBee, ESPZB (pinned simulator with an independently written client) and the host stack's RCP emulator, with device rejection on Z-Stack, deCONZ and XBee (2026-10-13)",
+        "update checks against configured indexes and verified index installs (device.ota.check, network.ota.check, device.ota.update with check_id): emulator E2E, MQTT broker E2E and browser workflows run and passing on 2026-10-13",
+        "source formats and trust policies: IKEA DIRIGERA index with only IKEA's pinned root certificate trusted, images from IKEA's own location, SHA3-256 and excluded image types 8704/8710; SONOFF list from SONOFF's location, offered only with a SHA-512 of the same image from another configured source; LEDVANCE API with SHA-256 and size; community format with SHA-512 and size; [ota].image_hosts allowlist for every image download and redirect; the four live indexes read through the daemon on 2026-10-13",
+        "scheduled updates: device.ota.schedule/unschedule with a 5-minute to 4-hour window within 30 days, kept in the inventory across restarts and saved networks, started under the scheduler's grants with the window's end as deadline, missed windows recorded as failed updates with their reason; GET /api/v1/ota-schedules, MCP firmware_schedules, MQTT device/ota_update/schedule and unschedule, device and network UI; E2E, MQTT broker E2E and browser workflow",
+        "physical checks on the SLZB-Ultima3 host-stack network with IKEA's, SONOFF's and the community index: honest per-device outcomes (no OTA client, device did not answer); nothing downloaded or installed",
+        "cancellation of a running transfer before the device applies the image, ABORT on the next block request, refusal after Upgrade End; Firmware update screen control",
+        "Inovelli's firmware lists (firmware.json, firmware-zha.json, firmware-zha-v2.json): read by model with decimal file versions within the 65,536-entry bound, manufacturer 0x122F only, images only from Inovelli's file server, inov.li and its GitHub firmware repository; the newest matching entry is the listing and is offered only with the size and SHA-512 a later configured source lists for the same image, which bound and verify Inovelli's bytes (unit tests on an excerpt of the published list, 2026-10-14)",
+        "Smart Energy OTA signatures recorded as a platform limit: their certificate authority keys are not public; images are pinned by digest and the device verifies its own",
+        "sleepy and lossy devices: Image Notify again after each silent minute, also mid-transfer; every OTA request answered also while the emulator transport runs a command; the outcome of a started transfer carries its account (bytes sent, block replies, repeated blocks, pages, waits, last request) and a deadline mid-transfer is unknown with the bytes sent",
+        "emulator E2E on 2026-10-14: a client polling every 250 ms that loses a fifth of its requests and replies and sleeps 2 s mid-transfer completes byte-exact; a client that stops hearing the gateway gives up after four tries and the operation ends unknown/transfer_interrupted after 240 of 462 bytes were sent; Image Pages with three in ten page blocks lost complete with requests repeated from the gap and WAIT_FOR_DATA; a sleepy sensor on the host stack's RCP emulator takes the image through the stack's indirect queue and asks again after its answer expired during a 9 s sleep",
+        "zigpy-ota release channels (stable, beta, dev): the channel file names the zigpy_v2 index, read only from zigpy-ota's release downloads, images only from its repository, size and SHA3-256 required, newest matching entry (the more specific of equal versions) as the listing, a digest borrowed from a later source for an entry without one; zigpy's index format and release-channel files at any other URL under the general policy; emulator E2E of a loopback channel whose index lists two versions installs the newer, SHA3-verified image (2026-10-14)",
+        "local firmware directories ([ota].local_directories, at most four): read only during a check, at most 256 entries, regular files matched by their own OTA header (manufacturer code, image type, file version, hardware range, destination) with header size and sub-element tiling checked, malformed/oversized/duplicate/unreadable files counted, missing, unreadable and crowded directories refused with typed reasons, offered images pinned by SHA-256 and an install refused with image_changed when the file changed; API, MCP, MQTT, settings form and firmware panels; unit tests, emulator E2E over the API and MCP, MQTT broker E2E and browser workflow (2026-10-14)",
+        "sleepy devices: Image Notify right after any frame heard from the update's device while the update waits for it (before its first request and after it restarted with the image) or the device asked for nothing for 10 s mid-transfer, at most once per 5 s per update, with the 60-s renotify as the fallback; Poll Control check-ins of that device answered at once by the radio session with fast polling for 30 s (at most the update's remaining time) while the update waits or transfers, every other check-in without; Fast Poll Stop to the device when the update ends while that fast polling may run; result.device_contact (last heard, last confirmed notify, notify counts, fast-poll answer and stop) on the API, MCP and the Firmware update panel with a plain explanation in all seven languages; notify evidence bounded to the first transmitted and first unconfirmed notify. Emulator E2E on EmberZNet, Z-Stack and the host stack with a sleepy client that misses the first notify and wakes every 14 s: transfers complete after its first report and check-ins get 120 quarter-seconds, Fast Poll Stop and then no fast polling; with the fix reverted all six tests fail (EmberZNet and Z-Stack end device_not_responding at the 90-s deadline; on the host stack, whose APS retransmissions keep the 60-s notify queued, the transfer starts only after 70 s and check-ins get no fast polling); browser workflow of the waiting panel (2026-10-15)"
+      ]
+    },
+    {
+      "id": "backup-migration",
+      "spec": "docs/network-management.md",
+      "status": "incomplete",
+      "remaining": [
+        "physical validation: the EmberZNet measured counter bound and power-loss timing, the corrected Z-Stack writer and its restore while the network's routers are on the air (fixed on the emulator; the physical finding of 2026-10-13 was made with the previous writer), Z-Stack 3.0.x restore, deCONZ and ESPZB backup and restore on ConBee/RaspBee and ESP32 firmware (whether written parameters survive power loss, and the APS counter of the trust-center link key, which neither protocol sets), the Z-Stack EXTADDR, EmberZNet restored-EUI64, deCONZ MAC and ESPZB long-address writes, backup imports, moves between radio types and an exchange of an adapter's two radios (the test bench chips are not reflashed, and workers had no hardware in this round)",
+        "Z-Stack capture within the 30-second Stop window over high-latency links (the follow-up capture saves it afterwards; over the SLZB-Ultima3's remote link on 2026-10-15 two stops took 30.7 and 32.9 s and missed the window, and their follow-up captures of 901 requests saved in about 31 s); daemon autostart gives a restore it decides on 120 s (validated on the emulator over a 300 ms-per-request link), a client-requested Start keeps its client's deadline, and no automatic restore has run over a physical high-latency link",
+        "whether Z-Stack firmware creates its NV tables before its first formation (the emulator models that it does; the writer's post-formation check for firmware that does not is not exercised); and the sequence of 2026-10-14 in which Start ran a host-stack record left from before a move, in both directions (host stack to Z-Stack and back, Z-Stack to host stack and back), which the emulators now refuse and move back",
+        "external identity mapping against running installations: no Home Assistant installation has been migrated from Zigbee2MQTT or ZHA (registry files in Home Assistant's format, emulators and Mosquitto only); Zigbee2MQTT entities of a second endpoint (named by its converters' endpoint names) and per-device homeassistant overrides are not mapped; ZHA voice assistant aliases, entity name changes and zha_event device automations do not carry over through MQTT discovery",
+        "a zeesm open-format export continued by running Zigbee2MQTT and ZHA installations on a physical radio: on the emulated radios zigpy-znp, zigpy with bellows and zigbee-herdsman's Z-Stack adapter restore every export and read it back, but no running installation has continued a network from one, endpoint registration and device traffic after such a restore are not exercised, and an ESPZB export has not been read or restored by them (the runs use the emulators, not the ESPZB simulator)",
+        "an administrator path to take a radio's copy as current when every retained checkpoint is known to be wrong: on 2026-10-15 the only retained checkpoints were captures of an older host-stack copy, written by the stale start the older-copy fix now refuses. They made the newest Z-Stack copy count as outdated, and captures of it were refused; the test bench was cleared by deleting those rows",
+        "physical validation of retries after a failed write: the counters a failed EmberZNet, deCONZ or ESPZB attempt used are recorded with the pinned intent and every retry, or a move that replaces it, starts above them (emulator tests for EmberZNet 8.0 and 19 and deCONZ, and the pinned ESPZB simulator with the launcher's readback-fault mode); no radio has repeated the sequence of 2026-10-17, and an attempt ended by a process exit or a lost link is covered by unit tests of the time rule only",
+        "leave-request refusal on EmberZNet networks: the driver never asks for it, and EmberZNet 8.0.2 drops it at a reset when a restore writes it",
+        "physical validation of routers kept without their address on a move onto the host stack: an EmberZNet checkpoint records addresses for its children only, and the host stack now holds such routers with their link keys until they are heard (emulator test a_router_emberznet_holds_without_its_address_works_after_a_move_onto_the_host_stack); no radio has repeated the EmberZNet to host stack move of 2026-10-18 since"
+      ],
+      "implemented": [
+        "moves onto the host stack keep devices the source recorded without a network address, with their link keys and counted against the device limit; each takes the address it is next heard from and is tracked like the network's other devices, and the review lists them in left_out.addresses_learned",
+        "private bounded backup-import staging; imports cannot be downloaded as exports",
+        "bounded age/Zstandard/TAR file encryption and verified manifest/member integrity without plaintext extraction",
+        "logical per-network CBOR snapshots preserve active/deleted identity and exclude host authority and transient observations",
+        "Open Coordinator Backup v1 record validation with private key ownership; valid format does not establish restore compatibility or counter freshness",
+        "optional persistent emulator security fixture: private exclusive state, crash-safe outgoing counter reservations and real TCP export/process-kill/restart coverage; not a physical restore guarantee",
+        "local private key generation and envelope inspection; process CLI and independent Go age interoperability verified",
+        "shared stopped-network encrypted emulator export through HTTP, MCP stdio/HTTP and explicitly enabled configured-recipient MQTT",
+        "atomic durable artifact/outcome publication, deadline/revocation/fault cleanup and successful receipt retention through download expiry",
+        "optional Networks backup screen with progress, recipient validation and browser-managed encrypted download",
+        "Shared Ember/EZSP encrypted export preserves portable plus native trust-center/alternate-key, APS-counter, indexed key/child metadata; six wire versions and rejection fixtures. No restorable native checkpoint or physical migration claim.",
+        "Owned emulator Start/Restart/autostart inspects before invalidation, restores compatible blank state under a live automatic/manual policy, reconciles pinned interrupted intent, preserves identities and checks current initiating authority; shared HTTP/MCP/MQTT and optional policy UI. Native restoration remains unavailable.",
+        "Automatic stopped-source emulator checkpoint capture on Stop/Restart and graceful shutdown, shared bounded executor, current authority/revision checks, private atomic retention and explicit failure outcomes. Configuration restarts retain eligible checkpoints under both active and candidate limits; native restorable captures remain unavailable.",
+        "Local backup validate authenticates and checks cross-member identity/security/catalog-reference/connector consistency, returns only a normalized private candidate and fixed metadata, and never treats archived trust or counters as restore authorization; process CLI and emulator/native exported archives verified.",
+        "Private native Ember/EZSP snapshot companion retained by Stop/Restart, graceful shutdown and export; bounded existing SQLite generations, firmware/digest checks and single-connection stopped capture. Native restorable=false pending verified firmware counter handling.",
+        "Shared network.backup retains a small live/stopped emulator or Ember snapshot without archive encryption, reusing the owning Ember connection and existing management/SQLite workers. Ordinary device controls continue; session/revision/authority checks and atomic snapshot/receipt persistence reject stale or partial work. API, opt-in MQTT, both MCP transports and optional UI use the same operation. Native restore remains unverified.",
+        "Automatic ready-session and periodic emulator/Ember snapshots with live opt-out/interval, coalesced relevant device changes, bounded backoff and foreground-management cancellation; no report-triggered work or dedicated task. Fifty-nine affected checks and strict full/headless Clippy passed. Resource review remains pending; no native restoration or acceptance claim.",
+        "Automatic-refresh resource review complete for bf7d3e2: three sequential repetitions at 50/200/1,000 devices with every network verified, plus a 200-device heaptrack profile attributing about 1.2 KB of peak heap to refresh/snapshot code; shared-host diagnostic only.",
+        "Managed Ember recovery: Stop/Restart/shutdown take a bounded closing counter reading on the owning link; stopped captures store a measured exclusive outgoing-counter bound (airtime window plus queue allowance, or post-reset readings) and later stopped snapshots/exports carry it forward. Only bounded checkpoints are restorable. network.recover and restore_blank startup recovery inspect targets through the persisted node token, write blank radios once with the native writer, reconcile interrupted writes by readback only and retire both checkpoint generations. Five daemon/emulator E2E across six EZSP versions, automatic/manual policy, lost readback, unbounded/occupied refusal and bound carry-forward; extended browser recovery workflow. Emulator/fixture evidence only; no physical firmware claim.",
+        "offline encrypted archive restore into a new gateway with collision, capacity, lock and source-retirement checks; recovered blank radio keeps original identities",
+        "live backup.restore of an uploaded archive into a stopped empty network with a configured identity file, confirmation, Backups screen flow and blank-radio recovery afterwards",
+        "Z-Stack (ZNP) backup and restore: a temporary exclusive read-only session captures identity, channel, network key and the highest persisted frame counter, link key seed and associated or secured devices from Z-Stack 3.x.0 and 3.0.x (aligned and packed) NV for export, backups and Stop/Restart/shutdown checkpoints. network.recover and Start under restore_blank form a temporary network on a blank Z-Stack 3.x.0 coordinator with the same IEEE address and firmware (random PAN ID and extended PAN ID moved off the checkpoint's, another channel, a random key), reset it, write the checkpoint's identity into the network information base and the identity NV items and its NV tables with outgoing counters 2,500 higher, accept it only on a matching independent capture and reconcile an interrupted restore by readback only. Emulator E2E: three NV layouts, Z-Stack 1.2 refusal, explicit and automatic restore, power loss before the readback, and a restore while a router beacons the network's PAN ID and extended PAN ID on its channel (ZNP emulator --beaconing-pan; fails on the writer that formed with the checkpoint's identity, which stalled on hardware on 2026-10-13). Physical: export and one network.recover of Garden on a CC2674P10 (Z-Stack 3.x.0) that needed an out-of-band counter correction the writer now makes itself. The temporary-identity writer has not run on hardware yet.",
+        "Coordinator backup import (backup.import_coordinator, dangerous): Zigbee2MQTT coordinator_backup.json and ZHA/zigpy backups in both layouts (Open Coordinator Backup v1 with unpadded addresses, zigpy's own network backup) read as untrusted input with keys in cleared storage; a counter bound from the source family's saving margin and elapsed airtime since the backup; a radio running the network is adopted read-only, a blank Z-Stack, EmberZNet or host-stack radio takes the coordinator address and the converted backup under the restore journal with readback; check_only preflight report; device records await interview; Backups screen import flow with the standard dialog. Emulator E2E and browser workflow; no physical import yet.",
+        "Moves between radio types and to radios with another address: an established stopped network may take a Z-Stack, EmberZNet or host-stack radio in its settings; network.recover with accept_firmware_change and adopt_radio rewrites the checkpoint for the destination writer at the source's counter bound, gives the radio the coordinator address (Z-Stack EXTADDR, EmberZNet restored-EUI64 token) and journals, writes and reads it back; what the destination cannot hold is reported first. EmberZNet to Z-Stack, Z-Stack to host stack and the browser move flow pass on emulators.",
+        "Z-Stack restores onto other Z-Stack 3.x.0 builds once both firmware identities are accepted, and onto Z-Stack 3.0.x radios through their legacy NV items (ZNP emulator --product 2).",
+        "EmberZNet alternate network keys: restores, backup-radio switches and moves leave a pending next key out and report alternate_network_key_dropped.",
+        "Destination preflight of archive restores (backup.restore check_only: network, radio type, record conflicts, capacity, installed catalog against explicit profile assignments, coordinator state) with catalog_profiles_missing refusal; shown on the Backups screen.",
+        "Open Coordinator Backup export (network.backup.export format open_coordinator_backup): the coordinator alone, age-encrypted, with counters at the established bound, in the Open Coordinator Backup v1 layout Zigbee2MQTT and ZHA read; zeesm imports it directly (emulator E2E). A read-only export of the live host-stack hardware network decrypted to a well-formed file with bounded counters; importing such a file into Zigbee2MQTT or ZHA is not tested.",
+        "deCONZ and ESPZB coordinator backup and restore through their protocols' network parameters: stopped captures take the radio off the air (deCONZ network offline, ESPZB NCP rebooted) and record a measured counter (deCONZ offline reading plus 1,024; ESPZB live reading plus one per started millisecond until the confirmed reboot plus 2,500); Start connects an offline deCONZ radio again; network.recover, restore_blank startup recovery, archive restores, imports and moves write blank radios and accept them only on an independent capture; adopt_radio writes the deCONZ MAC parameter or the ESPZB long address; another build of the same firmware is accepted on request; both are move destinations and sources (not onto the host stack). Every ESPZB link clears the NCP's response cache first. Emulator and pinned-simulator E2E for both backends (tests/support/parameter_backup.rs, ESPZB on simulators a33545c and b90d210) and a Z-Stack to deCONZ move.",
+        "Exchanging two networks' radios and taking another network's radio: network.recover with replace_network checks that the radio holds exactly that stopped network, which no longer uses it and whose checkpoint keeps it, plans against the radio as it will be once erased, erases the restoring network's old copy and the other network's copy, then writes; occupied radios report radio_holds; the Backups screen offers taking the radio with one question; MQTT treats the argument as destructive. Emulator E2E exchanges an EmberZNet and a Z-Stack network's radios; browser workflow radio-exchange.spec.ts.",
+        "Open-format exports name the source adapter family as zigbee-herdsman reads it (znpVersion, ezspVersion, espzbVersion; its EmberZNet adapter refuses a backup without ezspVersion). tools/validate_open_export.py reads exports of Z-Stack, EmberZNet, host-stack and deCONZ networks with zigpy fb63170 (NetworkBackup.from_dict, is_complete) and zigbee-herdsman 4320ae9 (readBackup, fromUnifiedBackup and the Z-Stack, EmberZNet and deCONZ adapters' stored-backup readers) in throwaway containers.",
+        "Zigbee2MQTT data directory import (folder on the gateway or uploaded ZIP archive): devices keep their Zigbee2MQTT interview, name and reporting record, groups their number, name and members; the coordinator part follows the coordinator backup import; emulator E2E and browser workflow",
+        "external identity mapping: identity records with provenance in their own SQLite tables (schema 15) outside the inventory and archives, deleted with the network; the Zigbee2MQTT data directory import keeps each device's Zigbee2MQTT identity when its discovery was on; backup.import_identities reads Home Assistant's core.entity_registry, core.device_registry and core.area_registry (uploaded ZIP archive or .storage folder, untrusted and bounded, check_only) and keeps ZHA entity IDs, areas and the names people gave devices; MQTT discovery reuses Zigbee2MQTT unique IDs, discovery topics and device identifiers and gives ZHA's entity IDs as default_entity_id with the suggested area; emulator E2E, browser workflow and unit tests",
+        "open-format exports restored by other applications onto the emulated radios (tools/restore_open_exports.py, 2026-10-14): zigpy-znp 34098a5 network_restore and zigbee-herdsman 4320ae9 Z-Stack adapter manager (restoreBackup strategy, beginRestore) onto the Z-Stack emulator and zigpy fb63170 restore_backup through bellows aea9248 onto the EmberZNet emulator (EZSP 19) restore the Z-Stack, EmberZNet, host-stack and deCONZ exports; each application's read-back matches network key and sequence, PAN ID, extended PAN ID, channel, channel mask, update ID, security level, coordinator IEEE and a frame counter at or above the export; the Z-Stack export's device link key and trust-center seed read back on Z-Stack; on EmberZNet the key is in the NCP key table without its counter (importLinkKey carries none); emulators answer the extra host protocol under --full-host-protocol",
+        "Z-Stack destination key tables: the review of a move, import or exchange onto a Z-Stack radio reads its address manager, trust-center and APS key table sizes without writing (radio_tables), lists the devices whose own key does not fit in left_out.link_keys_dropped (routers by interview first, then the other devices, each in address order) and journals exactly that record; the writer reads the tables once after its temporary formation and refuses a record they cannot hold before writing anything of the network; the ZNP emulator models the CC2674P10 build's 3 APS keys with --table-sizes",
+        "an unfinished move whose radio holds nothing of it is reviewed again from the network's own checkpoint and replaced, in one transaction, by the accepted review (the unfinished operation ends failed with restore_superseded); an unfinished restore on a blank radio that lost the coordinator address takes it again with adopt_radio; a configuration file loaded at start that gives an established network another radio updates the record's driver for a movable radio type and otherwise keeps the network stopped with diagnostic migration_required instead of stopping the daemon; the Backups screen checks an unfinished restore and accepts its fresh review (emulator E2E and browser workflows ui/tests/unfinished-move.spec.ts and migration-required.spec.ts)",
+        "older copies after a move: the network's latest checkpoint decides which copy is the network; a copy on the assigned radio whose latest checkpoint was taken with another radio type (or, for radios that hold their network themselves, on another registered radio) is never started by Start, Restart or autostart (blank_radio with outdated_copy and the move offer), never captured (radio_copy_outdated) and replaced only by an accepted network.recover (review replaces_outdated_copy, result outdated_copy_erased); a completed restore or move onto a radio that holds its network itself deletes the host-stack record, whose deletions now overwrite its bytes first; saved checkpoints keep the higher counter bound under the same key. Emulator E2E for host stack to Z-Stack and back and Z-Stack to host stack and back, unit tests for every radio type, browser workflow outdated-copy.spec.ts",
+        "Physical repeat of the host-stack to Z-Stack move on the SLZB-Ultima3 (CC2674P10, Z-Stack 3.x.0 build 20260310, 2026-10-15): the review reported the destination key tables (457 devices, 400 derived and 3 stored keys) and nothing left out; after a first attempt left the radio blank (address_unavailable, fixed by setting STARTUP_OPTION 0 before EXTADDR), the review was offered again with adopt_radio and the move wrote the coordinator address, verified the security state in 72 s and started with the devices answering; the network moved back to the host stack after a follow-up capture",
+        "Physical move from the host stack onto EmberZNet 8.0.2 on the SLZB-Ultima3 (2026-10-17): counters read from and stored in the firmware's NVM3 tokens (4,096-frame blocks), channel mask and update ID written after formation, extended security after the initial security state; verified readback and Start",
+        "Physical move chain on the SLZB-Ultima3 (2026-10-17): host stack to EmberZNet 8.0.2, EmberZNet to Z-Stack (replacing that radio's older copy) and Z-Stack back to the host stack; the bulb followed every move without re-pairing",
+        "Routers after a start or a move are found again: the EmberZNet driver broadcasts a network address request for a router its radio's tables do not hold, and the Z-Stack driver reads ZDO_NWK_ADDR_RSP in its real layout; on the SLZB-Ultima3 the bulb was controllable within seconds after moves to Z-Stack and EmberZNet without a power cycle",
+        "counters of failed restore attempts: EmberZNet, deCONZ and ESPZB attempts record their start with the pinned intent before their first radio write, and a failed attempt the limits measured above every counter it used (EmberZNet: an NCP reset and the measured bound from its floor or readback counters; deCONZ and ESPZB: their readback capture's counter); a retry of the unfinished restore, a move that replaces it and an interrupted backup-radio switch start at or above them, adding one counter per millisecond and 7,620 while an attempt was not measured. Emulator tests: tests/ezsp_restore.rs, tests/support/ezsp_recovery.rs, tests/coordinator_migration.rs and tests/support/parameter_backup.rs on the deCONZ emulator and the pinned ESPZB simulator"
+      ]
+    },
+    {
+      "id": "api",
+      "spec": "docs/wire-contracts.md",
+      "status": "incomplete",
+      "remaining": [
+        "physical power-loss validation of configuration activation, catalog selection and storage migration on reference storage"
+      ],
+      "implemented": [
+        "authorized conditional object reads with strong ETags and bounded serialization",
+        "typed inventory, management, interview and paginated response schemas",
+        "snapshot change-kind filtering excludes unrequested inventory and telemetry",
+        "schema-declared integer normalization across REST, WebSocket, MCP and MQTT with durable retry identity",
+        "shared 32-level JSON preflight before decoded-value allocation on HTTP, WebSocket, MQTT and MCP; authenticated bounded HTTP bodies include chunked and argument-free routes",
+        "protected Unix bootstrap, bounded scoped credential issuance, generation-bound rotation, expiry and durable revocation through HTTP and local CLI; executable metadata/receipt schemas",
+        "bounded authenticated artifact upload/download with independent schemas, declared length and SHA-256 checks, per-kind permissions, scoped ownership, credential revocation, chunked transfer and non-downloadable backup imports",
+        "global configuration inspection and bounded side-effect-free TOML preflight with shared startup/CLI validation, stale-draft fingerprints, safe diagnostics, restart classification, current-device capacity, accepted-work and network-dependency checks; external and complete activation checks remain explicitly unperformed",
+        "schema-5 persisted configuration revisions and two-record history; unchanged restart stability, intervening-change detection, authorized previous-document retrieval, corruption rejection before radio contact, additive migration, SQLITE_FULL rollback and revision exhaustion verified; previous settings are loaded as a draft before explicit application",
+        "durable configuration service operation with one activation intent, CAS/idempotency, local input preparation, source reconciliation, live labels/UI/MQTT/credentials, controlled runtime/listener restart, committed-intent recovery and previous-configuration rollback; shared REST/MCP/browser E2E and schema-4 migration",
+        "read-only retained-capacity review and transactional recheck for operation history, serialized inventory, observations, artifact reservations, database/WAL and current shared plans; unsafe reductions preserve data and control, ordinary expiry permits recovery, and late artifact reservations cannot bypass commitment checks",
+        "bounded candidate-catalog preparation of every active device plan before commitment; rejection of lost support, excess plan ownership and component dependency conflicts; inventory fingerprint recheck, same-path generation reload and durable content binding verified again during startup recovery",
+        "Shared live catalog activation and rollback with monotonic selection revision, scoped idempotency, current authorization, retained provenance, prepared device support/dependency checks and bounded previous-generation ownership. Public discovery, schemas and retained-generation listing expose the shared service contract.",
+        "Typed nullable CoordinatorCapabilities and CoordinatorDiagnostic in Network responses, snapshots and changes; independent validation covers 99 schemas and 80 live/admission cases.",
+        "shared whole-network topology read pagination, lightweight node labels and network.map.scan operation",
+        "closed response schemas for every served route and status and an x-websocket contract for every JSON-RPC method and notification; unit tests fail on undocumented routes, placeholder schemas, unresolved references and change kinds without data, and two daemon/emulator contract tests validate real responses on all 72 documented method/path pairs and all 14 WebSocket methods",
+        "subscription conformance on the emulator: snapshot then live at one cursor, resume after a cursor, gaps for foreign, future and pre-restart cursors, live subscriptions, unsubscribe, limits, malformed requests, authorization filtering of state, operation, settings and catalog changes, revocation with access_revoked, equivalent snapshot sharing and a stalled reader; failures after the receipt end with a gap instead of a second response",
+        "activation fault matrix with debug-only crash points: restart and live configuration activation, first-start failure and a catalog corrupted while down roll back automatically; first catalog activation, rollback and installation crashes recover one consistent outcome",
+        "explicit storage.migrate: side-effect-free checks, copy under the stopped runtime with per-file SHA-256 and database checks, retirement marker, configuration switch, crash resumption at each step and failed-copy reporting; coordinator recovery, move and import results validated against published schemas",
+        "network.attach takes over the network a stopped record's coordinator runs, read through the creation session without writing (check_only reports it), and records identity, channel and firmware in one transaction; network.reset, a dangerous action needing network.manage and backup.manage, erases only the network the record names, deletes the private coordinator snapshots in the transaction that pins the new plan and creates a fresh network; daemon/emulator E2E on deCONZ, XBee, Z-Stack, EmberZNet, ZigbeeHostStack (reset; attach refused honestly) and the independent ESPZB simulator, with mismatch, blank-radio and scope refusals and the emulator's honest refusals"
+      ]
+    },
+    {
+      "id": "mqtt",
+      "spec": "docs/interfaces.md#mqtt",
+      "status": "incomplete",
+      "remaining": [
+        "Zigbee2MQTT migration of the MQTT side: entities of a second endpoint, entities whose object ID a per-device homeassistant override changed, and retained topics of entities zeesm does not take over stay as the earlier installation left them; no running Home Assistant has been migrated",
+        "Zigbee2MQTT data directory import: bindings and scenes are not imported as records (they stay on the devices), Green Power devices pair again; no physical installation has been migrated",
+        "the date code read is unvalidated on physical devices (emulators only); configured_reportings is the gateway's record of verified and imported reporting, not a live device reading",
+        "a reply the MQTT library accepted and lost with the connection before the broker acknowledged it is not sent again (the library exposes no acknowledgement per publication); the client repeats the request with its transaction"
+      ],
+      "implemented": [
+        "MQTT 3.1.1 and MQTT 5 over shared application services",
+        "password/TLS preparation occurs once before activation; network connections share immutable TLS state and cancellation before the owner is first polled cannot detach connector workers",
+        "verified broker TLS and optional mutual TLS",
+        "bounded password credential files",
+        "connection-generation isolation and broker restart recovery",
+        "MQTT 5 retained command rejection",
+        "durable discovery and availability cleanup with eight active removals per network, fair ordered rotation, broker-echo and storage retries, cancellation of obsolete plans and no idle cleanup timer; large real-broker migrations, injected persistence/planning failures, lost echoes, live control and broker/daemon restart verified",
+        "network-scoped frozen snapshots and reduced metadata/state projections",
+        "incrementally encoded complete inventories with a 4 MiB packet ceiling and shared MQTT payload ownership budget",
+        "four networks of 200 twelve-property devices publish complete inventories and isolate overlapping IEEE commands under MQTT 3.1.1 and 5",
+        "typed Z2M pairing/health replies and device interview mapping; bounded transaction/response context, current owner-task target resolution, durable retries across rename/restart, conflicts, expiry and four-network IEEE/transaction isolation verified under MQTT 3.1.1 and 5",
+        "group creation, endpoint membership, rename, removal and on/off control plus narrow device rename; real-broker tests verify protocol shapes, partial readback, durable retries after alias changes/removal/restart, permissions and storage-failure rollback",
+        "incremental 4 MiB group inventory and indexed member-state projection; both MQTT protocols publish 256 groups with 32 members each and control the final group, while four networks isolate identical group IDs",
+        "Non-retained QoS 1 action publications, finite exposes, explicit synchronization/coordinator event-gap messages and distinct repeated-action identities; real-broker E2E covers MQTT 3.1.1 and 5.",
+        "Explicit network/start, network/stop and network/restart extensions use per-network base topics and shared durable operations; both MQTT versions verify responses and transaction retries while the radio is stopped.",
+        "zeesm network/map/scan extension with shared scan result and durable transaction retry on MQTT 3.1.1 and 5",
+        "Home Assistant discovery planned per device function (lights, covers, locks, climate, fans, sirens, configuration entities, buttons, events and device triggers, updates, group lights and scenes, a bridge device per network) with origin and device blocks, stable unique IDs, a configurable prefix, birth-message republication and optional retained state; emulator E2E against the documented schemas with command round trips",
+        "Zigbee2MQTT request API: pairing, install codes, health, coordinator check, network map, interview, configure, rename, removal under [mqtt].destructive_requests, device options, reporting, binding, groups, scenes, OTA, Touchlink and the zeesm network extensions, with bridge/event announcements and bridge/logging",
+        "options changes the network's log level (Zigbee2MQTT names, debug for one hour) and transmit power through network.settings.set and refuses every other setting by name before admission; restart restarts the network's coordinator session; bridge/info carries log_level, mqtt.version, commit and those settings and follows a change; the bridge's Home Assistant device has a Restart network button and a Log level select",
+        "device/options refuses the Zigbee2MQTT device options zeesm lacks (publication, optimistic, disabled, description, icon, homeassistant, automatic update check, friendly_name) by name before any option applies",
+        "bridge/devices reports disabled, interviewing and IN_PROGRESS while an explicit interview runs (republished when it starts and ends) and endpoints with their clusters, confirmed bindings and group scenes (republished at most every 5 seconds for binding, group and scene changes)",
+        "outage and duplicate-delivery matrix with real Mosquitto under MQTT 3.1.1 and 5: a broker cut during a running request and three state changes publishes one merged state, answers the request once after reconnection, announces the event gap, resubscribes and republishes retained topics; a cut during a 200-device first publication with ten removals restores every retained topic and cleans the removed devices' topics; a request delivered twice with the DUP flag runs once and is answered once, later copies idempotently; commands queued for an earlier persistent session under the gateway's client ID are discarded; a flood beyond 128 waiting messages is dropped with a warning while the connector stays responsive; a broker reporting Session Present for a clean session is disconnected (wire-level unit fixture)",
+        "replies whose publication failed on a lost connection are kept and published once on the next connection; device commands are refused with a command_refused event, not dropped, while 256 management requests wait; connector warnings name their network and reach its bridge/logging",
+        "bridge/devices date_code from the Basic date code the interview reads (kept among the description's identity bytes) and per-endpoint configured_reportings from the device's reporting record: written by every verified reporting.configure (device setup included) and reporting.read readback, cleared by disabled reporting, device removal, fresh rebuild and network removal, imported from Zigbee2MQTT, at most 64 per device, herdsman cluster and attribute names; the inventory is republished after a reporting operation",
+        "Zigbee2MQTT data directory migration through backup.import_coordinator (API, MCP; MQTT carries no file): a folder on the gateway (configuration.manage) or an uploaded ZIP archive of it; configuration.yaml with !secret values and separate device/group files read by an own bounded YAML reader, database.db, coordinator_backup.json; one-network consistency (configuration_mismatch), adoption without a coordinator backup only from the radio running the network (coordinator_backup_missing); described devices with profile, name and reporting record at once, groups with resolvable members unconfirmed; Backups screen check and confirmation; emulator E2E (adopted folder with a working relay, archive onto a blank Z-Stack radio, refusals) and browser workflow",
+        "a reply that could not be handed to the MQTT library is kept and published once with the next snapshot pass; real-broker E2E under MQTT 3.1.1 and 5 cuts the connection exactly as a finished interview's reply is published (debug fault point mqtt.reply_connection_lost) and receives the reply once after the reconnection",
+        "Home Assistant discovery keeps imported identities: Zigbee2MQTT's unique IDs <ieee>_<object>_<base topic>, discovery topics <prefix>/<component>/<ieee>/<object>/config (taken over by the retained-topic ledger) and zigbee2mqtt_<ieee> device identifier; ZHA's entity IDs as default_entity_id and object_id, the ZHA device's area as suggested_area; identities read per complete publication and republished after an import"
+      ]
+    },
+    {
+      "id": "mcp",
+      "spec": "docs/interfaces.md#mcp",
+      "status": "incomplete",
+      "remaining": [
+        "interoperability with authorization servers beyond oidc-provider 9.12.2, Authelia 4.39.28 and the in-test issuers (for example servers whose access tokens are not RFC 9068 at+jwt)",
+        "an issuer on a physically separate machine (validated on its own container host name on a Docker network)"
+      ],
+      "implemented": [
+        "official-SDK stdio with bounded lines, nesting, input rate and pending requests",
+        "bounded serialized tool results and output backpressure deadline",
+        "shared bounded protected credential loading",
+        "Unix-socket API client with peer-UID grants, immediate revocation and no TCP fallback",
+        "stateless official-SDK Streamable HTTP on the existing listener with direct shared-application calls, one shared tool router and no idle sessions or key-refresh timers",
+        "OAuth protected-resource metadata; configured issuer/JWKS and explicit subject grants; RS256, ES256/P-256 and EdDSA/Ed25519 access-token signatures, exact audience/issuer/time validation and intersection of token/configured scopes",
+        "bounded on-demand signing-key cache with expiry, unknown-key refresh throttling and failure backoff; no token cache or token-supplied URL fetch; request binding to token expiry and current configuration",
+        "eight HTTP process cases cover both protocol versions, the tools, independent signatures, invalid claims and key sets, resource grants, durable retries, queued cancellation, live changes, disabled routes and transport limits",
+        "HTTP failure cases verify body-pool saturation, complete disconnect/timeout recovery, chunked overflow and mid-body token expiry without actuation, one delayed signing-key fetch and post-failure backoff, redirect rejection, no bearer forwarding, rate recovery and live replacement of all 64 subjects; plain HTTP and verified-TLS stalled readers are disconnected while ordinary control remains usable",
+        "Generic execution controls independent networks through the shared revision and terminal evidence contract; both supported protocol versions verified.",
+        "network_map saved-map tool and shared scan execution tested with both supported MCP versions",
+        "management contract: execute publishes the shared operation envelope with all 111 actions; tool errors carry the API status and error object; HTTP calls are checked with token-narrowed scopes in the application (discovery, settings and multi-scope actions); firmware_schedules over HTTP; a contract test compares tool lists, discovery on every target kind, settings, schedules and the answers to all 111 actions across API, stdio and HTTP for full, read-only and narrowed principals",
+        "response budget: results counted as encoded (structured plus text); listing pages continue in the same snapshot within 256 KiB (stdio) or 512 KiB (HTTP); other oversized results answer 413 resource_limit",
+        "signing-key provider boundaries: optional private JWKS certificate authority read before activation; certificates for another name, refused authority files, provider 404/429/500, login pages, truncated, oversized chunked and slow bodies fail closed with 503 and recover after backoff without bearer forwarding; key sets without freshness kept 30 s; keys without alg follow their key type; refreshes no longer refuse requests that fresh keys verify",
+        "cross-connector saturation: REST, WebSocket, MQTT, MCP stdio and MCP HTTP beyond their rate limits together answer only documented overload responses, a steady API client is served throughout, queued work drains and every connector controls the device afterwards",
+        "artifact handover: an administrator stages an artifact for an enrolled MCP subject with X-Zeesm-Artifact-For; an OTA update over HTTP MCP with such a file completes, other artifacts answer 404, non-administrators 403, unknown subjects or missing scopes 422",
+        "external issuer validation with the pinned oidc-provider 9.12.2 over HTTPS under a private authority: discovery from protected-resource metadata, client-credentials tokens with resource indicators, audience, issuer, exact expiry, clock skew (+20 s accepted, +60 s and -400 s refused), unknown, enrolled and withdrawn subjects, issuer-side revocation semantics, key rotation and retirement",
+        "a second authorization server on another host: Authelia 4.39.28, pinned by digest, in its own container under issuer.zeesm.test on a Docker network over HTTPS with a private authority (tools/validate_mcp_authelia.py): discovery, client-credentials issuance, subjects, issuer-side and token scope narrowing, audience and resource indicators, refusal of foreign and missing audiences, exact expiry, key rotation and retirement; tokens naming scopes in scp are accepted when they carry no scope string",
+        "archives and catalog packages staged for HTTP MCP subjects: backup.restore (check and restore) and catalog.install through execute with the upload API's limits, ownership and token-narrowed scopes"
+      ]
+    },
+    {
+      "id": "ui",
+      "spec": "docs/interfaces.md#standalone-web-interface",
+      "status": "incomplete",
+      "remaining": [
+        "sessions with real screen readers (NVDA, JAWS, VoiceOver, TalkBack)",
+        "zoom and accessibility-tree checks in Firefox and Safari (the automated checks run in Chromium)",
+        "native-speaker review of the language glossaries, the terminology pass and the machine-translated strings added since 2026-10-05",
+        "setup guide and network recovery explanations on physical radios",
+        "planned coordinator exchange screens, once the gateway offers the exchange operation"
+      ],
+      "implemented": [
+        "lazy screen bundles and on-demand management data",
+        "versioned external UI manifest with API-major, path/count/byte and SHA-256 checks before core activation; original/gzip/Brotli coverage, failure preservation, no disabled-package reads, listed-file-only serving and immutable asset caching verified",
+        "virtualized inventory with keyboard navigation and scroll restoration",
+        "two replaceable subscriptions with viewport-scoped readings",
+        "normalized metadata and bounded browser data caches",
+        "1000-device browser control, navigation, mobile and reconnect coverage",
+        "preserved command drafts and bounded same-identity retries after lost receipts",
+        "anonymous browser session probes have a separate rate budget from credential failures",
+        "lazy administrator credential issuance/rotation/revocation with ephemeral secrets, mobile layout and immediate login recovery after session invalidation; scrollable desktop navigation keeps sign-out reachable",
+        "lazy configuration inspection and TOML draft validation with persisted revision checks, previous-configuration draft retrieval, changed-field/restart explanations, ephemeral drafts, mobile layout and scoped access rejection; explicit reviewed application tracks its durable outcome and preserves the source after preparation failures",
+        "Lazy catalog upload/install/live activation and rollback through shared service operations; exact-envelope recovery after a lost receipt, mobile layout and read-only denial verified against the real daemon/emulator. A failed status read after admission can be resumed explicitly without resubmitting the accepted operation or adding idle polling.",
+        "Recent device events share the existing viewport subscription and remain bounded to 100 records / 128 KiB, with distinct repeated presses, eviction and reconnect-gap messaging verified in Chromium. Event-only components omit state-reading controls.",
+        "Network cards display current pairing scope and expandable firmware/backend capabilities; disconnected/mismatched networks hide stale capability evidence. Four native Chromium workflows pass.",
+        "Independent network controls, boot-preference display and progress on Networks cards; two-emulator Chromium workflow verifies isolation, preserved inventory, disabled conflicting controls and mobile width.",
+        "separate network and physical coordinator editors, spare radios and unassigned stopped networks",
+        "lazy per-network map with explicit refresh, search, selection, zoom and accessible observation table",
+        "Networks and Backups show checkpoint progress and saved/failure outcomes through the existing operation feed; conflicting actions wait for terminal completion; desktop and mobile browser workflows verified.",
+        "Setup guide from a gateway without a Zigbee network to a running one (radio from the coordinator registry with its firmware check or a newly added coordinator, network name, creation, Zigbee2MQTT/ZHA import, zeesm archive restore that first takes the archive's network identity, or the network on the radio, then start with start-with-gateway and pairing), resumable from the address; four browser workflows on the EmberZNet, Z-Stack and coordinator emulators including a failed attach start.",
+        "Network problems explained on the card with their recovery actions: an unfinished restore checked with network.recover after the standard question, unfinished creation, unreachable radio, unreadable or different network, refused transmit power and failed backup-radio switch, with the gateway's message under Technical details; browser workflows for an unfinished restore and an unreachable radio.",
+        "Network-scoped settings (network.settings.set) for credentials with network.manage but no configuration authority, and network key changes (network.key.rotate) on host-stack networks, each with a browser workflow.",
+        "Pending work on groups, scenes and bindings: while a change, check or removal runs, the card says so and disables the changes the gateway would refuse; a removal's outcome is stated in the feedback line, and removal workflows wait for it within the operation deadline instead of a fixed time. Back and forward steps in quick succession keep the forward history: the address is written only after the page has followed the current one.",
+        "Accessibility review: axe-core WCAG 2.0/2.1/2.2 A and AA rules on every view and network panel in dark and light, and on the main views in every style, with a check that the rules report a broken control; skip link, heading focus on view change, a 2 px focus ring on every Tab stop, polite live region, reduced motion including pseudo-elements and no sideways scroll at 390 px; the skip-link navigation, a stale-scope address race and pseudo-element motion found by the review are fixed.",
+        "Coordinator lookup proposes each radio's driver from the firmware the SMLIGHT information page reports (ZigbeeHostStack for an OpenThread RCP while the host stack is on), says plainly when a radio runs router firmware and cannot be a coordinator and words the firmware requirement for ZigbeeHostStack; the setup guide chooses creation for a blank radio, and a hidden tab says live updates are paused instead of loading. Browser workflow through a running host-stack network on the RCP emulator.",
+        "Coordinator search sends its multicast DNS query from every up, multicast-capable IPv4 interface (at most 16), so a PC whose default multicast interface is a virtual switch (Windows with WSL, Hyper-V or Docker) still reaches the LAN: on 2026-10-16 the earlier build found nothing on such a PC and the fixed build found the SLZB-Ultima3 and filled in both radios",
+        "Use this coordinator reads each radio's firmware once with the radio check's read-only probes and sets the driver that answered (ZigbeeHostStack for an OpenThread RCP), saying what answered; an unreachable, busy or silent radio keeps its suggested driver; nothing is saved (SLZB-Ultima3 radios identified on hardware)",
+        "Browser zoom at 200 % and 400 % (640 and 320 CSS px at device scale 2 and 4) on the sign-in page, all 27 views, the network card panels, the coordinator editor and every kind of question: no sideways scroll, every control whole, uncovered and reachable, axe rules at 400 %, with a control page proving the check; a clipped filter switch, sideways-scrolling JSON values, tables losing their layout on phones and fixed-minimum grids are fixed.",
+        "Screen-reader structure from Chromium's accessibility tree on the same screens: one main landmark, ordered headings, named controls and fields, error and progress messages in live regions, questions that take, keep and return focus, data tables with headers and lists with items (explicit list roles for WebKit), with a control page proving the checks; unannounced loading, waiting and error messages, the menu's connection state, two in-place questions without focus handling and Networks views hidden behind an open map or backups are fixed.",
+        "Per-language glossaries for 27 terms and the form of address, enforced by scripts/i18n.mjs check together with English leftovers, CLDR plural forms and {count} in forms that count more than one, proven by a control pack; 448 translations made consistent across the seven packs.",
+        "a dropped live connection keeps the shown view and what is open in it (removal questions, drafts) until the new snapshot; deterministic browser reproduction holding the reconnected subscription (gateway.spec.ts); Backups → Keep Home Assistant entities from ZHA (registry archive or folder, check, import) in all seven language packs"
+      ]
+    },
+    {
+      "id": "security",
+      "spec": "docs/security.md",
+      "status": "incomplete",
+      "remaining": [
+        "an update from a release on GitHub: the release workflow and its channels have not run there",
+        "open access exposes a full session to any page whose DNS name is re-pointed at the gateway (DNS rebinding); operations over an established WebSocket rely on its upgrade Origin check rather than a per-message CSRF token",
+        "work admitted for an MCP HTTP subject is rechecked against the subject's configured scopes, not the token, when it runs",
+        "support files keep manufacturer-specific payloads as received (Tuya lock datapoints, IAS CIE address writes); the gateway has one support recorder",
+        "coverage-guided fuzzing and physical radio input are not run; the seeded mutation properties cover the listed parsers"
+      ],
+      "implemented": [
+        "credential hashes only in persistence; secret-free audit and metadata; private one-time CLI output",
+        "generation-bound browser/API/WebSocket access, queued radio expiry recheck, atomic queued cancellation and local recovery after token expiry",
+        "combined credential/grant quotas and startup record validation",
+        "private UUID artifact storage rejects symlinks and non-regular files; credentials are rechecked between chunks and stalled download connections have an enforced deadline",
+        "package lists and update channels over HTTPS with exact target length and SHA-512, bounded size and time, strict parsing and refused redirects to plain HTTP; hostile archive rejection",
+        "Managed catalog selection checks installed members against the recorded manifest and rechecks current principal permission and deadline at commitment.",
+        "an update installs only the file the channel names, on an administrator's request for the version they saw, and refuses tampered, foreign and older ones",
+        "update address fixed in the program and replaceable only on the command line or in the environment; installed versions run as the service account from its data directory, and only `serve` gives way to them",
+        "boundary review recorded in docs/security.md; whole-gateway authority for radio checks, the coordinator list and language packs; discovery matches admission; recovery-policy changes need backup authority; MQTT OTA schedules recheck their opt-in; saved-network reads only after scope and grant checks; DNS-rebinding-safe first password choice",
+        "backup confidentiality: daemon umask 0077, owner-only SQLite journals, owner-only state and key-table writes without following links, applied coordinator-backup uploads deleted, Green Power and Touchlink payloads withheld from support recordings, release rollback restores the database without following links and with its owner",
+        "seeded mutation properties for ZCL, Tuya and manufacturer converters, Green Power, host-stack frames and engine, serial framings, OTA, install codes, language packs, coordinator backups, encrypted archives, snapshots, configuration and profile TOML on a 2 MiB stack with time bounds.",
+        "Host stack replay protection for link-key secured APS frames (per joined device, durable, reset by a new link key or association), APS sender bound to the frame's originator, outgoing frame counter that never uses 0xFFFFFFFF and reports exhaustion, Leave request bit honoured, Link Status over several frames"
+      ]
+    },
+    {
+      "id": "deployment",
+      "spec": "docs/deployment.md",
+      "status": "incomplete",
+      "remaining": [
+        "physical boots on reference AArch64/ARMv7/x86-64 hardware and kernel 6.18 verification; the units under systemd on those boards",
+        "publishing: the download address and container registry are not chosen yet",
+        "Debian and OCI deployments return from a failed upgrade only by an administrator installing the previous package version or image tag; no database snapshot is taken before a package upgrade"
+      ],
+      "implemented": [
+        "static musl x86-64/AArch64/ARMv7 builds of headless and full variants from one pinned cargo-zigbuild builder",
+        "deterministic tar archives, Debian packages with a hardened systemd unit, account setup, conffile and variant replacement, separate UI archive and package",
+        "scratch non-root multi-architecture OCI archives for both variants",
+        "CycloneDX SBOMs from feature-resolved Cargo graphs and UI npm lock; release manifest with inputs, toolchain, compatibility, build times and digests",
+        "58 release checks under Docker and QEMU: digests, static ELF, per-architecture startup with live API, headless connector refusal, Debian install/replace/purge, unit verify, UI serving, OCI load/run/no-shell/non-root and musl device-control E2E",
+        "updates from the channels dev, beta and stable for archive, Debian, container, SMHUB and Windows installations, with the previous version, database and configuration kept; going back is an administrator's command",
+        "Type=notify readiness (READY=1 at API ready) in both units; the update record is the commit point of an install, and the next start removes what is left over (debug fault points)",
+        "release a7758a15 for three targets and three variants passes the archive, Debian and OCI checks under Docker and QEMU, and its Debian unit reports ready under systemd",
+        "A configuration file the daemon cannot write (read-only, missing permission, full disk) fails the save as an operation with a plain cause and keeps the gateway running with its previous settings; a pending change found at startup with another configuration file, or with a file that cannot be written, is rolled back and the daemon starts with the given file. Process tests for each case and unit tests of the rollback transaction."
+      ]
+    },
+    {
+      "id": "performance",
+      "spec": "docs/performance.md",
+      "status": "unverified",
+      "remaining": [
+        "complete standard 50-, 200- and 1000-device RAM/CPU reviews, with comparable raw measurements after significant functionality/dependency changes and during active development",
+        "specified property/device mix",
+        "all non-HA connectors active",
+        "normal load and bursts",
+        "reference hardware",
+        "five repetitions",
+        "72-hour soak",
+        "complete-workload allocation review, justified remaining costs and bounded long-term memory behavior",
+        "complete-workload execution-profile review, reasonable CPU reductions and justified RAM/I/O/latency tradeoffs",
+        "50-, 200- and 1000-device measurement of the retained-operation index, replay text, write tracking, typed external identifiers, shared device descriptions and the operation write change (expected effects only), including the setup-burst CPU rise measured at 4a14743c",
+        "device descriptions in SQLite with a compact endpoint and cluster summary in driver sessions, validated on real radios; memory measurement of shared descriptions on real radios",
+        "removed device records and network maps read on demand from SQLite (schema version, saved-network and backup formats), measured with maps and removals on real networks"
+      ],
+      "implemented": [
+        "operation metadata in memory only while an operation runs, for 65 seconds after its last change and for a backup export's download lifetime; 40-byte keyed entries for the rest of the one-hour retention, with retries, reads and history answered from SQLite rows (unit and daemon/emulator restart coverage)",
+        "replay ring holding each change's encoded wire text with only the fields visibility needs, bounded by the same 8,192 records, 8 MiB and 60 seconds and keeping the same history depth",
+        "storage-thread write tracking at 16 bytes per stamped entry, shrunk after a full restamp",
+        "typed device external identifiers written exactly as the earlier JSON object",
+        "one shared device description for the inventory, a driver's known devices and its session",
+        "three commits per coordinator command instead of four (the start is committed with the transmission evidence or outcome) and prepared statements kept for every operation, inventory and prune write"
+      ]
+    }
+  ],
+  "verification": {
+    "rust_non_ha_tests": 431,
+    "rust_note": "Accumulated unique coverage: 32 units, 265 application integration/process, 124 native gateway and 10 transport cases. Registry/map coverage adds two registry, five application map, two connector map and four native map cases plus one decoder unit. Affected regressions and follow-up storage retries reuse existing case identities. This is not a fresh full regression or an acceptance score.",
+    "filesystem_exhaustion": "real 8 MiB tmpfs ENOSPC before admission, after transmission, during observation checkpoints and during artifact upload passed; verifies rollback, no replay after crash, partial-file/quota cleanup and subsequent upload/download",
+    "clippy": "passed with warnings denied",
+    "core_only_build": "passed: cargo check --locked --no-default-features --bin zeesm for registry/topology batch",
+    "browser_workflows": 51,
+    "browser_note": "Accumulated 51 Chromium workflows. Three network/registry/map workflows pass; the map workflow passes again after label layout correction. Unaffected evidence retained.",
+    "openapi_schemas": 116,
+    "independent_admission_cases": 83,
+    "independent_profile_schema_cases": 57,
+    "resource_diagnostics": {
+      "acceptance_established": false,
+      "source_revision": "f537ac9af4d2a2662e17ae7e2359b51ef74d4102",
+      "cpu_review": "For the preceding 43d91ec/28870c5 builds: Three alternating 60-second command windows per build at 50 devices verified 360 total emulator actuations. Median CPU was 0.55% before and 0.63% after, with overlapping 0.52-0.63% and 0.55-0.68% ranges. Highest run admission p99 was 14.12/17.28 ms. CPU and latency differences remain unresolved profiling items on the unisolated host; no resource acceptance or causal optimization claim is established.",
+      "note": "Three repetitions at 50/200/1000 devices on f537ac9, with five-second warmup and ten-second report/command windows, verify 390 independent actuations. Median RSS 20.84/25.51/75.96 MiB; CPU 0.60/1.50/6.10% of one core. Nine fresh-daemon installation probes at 200 devices/40 reports per second verify nine concurrent control actuations and retained contents or decompression rejection. Operation-window peaks 29.42-38.06 MiB and process CPU 30-100 ms include upload/control/polling. Follow-up RSS remains above baseline: +3.70-4.18 MiB file-backed, about +0.31 MiB anonymous for builtins/rejection and +1.24 MiB anonymous for 1000 profiles. Temporary worker lifetime, allocator/execution attribution and complete workloads remain unverified; no consumption threshold establishes acceptance.",
+      "prior_comparison_source_revisions": [
+        "43d91ec",
+        "28870c5"
+      ],
+      "managed_installation_review_pending": false,
+      "managed_installation_follow_up": [
+        "Allocation attribution and longer/repeated-generation/soak observation after the measured worker retirement",
+        "Maximum-size/HTTPS/repeated-generation workloads",
+        "Allocation/execution profiles before changing buffer/copy/process design"
+      ],
+      "prior_catalog_cli_source_revision": "f99ab210f455f8f60ecb4ac2353c8a0373ca5c87",
+      "background_follow_up_note": "Nine fixed-f537ac9 daemon probes completed while source editing/inspection continued; Rust compilation began after the measurement exited. All nine independent control actuations passed. Sixty-second post-installation windows show four threads dropping to three about nine seconds in, with RSS falling only 4-24 KiB. Final-ten-second RSS ranges: builtins 29.16-29.80 MiB, 1000 profiles 30.30-30.55 MiB, rejected decompression 29.16-29.28 MiB. File-backed growth remains 3.64-4.16 MiB and anonymous growth 0.26-1.20 MiB. The concurrent-development/unisolated diagnostic does not establish causal CPU/latency improvements or long-term stability; allocation profiling remains pending.",
+      "fresh_authorization_resource_review_pending": false,
+      "fresh_authorization_background": {
+        "revision": "492b1cb585a2f6bf3be24fe819d0db0a9130dff3",
+        "execution_context": "concurrent-development",
+        "comparison_eligible": false,
+        "verified_actuations": 399,
+        "note": "Three repetitions per matrix size and installation case completed. Median matrix RSS 20.79/25.62/76.79 MiB and one-core CPU 0.60/1.60/5.70%. Test compilation overlapped installation; one follow-up file-backed RSS drop is retained as an unattributed outlier, not an improvement. Full workloads, profiling and acceptance remain pending."
+      },
+      "managed_selection_resource_review_pending": false,
+      "managed_selection_review_plan": "Completed fixed-snapshot diagnostics are recorded below. Complete workloads, profiling, longer repeated-generation behavior and physical/reference-platform acceptance remain outstanding.",
+      "managed_selection_background": {
+        "source_snapshot": "catalog-selection-worktree-570dcbebece2",
+        "execution_context": "concurrent-development",
+        "comparison_eligible": false,
+        "verified_actuations": 408,
+        "summary": {
+          "build_revision": "catalog-selection-worktree-570dcbebece2",
+          "matrix": [
+            {
+              "devices": 50,
+              "rss_median_MiB": 21.140625,
+              "cpu_median_percent_one_core": 0.5999461034820379,
+              "rss_peak_MiB": 21.265625
+            },
+            {
+              "devices": 200,
+              "rss_median_MiB": 26.06640625,
+              "cpu_median_percent_one_core": 1.5998757506078216,
+              "rss_peak_MiB": 26.1328125
+            },
+            {
+              "devices": 1000,
+              "rss_median_MiB": 76.87890625,
+              "cpu_median_percent_one_core": 6.09949163847194,
+              "rss_peak_MiB": 77.38671875
+            }
+          ],
+          "selection": [
+            {
+              "devices": 50,
+              "baseline_MiB": 20.3984375,
+              "installed_MiB": 24.85546875,
+              "phases": {
+                "catalog.activate": {
+                  "peak_MiB": 25.97265625,
+                  "followup_median_MiB": 26.3359375,
+                  "followup_cpu_percent_one_core": 0.19999221118349486,
+                  "cpu_window_ms_range": [
+                    49.999999999999986,
+                    60.0
+                  ],
+                  "commands_pending_at_commit": 3,
+                  "final_anon_delta_MiB": 1.40234375,
+                  "final_file_delta_MiB": 3.984375
+                },
+                "catalog.rollback": {
+                  "peak_MiB": 26.734375,
+                  "followup_median_MiB": 26.830078125,
+                  "followup_cpu_percent_one_core": 0.2666575986726377,
+                  "cpu_window_ms_range": [
+                    39.99999999999998,
+                    40.00000000000001
+                  ],
+                  "commands_pending_at_commit": 3,
+                  "final_anon_delta_MiB": 1.98828125,
+                  "final_file_delta_MiB": 4.05078125
+                }
+              }
+            },
+            {
+              "devices": 200,
+              "baseline_MiB": 25.73828125,
+              "installed_MiB": 30.06640625,
+              "phases": {
+                "catalog.activate": {
+                  "peak_MiB": 33.9609375,
+                  "followup_median_MiB": 33.75390625,
+                  "followup_cpu_percent_one_core": 0.8666217958196367,
+                  "cpu_window_ms_range": [
+                    120.0,
+                    139.99999999999997
+                  ],
+                  "commands_pending_at_commit": 3,
+                  "final_anon_delta_MiB": 3.89453125,
+                  "final_file_delta_MiB": 3.98046875
+                },
+                "catalog.rollback": {
+                  "peak_MiB": 35.2109375,
+                  "followup_median_MiB": 34.791015625,
+                  "followup_cpu_percent_one_core": 0.9332556272344408,
+                  "cpu_window_ms_range": [
+                    109.99999999999999,
+                    140.0
+                  ],
+                  "commands_pending_at_commit": 3,
+                  "final_anon_delta_MiB": 4.90625,
+                  "final_file_delta_MiB": 4.04296875
+                }
+              }
+            },
+            {
+              "devices": 1000,
+              "baseline_MiB": 76.3671875,
+              "installed_MiB": 80.53125,
+              "phases": {
+                "catalog.activate": {
+                  "peak_MiB": 89.515625,
+                  "followup_median_MiB": 89.46875,
+                  "followup_cpu_percent_one_core": 3.399836971694429,
+                  "cpu_window_ms_range": [
+                    530.0,
+                    550.0
+                  ],
+                  "commands_pending_at_commit": 3,
+                  "final_anon_delta_MiB": 9.296875,
+                  "final_file_delta_MiB": 3.8125
+                },
+                "catalog.rollback": {
+                  "peak_MiB": 102.109375,
+                  "followup_median_MiB": 97.6875,
+                  "followup_cpu_percent_one_core": 3.3331474685854836,
+                  "cpu_window_ms_range": [
+                    489.9999999999998,
+                    509.9999999999998
+                  ],
+                  "commands_pending_at_commit": 3,
+                  "final_anon_delta_MiB": 17.37109375,
+                  "final_file_delta_MiB": 3.859375
+                }
+              }
+            }
+          ],
+          "verified_actuations": 408
+        },
+        "remaining": [
+          "Longer repeated-generation/soak observation of anonymous retention, particularly 1000-device rollback",
+          "Live allocation/execution attribution before reducing inventory/serialization/candidate ownership",
+          "Large changed manufacturer catalogs, maximum-size packages and complete connector workloads",
+          "Uncontended/reference-platform validation before comparisons or acceptance"
+        ]
+      },
+      "button_event_review": {
+        "container": "zeesm-button-event-resources",
+        "id": "2d9436f4356bffacfa631874b21465f7913786489eaaffc741dd2af7e7bb2d04",
+        "started_at": "2026-10-03T12:56:51.121478725Z",
+        "source_archive_sha256": "db0b2e36cefd8193224e6163f2460e92a7be2c96e3edb4cbca793d93c6167398",
+        "build_revision": "button-events-worktree-db0b2e36cefd",
+        "base_commit": "0bbc1a13de83e86e0b4b5b5e21621f755219d379",
+        "source": "work/button-event-resources/source.tar",
+        "output": "work/button-event-resources/results",
+        "runner": "work/run_button_resources.sh",
+        "status": "completed successfully; diagnostic evidence reviewed",
+        "sequence": "One optimized build; 3 sequential 50/200/1000 base matrix repetitions, then 3 repetitions of API-only and API+MQTT event workloads at those sizes.",
+        "concurrent_activity": "Light documentation and code review permitted; no comparison or acceptance claim.",
+        "pending": false,
+        "finished_at": "2026-10-03T13:12:19.621884+00:00",
+        "exit_code": 0,
+        "summary": [
+          {
+            "devices": 50,
+            "workload": "reports+commands",
+            "median_rss_MiB": 21.3671875,
+            "max_sampled_rss_MiB": 21.37109375,
+            "median_cpu_percent_one_core": 0.5999557082102124
+          },
+          {
+            "devices": 200,
+            "workload": "reports+commands",
+            "median_rss_MiB": 26.09375,
+            "max_sampled_rss_MiB": 26.19921875,
+            "median_cpu_percent_one_core": 1.4998997742969506
+          },
+          {
+            "devices": 1000,
+            "workload": "reports+commands",
+            "median_rss_MiB": 77.29296875,
+            "max_sampled_rss_MiB": 77.6640625,
+            "median_cpu_percent_one_core": 5.899625616248172
+          },
+          {
+            "devices": 50,
+            "workload": "events+API",
+            "median_rss_MiB": 19.0546875,
+            "max_sampled_rss_MiB": 21.48828125,
+            "median_cpu_percent_one_core": 1.679321115925866
+          },
+          {
+            "devices": 200,
+            "workload": "events+API",
+            "median_rss_MiB": 26.07421875,
+            "max_sampled_rss_MiB": 26.28515625,
+            "median_cpu_percent_one_core": 2.7974738136361967
+          },
+          {
+            "devices": 1000,
+            "workload": "events+API",
+            "median_rss_MiB": 76.8984375,
+            "max_sampled_rss_MiB": 77.22265625,
+            "median_cpu_percent_one_core": 10.729689186825965
+          },
+          {
+            "devices": 50,
+            "workload": "events+API+MQTT",
+            "median_rss_MiB": 21.4609375,
+            "max_sampled_rss_MiB": 23.734375,
+            "median_cpu_percent_one_core": 2.215668780367244
+          },
+          {
+            "devices": 200,
+            "workload": "events+API+MQTT",
+            "median_rss_MiB": 31.4375,
+            "max_sampled_rss_MiB": 33.7109375,
+            "median_cpu_percent_one_core": 3.8858379918965653
+          },
+          {
+            "devices": 1000,
+            "workload": "events+API+MQTT",
+            "median_rss_MiB": 97.0703125,
+            "max_sampled_rss_MiB": 102.203125,
+            "median_cpu_percent_one_core": 19.03214834979131
+          }
+        ],
+        "verified_api_events": 12722,
+        "normal_matrix_verified_actuations": 390,
+        "limitations": [
+          "Synthetic standard devices; one remote per network plus twelve-property devices.",
+          "Half the configured raw commands are intentionally rejected malformed/direction/endpoint fixtures.",
+          "API events are counted and checked; MQTT broker output is covered by E2E, not individually counted here.",
+          "No physical radio, manufacturer handler, UI browser or MCP consumer load.",
+          "Sampled RSS/CPU on a shared development host; no comparative or acceptance claim.",
+          "Only first and last command outcomes checked; this is not the complete acceptance workload.",
+          "Predates the native Default Response implementation; no measurement claim for those edits.",
+          "No allocation/execution attribution or complete resource acceptance."
+        ]
+      }
+    },
+    "physical_radio_validation": "unverified",
+    "ha_validation": "excluded",
+    "all_features_compile": "Earlier all-feature compilation passed; this batch verifies the stable non-HA feature set and core-only build. HA integration remains excluded.",
+    "catalog_install_validation": "Nine new managed-installation daemon/emulator tests pass. Affected runs pass 27 catalog cases (including eight of the new cases), 28 configuration cases, 12 artifact cases and 11 storage cases; subsets overlap and do not add unique test counts. Final nine-case installation rerun, all 30 unit tests, strict all-feature/all-target Clippy and the core-only build pass. Independent API validation covers 92 schemas and 78 admission/live-response cases. Totals retain earlier native/transport and other application evidence; this was not a fresh execution of all 363 tests. Managed UI/activation/rollback are covered separately by catalog_selection_validation.",
+    "catalog_retained_content_validation": "Three new retained-content cases pass with real daemon/emulator control. The full affected catalog subset passes 35 tests, with one fixture exporter ignored; three catalog disk unit tests and strict non-HA all-target Clippy pass. Checks cover pinned lazy file identity, all member hashes/lengths, missing/extra content, provenance semantics, receipt non-authority and Unix links/FIFOs/permissions. This is a library prerequisite; daemon activation and rollback are covered separately by catalog_selection_validation. No fresh full 370-test run is claimed.",
+    "catalog_selection_validation": "Ten new selection cases and the 110-case affected application subset pass; 30 units, strict non-HA all-target Clippy and formatting pass. Independent contract validation passes 97 schemas and 80 cases. Fourteen affected browser workflows pass. Fixed-snapshot background diagnostics completed with 408 verified actuations; physical hardware, complete storage fault coverage and full-product acceptance remain unverified.",
+    "device_event_validation": {
+      "rust": "7 cases pass in work/button-batch-output-endpoints.log; 2 authoring/compiler cases pass in work/button-batch-schema-e2e.log",
+      "schema": "13 profiles and 57 independent boundaries pass in work/button-profile-schema-final.log",
+      "clippy": "strict non-HA all-target check passes in work/button-batch-clippy-final.log",
+      "headless": "core-only check passed for the event implementation before final feature-independent output-cluster matching/guard changes",
+      "browser": "3 viewport workflows in work/button-batch-browser.log and 1 event workflow in work/button-batch-browser-repair.log",
+      "limits": "Other event families, manufacturer-specific mappings and physical remote behavior remain outstanding. Native Default Responses are verified separately below."
+    },
+    "default_response_validation": {
+      "units": 31,
+      "native_gateway_cases": 112,
+      "affected_application_cases": 3,
+      "strict_non_ha_all_target_clippy": "passed",
+      "headless": "passed",
+      "browser": "unchanged UI; prior event/viewport evidence reused",
+      "logs": [
+        "work/default-response-units.log",
+        "work/default-response-gateways.log",
+        "work/default-response-application-repair.log",
+        "work/default-response-clippy.log",
+        "work/default-response-headless.log"
+      ],
+      "limits": "On/Off and Level Control indications only. Physical radio/remote behavior and native response workload profiling remain unverified. Initial fixture audit included startup traffic; repaired boundary preserves its prefix. Decoder assertions now check explicit wire errors."
+    },
+    "measurement_timing": {
+      "implemented": true,
+      "scope": "All resource harness entry points; setup through teardown monotonic elapsed seconds, UTC boundaries and separate sampling durations. Build time is outside case timing.",
+      "smoke": "work/measurement-timing-smoke.json",
+      "smoke_case_elapsed_seconds": 6.435274727002252,
+      "old_evidence": "Full per-case elapsed time unavailable where it was not recorded; historical sampling windows remain identified separately."
+    },
+    "network_capability_validation": {
+      "units": 31,
+      "native_gateway_cases": 116,
+      "affected_application_cases": 5,
+      "browser_workflows": 4,
+      "openapi_schemas": 99,
+      "independent_admission_cases": 80,
+      "strict_non_ha_all_target_clippy": "passed with CARGO_BUILD_JOBS=1 after host allocation error",
+      "core_only_build": "passed",
+      "formatting": "passed",
+      "logs": [
+        "work/network-capability-units.log",
+        "work/network-capability-native.log",
+        "work/network-capability-isolation.log",
+        "work/network-capability-availability.log",
+        "work/network-capability-input.log",
+        "work/network-capability-browser.log",
+        "work/network-capability-contract.log",
+        "work/network-capability-clippy-retry.log",
+        "work/network-capability-headless.log",
+        "work/network-capability-format.log"
+      ],
+      "limits": "Attach facts and recovery diagnostics only; independent runtime controls, autostart, full coordinator editor, formation, security state and physical validation remain incomplete. No new resource measurement or efficiency acceptance claim; significant lifecycle resource review remains pending.",
+      "initial_failure": "work/network-capability-clippy.log records host Cannot allocate memory while reading a source file; successful single-job retry retained separately."
+    },
+    "network_runtime_validation": {
+      "status": "affected batch passed; resource review pending",
+      "units": 31,
+      "native_regression_cases": 120,
+      "configuration_cases": 28,
+      "shutdown_cases": 4,
+      "new_application_cases": 9,
+      "new_native_cases": 4,
+      "new_browser_workflows": 1,
+      "strict_clippy": "passed with warnings denied",
+      "resource_review": {
+        "status": "diagnostic matrix completed; attribution and acceptance pending",
+        "scope": "Retained 063ee20-based source snapshot; predates coordinator settings"
+      },
+      "limits": "No physical radio evidence. Coordinator editor, live radio settings, formation/security, backup/migration and complete product acceptance remain outstanding.",
+      "core_only_build": "passed",
+      "formatting": "passed",
+      "openapi_schemas": 102,
+      "independent_admission_cases": 80,
+      "resource_harness_smoke": "passed; debug binary, 50-device single case; validates harness only",
+      "evidence": {
+        "work/network-runtime-units.log": "665a9b75e7c8eee2231f870ed9189f63fb1a35a5243df05f16793d18fd269e72",
+        "work/network-runtime-native.log": "e9965c3ea9c7425fc92e4c9cfe9452c7c202da89562fde317a9b77259251e5f9",
+        "work/network-runtime-configuration.log": "320cb6088a8706a9c538598a2b70d7388a0cae15d8c3ec3d411e9c133efc10bf",
+        "work/network-runtime-shutdown.log": "def7cecdf51dd5111b2cffacea53f358b2f720b539471d7074a83920fbbb5933",
+        "work/network-runtime-final-controls.log": "1e605a20df055a9363b21fea5b626f9c3baa794326ff22d9defa904ad7602086",
+        "work/network-runtime-final-native.log": "f7ea68d23c788e9046740fdb0671c3529398010c13627f842421c1019df62bc5",
+        "work/network-runtime-final-clippy.log": "8710a62e5f5318788a3ec0e34f180115d311d27a0f10367b7596217c81cfcf16",
+        "work/network-runtime-headless.log": "7f4591cadefff49be9d3fb3efdced3beca3aa9ba45b249e0e29f0c34ef066b6f",
+        "work/network-runtime-contract.log": "07fdb56f83a231c4b9bb70fcdf795681a4e1d4bccf6444ca028dc0ceb9cd77a2",
+        "work/network-runtime-format-check.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "work/network-runtime-browser-final.log": "1a31556952e7b43d940c490c1bf57a137976aed2ade64bfc855fb0758129ca76"
+      },
+      "initial_failures": "Preserved work logs include operation-log API compilation repair, corrected fixture helper/HTTP status/JSON-column trigger, and Clippy large-enum finding fixed by bounded pending-command ownership.",
+      "resource_job": {
+        "container": "zeesm-network-runtime-resources",
+        "id": "2a8b0fdc13e383b6661772841a9eb9a72ff6c2c6b8cb6bf39d87072d6411617b",
+        "image_id": "sha256:15e3ea7b6be6319766a605406335f7bcf340dd9e44eab55d20b4103b390ca64d",
+        "runner_sha256": "7bb68aae506e242d8476b6d48bb9c335f79528ce2f34d04ddf22252187ca259f",
+        "started_at": "2026-10-03T15:14:17.794408384Z",
+        "source_archive_sha256": "9c1bde2f39384b1eba8fed7d17c51eb8ed82e413014d2ebcc818cc1ff32dc0a0",
+        "build_revision": "network-runtime-worktree-9c1bde2f3938",
+        "base_commit": "063ee20049fb6543ccf35b6c4efb689b30675c53",
+        "source": "work/network-runtime-resources/source.tar",
+        "output": "work/network-runtime-resources/results",
+        "runner": "work/run_network_runtime_resources.sh",
+        "status": "completed; container exited 0",
+        "sequence": "One optimized build, then three repetitions each at 50/200/1000: sequential report/control and stop/stopped/start/restarted/restart workloads; then event/API and event/API/MQTT cases.",
+        "timing": "Each case records setup-through-teardown monotonic elapsed seconds; build elapsed is separate.",
+        "concurrent_activity": "Independent documentation/source review and unrelated host services; diagnostic only. No overlapping Cargo build at dispatch. Coordinator editor source work, UI build and Rust compile check during the later event cases; diagnostic-only results.",
+        "finished_at": "2026-10-03T15:37:17.132468+00:00"
+      }
+    },
+    "coordinator_settings_validation": {
+      "date": "2026-10-03",
+      "scope": "Shared typed coordinator configuration, independent consumer preservation and optional editor",
+      "new_e2e_cases": 8,
+      "configuration_regression_cases": 28,
+      "network_runtime_regression_cases": 9,
+      "affected_browser_workflows": 2,
+      "strict_clippy": "passed",
+      "headless_build": "passed",
+      "formatting": "passed",
+      "openapi_schemas": 106,
+      "independent_api_cases": 81,
+      "evidence": {
+        "work/coordinator-settings-verified.log": "1c80e9ae22a366e750be931255cbf08abada9c29fbe1e7d0e004d3a94f3261dc",
+        "work/coordinator-settings-configuration.log": "fafb3a8ce478384aeee3fa349540c9df273d938f09a6101f0e70688eb097f3ae",
+        "work/coordinator-settings-runtime.log": "d84a6ac0247559f8c69002193ec2d9af45ab06e085491de0803418aedf669f8e",
+        "work/coordinator-settings-clippy-final.log": "b83983f25af20c29618a7ad9b177c51521a210e6689f17562f210fe14464b07d",
+        "work/coordinator-settings-contract.log": "a619a4a4e94303462beba87b5f244673f63b1861ea167694d415cad046be6938",
+        "work/coordinator-settings-headless.log": "91dfde9bb8dab0f42276eb2059fff8a8e72b7a340a55517248b0851f9e58eedc",
+        "work/coordinator-settings-format.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "work/coordinator-settings-ui-build.log": "516f1dccb3feadb9257273e7a296eb59c92d18ee67b4501325bf6b16121d4135",
+        "work/coordinator-settings-browser-final.log": "7e94e9f39ff03882cdf4f872faf7411cb4d50072d96b59e2e2858dc297177a5f"
+      },
+      "prior_failures": "Retained logs document corrected WebSocket method and combobox fixture locators, and the Clippy map-entry correction.",
+      "resource_review": "Typed name-save diagnostic cases completed at 50/200/1000 with three repetitions; retained network-registry-map-cbc105c manifest. Registry exchanges and full resource acceptance remain pending.",
+      "limits": "No native channel/power/formation/logging implementation or physical support claim; full product acceptance remains false."
+    },
+    "network_registry_map_validation": {
+      "status": "passed affected checks; physical maps and established-radio exchanges pending",
+      "resource_review": {
+        "status": "nine completed cases, three repetitions at 50/200/1000; diagnostic-only coverage",
+        "remaining": "Enabled connector workloads, complete allocation/execution profiling, physical radios, reference hardware and acceptance workloads"
+      }
+    },
+    "backup_file_validation": {
+      "status": "passed_file_boundaries_only",
+      "tests": 16,
+      "archive_and_cli": 7,
+      "application_records": 5,
+      "portable_coordinator_records": 3,
+      "independent_go_age_interoperability": 1,
+      "independent_age_version": "1.1.1",
+      "strict_non_ha_clippy": "passed",
+      "limitations": [
+        "file evidence alone does not establish shared export/restore; managed emulator export is covered separately",
+        "cross-member/catalog/identity validation and durable recovery incomplete",
+        "native security-state transfer and physical validation pending",
+        "50/200/1000 active export diagnostic completed; restore/complete acceptance pending"
+      ],
+      "headless_build": "passed"
+    },
+    "managed_backup_export": {
+      "status": "passed_emulator_export_boundaries",
+      "new_e2e": 11,
+      "affected_regression": 43,
+      "unit_and_file_checks": 47,
+      "affected_browser_workflows": 4,
+      "independent_schemas": 117,
+      "independent_admission_live_cases": 83,
+      "strict_clippy": "passed",
+      "headless_build": "passed",
+      "resource_review": "Export diagnostic and its reduced-compression follow-up completed. Full acceptance remains pending.",
+      "limitations": [
+        "native security export/import and physical validation remain unavailable",
+        "complete restore, journal recovery and coordinator exchanges remain required",
+        "no product acceptance claim"
+      ]
+    },
+    "coordinator_recovery": {
+      "storage_tests": 9,
+      "daemon_emulator_tests": 29,
+      "radio_restore_security_tests": 20,
+      "browser_workflows": 1,
+      "scope": "Explicit owned-coordinator recovery and uncertain-write reconciliation via API/MCP stdio/MQTT and optional UI",
+      "limitations": "Physical writers, full archive restore, automatic checkpoint refresh/recovery, HTTP MCP-specific recovery, native resources and allocation/execution profiling remain pending."
+    },
+    "ember_espzb": {
+      "native_rust_cases": 39,
+      "configuration_cross_connector_cases": 8,
+      "independent_live_api_cases": 83,
+      "independent_schemas": 118,
+      "browser_workflows": 1,
+      "strict_clippy": "passed",
+      "resource_review": "Shared recovery matrix completed; native-driver load profiling pending.",
+      "limitations": "Attach and documented simulator behavior verified; complete native lifecycle/security and independent physical validation pending."
+    },
+    "coordinator_recovery_resources": {
+      "devices": [
+        50,
+        200,
+        1000
+      ],
+      "repetitions": 3,
+      "verified_recoveries": 105,
+      "status": "diagnostic completed; profiling and acceptance pending"
+    },
+    "transmit_power": {
+      "daemon_emulator_cases": 52,
+      "native_espzb_cases": 9,
+      "ember_power_cases": 2,
+      "library_cases": 48,
+      "browser_workflows": 16,
+      "openapi_schemas": 119,
+      "independent_admission_cases": 83,
+      "physical_validation": "unverified",
+      "acceptance_reached": false,
+      "resource_verified_cycles": 100
+    },
+    "backup_archive_consistency": {
+      "status": "passed archive consistency boundary; managed destination restore remains incomplete",
+      "file_and_cli": 25,
+      "daemon_emulator_export": 8,
+      "native_export_functions": 2,
+      "native_versions": [
+        13,
+        14,
+        16,
+        17,
+        18,
+        19
+      ],
+      "library": 48,
+      "strict_full_headless_clippy": "passed",
+      "limitations": [
+        "Initial native positive case failed during existing radio export before invoking the new archive validator. No native export implementation was changed. Focused rerun passed all six wire versions; original failure is retained and its cause remains unestablished.",
+        "Candidate normalization was added after initial archive/emulator checks; nine bundle tests and the native positive matrix passed with the final implementation, followed by the focused daemon/emulator export/retry/restart case.",
+        "The independent external Go age interoperability test remains ignored in this invocation; prior interoperability evidence is retained separately.",
+        "No UI or public API changes; no browser or full non-HA acceptance regression required by this local-file boundary.",
+        "Restore destination/catalog authority, activation journaling, native security writers, safe counter procedures and hardware migration remain incomplete.",
+        "Resource ownership review only. Complete managed restore matrix and profiling remain pending at its significant delivery-batch boundary. No resource measurement or acceptance improvement is claimed."
+      ]
+    },
+    "ember_durable_backup_capture": {
+      "status": "passed affected checks; native restore incomplete",
+      "native_versions": [
+        13,
+        14,
+        16,
+        17,
+        18,
+        19
+      ],
+      "temporary_pairing_authorizations": "excluded explicitly; no transient-key slot scans",
+      "persistent_security_faults_rejected": 11,
+      "resource_review": "Completed: shared-host export diagnostic, three repetitions at 50/200/1000; complete restore, profiling and acceptance remain pending."
+    },
+    "ember_native_restore_writer": {
+      "status": "native wire writer verified; managed native recovery incomplete",
+      "protocol_versions": [
+        13,
+        14,
+        16,
+        17,
+        18,
+        19
+      ],
+      "physical_firmware_verified": false,
+      "api_recovery_enabled": false,
+      "remaining": [
+        "Proven native source-counter freshness; private native snapshot retention is implemented separately",
+        "Shared recovery journal and interrupted-write reconciliation",
+        "Alternate network key and remaining security modes",
+        "Cross-family migration and physical firmware tests"
+      ],
+      "resource_review": "On-demand bounded writer, same transport tasks and budgets; no idle cache/task/dependency. Full 50/200/1000 native recovery measurements and profiles pending for the connected recovery batch. No new RAM/CPU or acceptance claim."
+    },
+    "ember_private_snapshots": {
+      "status": "implemented with independent fixtures; native managed recovery unavailable",
+      "protocol_versions": [
+        13,
+        14,
+        16,
+        17,
+        18,
+        19
+      ],
+      "native_restorable": false,
+      "physical_firmware_verified": false,
+      "coverage": [
+        "Private native companion rotation, digest/firmware validation and pinned intent retention",
+        "Stop/export snapshot without NETWORK_INIT or a second connection",
+        "Stopped token-layout/identity/counter rejection and persistent security failure cases",
+        "Shared export/recovery and browser status regression"
+      ],
+      "remaining": [
+        "Live and periodic capture",
+        "Verified firmware counter procedure",
+        "Managed native restore and interruption reconciliation",
+        "Physical radios and complete product acceptance"
+      ],
+      "resource_review": {
+        "status": "diagnostic matrix complete; native maximum-table/CPU profiling and acceptance pending",
+        "devices": [
+          50,
+          200,
+          1000
+        ],
+        "repetitions": 3,
+        "verified_exports": 120,
+        "native_devices_per_case": 1
+      },
+      "unique_rust_test_functions": 54,
+      "browser_test_functions": 7,
+      "strict_full_all_target_clippy": true
+    },
+    "live_coordinator_snapshot": {
+      "unique_rust_test_functions": 97,
+      "browser_test_functions": 8,
+      "openapi_schemas": 121,
+      "independent_admission_and_live_response_cases": 84,
+      "strict_full_and_headless_clippy": true,
+      "limitations": [
+        "Periodic/change-triggered capture remains incomplete.",
+        "Native managed restore remains disabled; native and all live snapshots restorable=false pending verified firmware counter procedure.",
+        "Independent wire emulators; no physical radio compatibility or recovery guarantee.",
+        "Resource diagnostic retained separately; acceptance unchanged."
+      ]
+    },
+    "znp_backup_restore": {
+      "status": "passed affected emulator E2E and physical export; physical restore needed one out-of-band correction",
+      "nv_layouts": [
+        "Z-Stack 3.x.0 aligned",
+        "Z-Stack 3.0.x aligned",
+        "Z-Stack 3.0.x packed"
+      ],
+      "restore_firmware": "Z-Stack 3.x.0 only",
+      "physical_firmware_verified": "SLZB-Ultima3 CC2674P10, Z-Stack 3.x.0 build 20260310: export and restore; the corrected writer moved the host-stack network onto the radio on 2026-10-15 with the coordinator address written and the security state verified, and devices answered afterwards",
+      "remaining": [
+        "Z-Stack 3.0.x restore",
+        "Stop checkpoint and autostart restore over high-latency links",
+        "50/200/1,000 resource measurement of the Z-Stack capture and restore"
+      ],
+      "resource_review": "On-demand temporary session on the existing transport; no idle task, cache or dependency. Not measured in the 50/200/1,000 matrix (the matrix uses the managed emulator); pending."
+    }
+  },
+  "delivery_batches": [
+    {
+      "id": "espzb-network-creation-20261004",
+      "scope": "Native ESPZB creation and shared API/MQTT/MCP/UI workflow",
+      "acceptance_reached": false,
+      "resource_review": {
+        "status": "diagnostic completed; profiling and acceptance pending",
+        "devices": [
+          50,
+          200,
+          1000
+        ],
+        "repetitions": 3,
+        "verified_formations": 9
+      }
+    },
+    {
+      "id": "ember-backup-20261004",
+      "scope": "Native Ember/EZSP encrypted export through the shared operation and optional UI",
+      "acceptance_reached": false,
+      "resource_review": {
+        "status": "diagnostic matrix and one allocation profile completed; CPU attribution and acceptance pending",
+        "devices": [
+          50,
+          200,
+          1000
+        ],
+        "repetitions": 3,
+        "verified_exports": 9,
+        "native_devices_per_case": 1,
+        "allocation_profile_devices": 200,
+        "allocation_profile_repetitions": 1
+      }
+    },
+    {
+      "id": "automatic-recovery-20261004",
+      "scope": "Shared owned-emulator automatic startup recovery and live network policy UI",
+      "acceptance_reached": false,
+      "resource_review": {
+        "status": "diagnostic matrix and one allocation profile completed; optimization review, CPU attribution and acceptance pending",
+        "devices": [
+          50,
+          200,
+          1000
+        ],
+        "repetitions": 3,
+        "verified_recoveries": 114,
+        "allocation_profile_devices": 200,
+        "allocation_profile_repetitions": 1
+      }
+    },
+    {
+      "id": "checkpoint-refresh-20261004",
+      "scope": "Private automatic stopped-session emulator checkpoint capture, configuration/graceful shutdown and shared connector/UI outcomes",
+      "acceptance_reached": false,
+      "resource_review": {
+        "status": "diagnostic matrix and one allocation profile completed; further optimization, CPU attribution and acceptance pending",
+        "devices": [
+          50,
+          200,
+          1000
+        ],
+        "repetitions": 3,
+        "verified_recoveries": 111,
+        "allocation_profile_devices": 200,
+        "allocation_profile_repetitions": 1
+      }
+    },
+    {
+      "id": "ember-native-checkpoint-20261004",
+      "scope": "Private native snapshots, stopped capture and shared UI status; managed native restore remains unavailable",
+      "acceptance_reached": false,
+      "resource_review": {
+        "status": "diagnostic matrix complete; native maximum-table/CPU profiling and acceptance pending",
+        "devices": [
+          50,
+          200,
+          1000
+        ],
+        "repetitions": 3,
+        "verified_exports": 120,
+        "native_devices_per_case": 1
+      }
+    },
+    {
+      "id": "live-snapshot-20261004",
+      "scope": "Lightweight live/stopped coordinator snapshots across API/MQTT/MCP/UI with terminal cancellation preservation",
+      "acceptance_reached": false,
+      "resource_review": {
+        "status": "diagnostic matrix and allocation profile complete; native maximum-table/CPU profiling and acceptance pending",
+        "devices": [
+          50,
+          200,
+          1000
+        ],
+        "repetitions": 3,
+        "verified_snapshots": 90,
+        "native_devices_per_case": 1,
+        "allocation_profile_devices": 200,
+        "allocation_profile_repetitions": 1
+      }
+    },
+    {
+      "id": "automatic-backup-20261004",
+      "scope": "Automatic periodic and change-triggered lightweight coordinator refresh",
+      "acceptance_reached": false,
+      "resource_review": {
+        "status": "diagnostic matrix and allocation profile complete; CPU attribution, native multi-device loads and acceptance pending",
+        "devices": [
+          50,
+          200,
+          1000
+        ],
+        "repetitions": 3,
+        "native_devices_per_case": 1,
+        "allocation_profile_devices": 200,
+        "allocation_profile_repetitions": 1
+      }
+    },
+    {
+      "id": "native-recovery-20261004",
+      "scope": "Managed Ember recovery with a measured outgoing-counter bound across API/MCP/MQTT/UI",
+      "acceptance_reached": false,
+      "resource_review": {
+        "status": "diagnostic matrix complete; timed recovery workload, native multi-device tables, CPU attribution and acceptance pending",
+        "devices": [
+          50,
+          200,
+          1000
+        ],
+        "repetitions": 3,
+        "native_devices_per_case": 1
+      }
+    },
+    {
+      "id": "ota-20261004",
+      "scope": "Device OTA firmware updates across API/MCP/MQTT/UI with emulator and native Ember fixtures",
+      "acceptance_reached": false,
+      "resource_review": {
+        "status": "diagnostic matrix and 200-device allocation profile complete; physical devices, CPU attribution and acceptance pending",
+        "devices": [
+          50,
+          200,
+          1000
+        ],
+        "repetitions": 3,
+        "allocation_profile_devices": 200,
+        "allocation_profile_repetitions": 1
+      }
+    },
+    {
+      "id": "packaging-20261004",
+      "scope": "Release builds, packages, OCI images, SBOMs and validation for three architectures",
+      "acceptance_reached": false,
+      "resource_review": {
+        "status": "musl/glibc A/B complete on x86-64; ARM resource use and acceptance pending",
+        "devices": [
+          50,
+          200,
+          1000
+        ],
+        "repetitions": 3
+      }
+    },
+    {
+      "id": "release-installation-20261004",
+      "scope": "Release installation and rollback for tar archives",
+      "acceptance_reached": false,
+      "resource_review": {
+        "status": "release tooling runs offline with the daemon stopped; no daemon runtime change to review"
+      }
+    },
+    {
+      "id": "archive-restore-20261004",
+      "evidence": "tests/support/backup_restore.rs",
+      "scope": "Offline encrypted gateway archive restore and recovery of a blank emulator radio",
+      "acceptance_reached": false,
+      "resource_review": {
+        "status": "offline command; covered by the next combined daemon resource review"
+      }
+    },
+    {
+      "id": "availability-setup-20261004",
+      "scope": "Device availability timeouts and pings; automatic device setup plans",
+      "acceptance_reached": false,
+      "resource_review": {
+        "status": "pending in this batch",
+        "devices": [
+          50,
+          200,
+          1000
+        ]
+      }
+    },
+    {
+      "id": "channel-logging-20261004",
+      "scope": "Network channel change and per-network logging",
+      "acceptance_reached": false,
+      "resource_review": {
+        "status": "covered by the device-setup re-measurement of 79f6dd3; channel change and logging add no steady-state work",
+        "devices": [
+          50,
+          200,
+          1000
+        ]
+      }
+    },
+    {
+      "id": "ota-cancel-20261004",
+      "scope": "OTA transfer cancellation",
+      "acceptance_reached": false,
+      "resource_review": {
+        "status": "no steady-state cost; covered by the next milestone matrix"
+      }
+    },
+    {
+      "id": "archive-restore-api-20261004",
+      "scope": "Live gateway archive restore through API/MCP/UI",
+      "acceptance_reached": false,
+      "resource_review": {
+        "status": "on-demand operation bounded to 32 MiB archives; covered by the next milestone matrix"
+      }
+    },
+    {
+      "id": "znp-backup-20261006",
+      "scope": "Z-Stack coordinator backup capture and restore, with physical export and restore",
+      "acceptance_reached": false,
+      "resource_review": {
+        "status": "on-demand operation without idle resources; Z-Stack capture and restore not yet in the resource matrix"
+      }
+    },
+    {
+      "id": "devices-20261013",
+      "scope": "Device compatibility: IKEA remote presses and the STARKVIND purifier, KAJPLATS name and colour reporting, per-endpoint manufacturer setting names and helper arguments, Tuya thresholds, faults and schedules, meter factor reads before reporting",
+      "acceptance_reached": false,
+      "resource_review": {
+        "status": "no idle cost: decoders and generated table rows; colour lights add one binding and up to five reporting configurations at setup; unmeasured, covered by the coordinator's next matrix"
+      }
+    },
+    {
+      "id": "ui-20261013",
+      "scope": "Web UI: setup guide, network problems with recovery actions, network-scoped settings, network key changes, pending work on groups, scenes and bindings, accessibility review with axe-core, browser workflow synchronisation",
+      "acceptance_reached": false,
+      "resource_review": {
+        "status": "UI only: lazy chunks loaded when opened, no daemon change; unmeasured"
+      }
+    },
+    {
+      "id": "device-coverage-20261013",
+      "scope": "Device compatibility coverage: Tuya on/off and light settings, strict supported-device index accounting (3,736 of 4,509 definitions fully covered by definition), Develco/frient, ORVIBO, Hue, Schneider Wiser, Candeo and NodOn settings, legacy Tuya switch converters, TS0726, SiHAS, easyiot, Hue wall switch and Slacky-DIY presses, held zero readings of Tuya plugs",
+      "acceptance_reached": false,
+      "resource_review": {
+        "status": "pointer-free generated table rows (283 more manufacturer definitions, 933 more settings) and at most three held-zero deadlines per Tuya plug; unmeasured, covered by the coordinator's next matrix"
+      }
+    },
+    {
+      "id": "ui-accessibility-20261014",
+      "scope": "Web UI: browser zoom at 200 % and 400 % with reflow checks, screen-reader structure checks from the accessibility tree, in-place questions with focus handling, language pack glossaries with a consistency check and 448 consistent translations",
+      "acceptance_reached": false,
+      "resource_review": {
+        "status": "UI only: markup, CSS and one measured chip-row height; checks are test tooling; no daemon change; unmeasured"
+      }
+    },
+    {
+      "id": "ota-sleepy-20261014",
+      "scope": "OTA: Inovelli's firmware lists under a borrowed-digest policy, sleepy, lossy and deaf OTA clients and lossy Image Pages on the emulators, a sleepy end device behind the host stack's indirect queue, an honest transfer account, Smart Energy signatures as a platform limit; pairing windows that no longer wait for the Green Power commissioning broadcast",
+      "acceptance_reached": false,
+      "resource_review": {
+        "status": "one idle commissioning task and watch channel per Green Power network and a few counters per OTA job; unmeasured, covered by the coordinator's next matrix"
+      }
+    },
+    {
+      "id": "device-coverage-20261014",
+      "scope": "Device compatibility coverage: Tuya converters written as code and Tuya base options, TS110E dimmer levels and settings, SONOFF detached relays and inching with the MQTT inching_control_set composite, scene presses written into Basic, DNCKAT keys (3,811 of 4,509 definitions fully covered by definition, from 3,736)",
+      "acceptance_reached": false,
+      "resource_review": {
+        "status": "pointer-free generated table rows (184 more Tuya datapoints, 76 more manufacturer settings, one byte of light encoding per manufacturer definition), at most one Tuya base command in flight per device and one push and query time per device; unmeasured, covered by the coordinator's next matrix"
+      }
+    },
+    {
+      "id": "ash-ezsp-audit-20261014",
+      "scope": "Fixes confirmed by the external ASHv2/EZSP audit: the UG101 ASH link (timer, reject condition, nRdy, escapes, budgets, reset, read buffer), EZSP overflow as lost input, invalidCommand reasons, unicast addressing from the gateway's mapping, delivery-report matching, NCP table configuration, the blank-NCP NOT_JOINED answer, and the bounded reply queue on every native backend",
+      "acceptance_reached": false,
+      "resource_review": {
+        "status": "one reply task and a 16-slot queue per running native network, at most 4 replies in flight, a 256-byte ASH read buffer replacing one read per byte; unmeasured, covered by the coordinator's next matrix"
+      }
+    },
+    {
+      "id": "device-coverage4-20261014",
+      "scope": "Device compatibility coverage: standard properties a manufacturer table reads its own way (Stelpro, Acova, Sinopé), vendor thermostat settings, Tuya thermostats with separate power and mode datapoints and schedule triples, presses reported as attribute values or vendor commands, the reversed IAS warning byte, Yandex re-interview, metered energy, device-file settings and normalized property names (4,061 of 4,509 definitions fully covered by definition, from 3,914)",
+      "acceptance_reached": false,
+      "resource_review": {
+        "status": "pointer-free generated table rows (47 more Tuya datapoints, 10 more write aliases, 328 more manufacturer attributes, 58 more manufacturer entries), one observed value per composite Tuya thermostat, no new task, queue or cache; unmeasured, covered by the coordinator's next matrix"
+      }
+    },
+    {
+      "id": "basic-identity-read-20261015",
+      "scope": "Basic identity read in two requests that fit one unfragmented frame, with one-attribute repetition of an unanswered request and optional versions, after the KAJPLATS bulb left the single five-attribute read unanswered on Z-Stack and the host stack; ZNP emulator model of a device that does not fragment",
+      "acceptance_reached": false,
+      "resource_review": {
+        "status": "two Basic reads per interview instead of one; at most seven when a device leaves both unanswered and answers each attribute alone, two for a device that answers nothing; each bounded by the 5 s exchange deadline and the interview's; no new task, queue or cache; unmeasured, covered by the coordinator's next matrix"
+      }
+    },
+    {
+      "id": "coordinator-discovery-windows-20261016",
+      "scope": "Coordinator search from every usable IPv4 interface after the query left a Windows PC with WSL on the virtual switch; physical check with the SLZB-Ultima3 on the LAN and the Add coordinator flow",
+      "acceptance_reached": false,
+      "resource_review": {
+        "status": "one query copy per extra interface per user-started search, at most 16 of about 280 bytes; no listener, task, queue or timer; unmeasured"
+      }
+    },
+    {
+      "id": "radio-identify-20261016",
+      "scope": "One-off firmware identification of a found coordinator's radios to choose their drivers, and radio check probes that close their links when they run out of time",
+      "acceptance_reached": false,
+      "resource_review": {
+        "status": "only on Use this coordinator, one probe sequence per radio in turn with the checks, bounded by the check's times; nothing kept; unmeasured"
+      }
+    },
+    {
+      "id": "nwk-sec-audit-20261017",
+      "scope": "Response to the NWK framing and security audit: APS replay protection, counter limit, Leave options, APS sender check, Link Status split and the receive-path MIC copy in the host stack",
+      "acceptance_reached": false,
+      "resource_review": {
+        "status": "one counter per joined device that sent a link-key secured APS frame; one extra Link Status broadcast per 20 neighbour routers; unmeasured"
+      }
+    },
+    {
+      "id": "ember8-move-20261017",
+      "scope": "EmberZNet 8.0 restore and move: stored counter tokens, network-management token, extended security order; physical host-stack to EmberZNet 8.0.2 move",
+      "acceptance_reached": false,
+      "resource_review": {
+        "status": "two token reads before and up to two token writes during a restore; no runtime state; unmeasured"
+      }
+    },
+    {
+      "id": "light-router-znp-20261018",
+      "scope": "Power-on behavior for switches and lights; router addresses after a start on EmberZNet and Z-Stack; Z-Stack StartupFromApp reply limit",
+      "acceptance_reached": false,
+      "resource_review": {
+        "status": "one optional attribute read per On/Off endpoint at interview and per switch at attach; one broadcast address request per mains device the EmberZNet radio's tables lack at a start, sequential; unmeasured"
+      }
+    },
+    {
+      "id": "attempt-counters-20261018",
+      "scope": "Retries of unfinished restores and moves start above the counters failed attempts used: attempt record with the pinned intent, EmberZNet stop and measurement, deCONZ and ESPZB readback counters, raised retry floors",
+      "acceptance_reached": false,
+      "resource_review": {
+        "status": "restore path only: one SQLite update of the intent per attempt and after a failure, one NCP reset after a failed EmberZNet attempt and before an EmberZNet readback-only verification; no idle or runtime state; unmeasured"
+      }
+    },
+    {
+      "id": "ultima-stage1-20261020",
+      "scope": "SLZB-Ultima3 checks without sensors: ASH reset timing, an EmberZNet restore retry after the daemon was killed mid-write, a restore onto other EmberZNet firmware, an automatic snapshot due during a Touchlink scan on EmberZNet 9.1.1, a 300-read burst with the serial-link counters, a router held and readable without pairing after a move onto the host stack, also one that joined a network formed on EmberZNet and is not in its checkpoint (held from the network's record); emulator coverage of a restore ended by a process exit",
+      "acceptance_reached": false,
+      "resource_review": {
+        "status": "not run; tests, helpers and documentation only"
+      }
+    },
+    {
+      "id": "ultima-stage2-20261020",
+      "scope": "SLZB-Ultima3 checks with an IKEA bulb and plug and three sleepy sensors: pairing on the host stack, EmberZNet 8.0.2 and Z-Stack, moves keeping the devices, host-stack Touchlink scan, identify and reset, a read burst with the serial-link counters, and three host-stack fixes verified on the hardware (association while pairing is closed, a factory-reset device's key request, a child that moved to a router unreported); open: Z-Stack and EmberZNet 8.0.2 Touchlink scans do not list the bulb",
+      "acceptance_reached": false,
+      "resource_review": {
+        "status": "not run; one bounded per-device entry for five minutes after an association anew; unmeasured"
+      }
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+schema_version = 1
+id = "standard.color_xy"
+version = "1.2.0"
+runtime_api = 1
+vendor = "Zigbee standard"
+model = "XY color endpoint"
+description = "XY color control requires an interviewed ColorCapabilities bit. Physical compatibility unverified."
+[[matches]]
+endpoint = 1
+input_clusters = [768]
+[[matches.attributes]]
+cluster = 768
+attribute = 16394
+data_type = 25
+mask = 8
+equals = 8
+[[components]]
+key = "color_xy"
+capabilities = ["zeesm.color_xy@1"]
+[[mappings]]
+component = "color_xy"
+capability = "zeesm.color_xy@1"
+primitive = "zcl.color_x"
+endpoint = 1
+cluster = 768
+attribute = 3
+[[mappings]]
+component = "color_xy"
+capability = "zeesm.color_xy@1"
+primitive = "zcl.color_y"
+endpoint = 1
+cluster = 768
+attribute = 4
+[[setup]]
+kind = "bind"
+component = "color_xy"
+cluster = 768
+[[setup]]
+kind = "report"
+component = "color_xy"
+property = "color_x"
+minimum_interval_s = 10
+maximum_interval_s = 3600
+change_raw = 1
+[[setup]]
+kind = "report"
+component = "color_xy"
+property = "color_y"
+minimum_interval_s = 10
+maximum_interval_s = 3600
+change_raw = 1

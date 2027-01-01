@@ -1,0 +1,19 @@
+# zeesm configuration (schema 1) for SMHUB. The daemon rewrites this file when settings
+# change, so comments do not survive the first change made in the web UI.
+schema_version = 1
+data_dir = "/opt/zeesm/data"
+
+[api]
+# The hub's web interface opens applications over plain HTTP on their own port, and over
+# its HTTPS proxy on port 28787 when it was opened over HTTPS.
+listen = "0.0.0.0:8787"
+plain_http = true
+unix_socket = "/run/zeesm/api.sock"
+# Unix account allowed to administer credentials through the local socket.
+administrator_uid = 0
+
+[ui]
+enabled = true
+assets_dir = "/opt/zeesm/ui"
+# The SMHUB web interface shows the application inside a frame.
+embedding = "same_host"

@@ -1,0 +1,170 @@
+{
+ "address": {
+  "avoid": [
+   "你"
+  ],
+  "use": "您 (formal)"
+ },
+ "exceptions": [
+  {
+   "reason": "Here “backup” names the backup radio that takes over the network, not a backup copy.",
+   "term": "backup",
+   "text": "{coordinator} · backup for {network}"
+  }
+ ],
+ "locale": "zh-Hans",
+ "same_as_english": [
+  "Wi-Fi {channel}"
+ ],
+ "schema_version": 1,
+ "terms": {
+  "Zigbee network": {
+   "avoid": [],
+   "match": "Zigbee ?网络",
+   "use": "Zigbee 网络"
+  },
+  "backup": {
+   "avoid": [],
+   "match": "备份",
+   "use": "备份"
+  },
+  "backup radio": {
+   "avoid": [],
+   "match": "备用无线模块",
+   "use": "备用无线模块"
+  },
+  "binding": {
+   "avoid": [],
+   "match": "绑定",
+   "use": "绑定"
+  },
+  "channel": {
+   "avoid": [
+    "频道"
+   ],
+   "match": "信道",
+   "use": "信道"
+  },
+  "connector": {
+   "avoid": [],
+   "match": "连接器",
+   "use": "连接器"
+  },
+  "coordinator": {
+   "avoid": [],
+   "match": "协调器",
+   "use": "协调器"
+  },
+  "credential": {
+   "avoid": [],
+   "match": "凭据",
+   "use": "凭据"
+  },
+  "device": {
+   "avoid": [
+    "装置"
+   ],
+   "match": "设备",
+   "use": "设备"
+  },
+  "encrypted": {
+   "avoid": [],
+   "match": "加密",
+   "use": "加密"
+  },
+  "end device": {
+   "avoid": [],
+   "match": "终端设备",
+   "use": "终端设备"
+  },
+  "firmware": {
+   "avoid": [],
+   "match": "固件",
+   "use": "固件"
+  },
+  "gateway": {
+   "avoid": [],
+   "match": "网关",
+   "use": "网关"
+  },
+  "group": {
+   "avoid": [
+    "群组"
+   ],
+   "match": "组",
+   "use": "组"
+  },
+  "install code": {
+   "avoid": [],
+   "match": "安装码",
+   "use": "安装码"
+  },
+  "interview": {
+   "avoid": [
+    "问询"
+   ],
+   "match": "询问",
+   "use": "询问"
+  },
+  "network": {
+   "avoid": [],
+   "match": "网络|局域网",
+   "use": "网络"
+  },
+  "network key": {
+   "avoid": [],
+   "match": "网络密钥",
+   "use": "网络密钥"
+  },
+  "operation": {
+   "avoid": [],
+   "match": "操作",
+   "use": "操作"
+  },
+  "pairing": {
+   "avoid": [],
+   "match": "配对",
+   "use": "配对"
+  },
+  "profile": {
+   "avoid": [
+    "配置档案"
+   ],
+   "match": "配置文件",
+   "use": "配置文件"
+  },
+  "radio": {
+   "avoid": [
+    "射频",
+    "无线电"
+   ],
+   "match": "无线",
+   "use": "无线模块"
+  },
+  "router": {
+   "avoid": [],
+   "match": "路由器",
+   "use": "路由器"
+  },
+  "scene": {
+   "avoid": [],
+   "match": "场景",
+   "use": "场景"
+  },
+  "setting": {
+   "avoid": [],
+   "match": "设置",
+   "use": "设置"
+  },
+  "snapshot": {
+   "avoid": [],
+   "match": "快照",
+   "use": "快照"
+  },
+  "topic": {
+   "avoid": [],
+   "match": "主题",
+   "use": "主题"
+  }
+ }
+}

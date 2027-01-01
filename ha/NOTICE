@@ -1,0 +1,9 @@
+Home Assistant Core source patch and interface comparisons
+Reference: https://github.com/home-assistant/core
+Commit: 4d4dc48acb1f4f8f36b4b66fdb75e3fb0adceb52
+Copyright Home Assistant contributors; licensed under Apache-2.0.
+
+The generated patch contains upstream source context and original zeesm changes.
+Its manifest identifies every modified source file, original hash and result hash.
+The original reference checkout is unchanged. Original zeesm facade code is GPL-3.0-or-later.
+No GPL-only ZHA/zigpy implementation has been copied into the Rust daemon or facades.

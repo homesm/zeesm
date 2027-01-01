@@ -1,0 +1,31 @@
+schema_version = 1
+id = "standard.level"
+version = "1.1.0"
+runtime_api = 1
+vendor = "Zigbee standard"
+model = "Current level endpoint"
+description = "Standard current level mapping. Emulator tested; physical compatibility unverified."
+[[matches]]
+endpoint = 1
+input_clusters = [8]
+[[components]]
+key = "level"
+capabilities = ["zeesm.level@1"]
+[[mappings]]
+component = "level"
+capability = "zeesm.level@1"
+primitive = "zcl.level"
+endpoint = 1
+cluster = 8
+attribute = 0
+[[setup]]
+kind = "bind"
+component = "level"
+cluster = 8
+[[setup]]
+kind = "report"
+component = "level"
+property = "level"
+minimum_interval_s = 1
+maximum_interval_s = 3600
+change_raw = 1

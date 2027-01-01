@@ -1,0 +1,51 @@
+#!/bin/sh
+
+. /usr/lib/smhub/service-helpers.sh
+
+PKG_NAME="zeesm"
+SERVICE_NAME="zeesm"
+AUTOSTART_FILE="/opt/share/services/${SERVICE_NAME}.autostart"
+CONFIG=/opt/zeesm/etc/zeesm.toml
+CONFIG_DIR=${CONFIG%/*}
+DATA_DIR=/opt/zeesm/data
+MODEL=""
+
+if [ -r /usr/lib/eeprom/eeprom-read.sh ]; then
+    . /usr/lib/eeprom/eeprom-read.sh
+    MODEL=$(eeprom_get_model)
+fi
+
+# The configuration and the data are private to the service's account, as the daemon
+# writes them, before anything is written there; a failed step stops the installation
+# before the service starts.
+mkdir -p "$CONFIG_DIR" "$DATA_DIR" || exit 1
+chmod 0700 "$CONFIG_DIR" "$DATA_DIR" || exit 1
+
+if [ ! -f "$CONFIG" ]; then
+    echo "Installing default configuration file"
+    cp /var/lib/opkg/info/zeesm.zeesm.toml "$CONFIG" || exit 1
+
+    # The hub's first Zigbee radio is on a SoC UART, which coordinator discovery does not
+    # list, so it is added here. No network is created; the owner does that in the web UI.
+    case "$MODEL" in
+        *nanomg*|nanomr5*) BACKEND=ember ;;
+        *) BACKEND=znp ;;
+    esac
+    cat >> "$CONFIG" <<EOF || exit 1
+
+[[coordinators]]
+id = "$(cat /proc/sys/kernel/random/uuid)"
+name = "SMHUB radio 1"
+backend = "$BACKEND"
+transport = "serial:/dev/ttyS1"
+serial = { baud = 115200, flow_control = "none" }
+EOF
+fi
+
+chown -R smlight:smlight "$CONFIG_DIR" "$DATA_DIR" || exit 1
+chmod 0600 "$CONFIG" || exit 1
+
+pkg_openrc_install "${PKG_NAME}" "${SERVICE_NAME}" "${AUTOSTART_FILE}"
+pkg_service_restart "${PKG_NAME}"
+
+exit 0

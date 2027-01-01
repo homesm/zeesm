@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>zeesm features</title>
+<meta name="description" content="Every zeesm feature in plain English: lightweight design, several networks, a backup coordinator, Zigbee 4.0, ZigbeeHostStack, ESP32, AI assistants, coordinator discovery, the channel analyzer, Linux and Windows.">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add("js")</script>
+<script src="script.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="index.html" aria-label="zeesm home">z<span>ee</span>sm</a>
+  <nav class="site-nav" aria-label="Site">
+    <a href="index.html">Home</a>
+    <a href="features.html" aria-current="page">Features</a>
+    <a href="how-it-works.html">How it works</a>
+  </nav>
+</div></header>
+
+<main id="main">
+<div class="page-intro"><div class="wrap">
+  <p class="eyebrow">Features</p>
+  <h1>Everything zeesm does</h1>
+  <p class="lead">zeesm looks after your Zigbee devices: it pairs them, controls them, keeps them healthy and lets your other apps use them. Here is each feature in plain English, starting with the highlights.</p>
+</div></div>
+<nav class="toc-bar" aria-label="On this page"><div class="wrap toc">
+    <a href="#lightweight">Lightweight</a>
+    <a href="#networks">Several networks</a>
+    <a href="#backup-coordinator">Backup coordinator</a>
+    <a href="#zigbee-4">Zigbee 4.0</a>
+    <a href="#host-stack">ZigbeeHostStack</a>
+    <a href="#esp32">ESP32</a>
+    <a href="#mcp">AI assistants</a>
+    <a href="#discovery">Coordinator discovery</a>
+    <a href="#channel-analyzer">Channel analyzer</a>
+    <a href="#platforms">Linux and Windows</a>
+    <a href="#more">Everything else</a>
+</div></nav>
+
+<div class="wrap">
+
+<section class="feature" id="lightweight">
+  <div class="text">
+    <p class="num">01 · FAST AND LIGHTWEIGHT</p>
+    <h2>Small enough for a small board</h2>
+    <p>zeesm was made to run Zigbee on small, low-power boards, so every part of it is built to stay small.</p>
+    <ul class="checks">
+      <li>Under 40&nbsp;MB of memory with 200 devices, and under 65&nbsp;MB with 1,000.</li>
+      <li>One program, written in Rust. No MQTT broker, Node.js or Python to install.</li>
+      <li>Parts you don't use, such as the web app, MQTT or the AI connection, do no work until you switch them on.</li>
+      <li>Every queue, cache and history has a fixed upper limit, so a busy network or a slow app can't make it grow without end.</li>
+      <li>Ready-made builds for 64-bit PCs and for 32-bit and 64-bit ARM boards.</li>
+    </ul>
+    <p class="note">Memory measured with simulated devices on a PC, one run per size. <a href="how-it-works.html#memory">How we measured</a></p>
+  </div>
+  <figure class="shot">
+    <div class="frame plain"><img src="img/diagnostics-memory.png" width="1094" height="660" alt="Diagnostics screen: memory in use 30 MiB, CPU 0%, program size 37.9 MiB, two Zigbee networks running, one coordinator in use." loading="lazy"></div>
+    <figcaption>Our live gateway: 30&nbsp;MiB of memory with two networks running.</figcaption>
+  </figure>
+</section>
+
+<section class="feature flip" id="networks">
+  <div class="text">
+    <p class="num">02 · SEVERAL NETWORKS AT ONCE</p>
+    <h2>Many networks, one app</h2>
+    <p>One zeesm can run many Zigbee networks at the same time. Each network has its own coordinator, its own channel and its own devices. You can start, stop, back up or remove one without touching the others.</p>
+    <ul class="checks">
+      <li>Mix coordinators: Texas Instruments, Silicon Labs, ConBee and RaspBee, Digi XBee and ESP32.</li>
+      <li>A coordinator with two radios, like the SLZB-Ultima3 in the screenshot, runs two networks at once.</li>
+      <li>Park a network you don't need right now. It keeps its devices but takes no memory until you load it again.</li>
+      <li>Choose for each network which apps, such as MQTT tools or AI assistants, may see it.</li>
+    </ul>
+  </div>
+  <figure class="shot">
+    <div class="frame"><img src="img/networks.png" width="1366" height="900" alt="Networks screen: Garden runs on the TI radio, Kitchen on the Silicon Labs radio of the same SLZB-Ultima3." loading="lazy"></div>
+    <figcaption>Garden and Kitchen: two networks on the two radios of one coordinator.</figcaption>
+  </figure>
+</section>
+
+<section class="feature" id="backup-coordinator">
+  <div class="text">
+    <p class="num">03 · BACKUP COORDINATOR</p>
+    <h2>A spare coordinator that steps in</h2>
+    <p>Your coordinator is the heart of the network: if it breaks, the network stops. With zeesm you can keep a second coordinator ready. If the main one stops answering and doesn't come back within the time you choose, zeesm restores the network onto the backup from its latest snapshot and carries on.</p>
+    <ul class="checks">
+      <li>Works with Silicon Labs (EmberZNet) coordinators.</li>
+      <li>The backup can take over the main coordinator's address, so your devices keep talking to the same coordinator.</li>
+      <li>When the old coordinator answers again, zeesm keeps it quiet, so the same network never runs on two radios.</li>
+      <li>Move the network back with one confirmation whenever you're ready.</li>
+      <li>If a switch could affect devices with Zigbee 4.0 keys, zeesm asks you first instead of switching on its own.</li>
+    </ul>
+    <p class="note"><a href="how-it-works.html#backup">See the takeover step by step</a></p>
+  </div>
+  <figure class="shot">
+    <div class="frame plain"><img src="img/backup-radio.png" width="998" height="420" alt="Network settings: reconnect automatically, keep trying for 10 minutes, then switch to the backup radio or stop trying." loading="lazy"></div>
+    <figcaption>Network settings: how long to keep reconnecting, then what to do. Add a second Silicon Labs coordinator and it appears here as the backup.</figcaption>
+  </figure>
+</section>
+
+<section class="feature flip" id="zigbee-4">
+  <div class="text">
+    <p class="num">04 · ZIGBEE 4.0</p>
+    <h2>Ready for the newest Zigbee</h2>
+    <p>Zigbee 4.0 is the newest version of the Zigbee standard. Its biggest change is security: each device agrees a fresh key of its own with the network when it joins, instead of starting from the same well-known key as every other device.</p>
+    <ul class="checks">
+      <li>Shows which networks run Zigbee 4.0 and which Zigbee version each device uses.</li>
+      <li>Works with coordinators running EmberZNet 9 firmware built with Zigbee 4.0, where the firmware handles the key agreement.</li>
+      <li>ZigbeeHostStack agrees Zigbee 4.0 device keys inside zeesm.</li>
+      <li>Answers the regular check-ins and keep-alive questions that Zigbee 4.0 devices send.</li>
+      <li>Counts the coordinator's Zigbee 4.0 keys when it saves a snapshot, and warns before its key table fills up.</li>
+    </ul>
+    <p class="note"><a href="how-it-works.html#zigbee-4">How Zigbee 4.0 keys work</a></p>
+  </div>
+  <figure class="shot">
+    <div class="frame plain"><img src="img/network-kitchen.png" width="545" height="619" alt="Kitchen network card: firmware EmberZNet 9.1.1.0, Zigbee version Zigbee 3.0 and Zigbee 4.0, Zigbee 4.0 key table 0 of 1 in use." loading="lazy"></div>
+    <figcaption>The Kitchen network runs EmberZNet 9.1.1 and lists Zigbee 3.0 and Zigbee 4.0.</figcaption>
+  </figure>
+</section>
+
+<section class="feature wide" id="host-stack">
+  <div class="text">
+    <p class="num">05 · ZIGBEEHOSTSTACK</p>
+    <h2>Zigbee that runs inside zeesm</h2>
+    <p>Most coordinators run the whole Zigbee network inside their own firmware. ZigbeeHostStack moves that work into zeesm. The radio runs simple "radio co-processor" firmware that only sends and receives, and zeesm does the rest.</p>
+    <ul class="checks">
+      <li>New Zigbee features arrive with a zeesm update, not with new radio firmware.</li>
+      <li>Creates networks, pairs devices (also with install codes) and talks to sleeping battery devices.</li>
+      <li>Agrees Zigbee 4.0 device keys itself.</li>
+      <li>Keeps its security counters safe across restarts, so devices never see an old message number again.</li>
+      <li>Written from scratch in Rust, with no Python or Node.js add-on. It comes as its own zeesm build, so the standard builds stay small.</li>
+    </ul>
+  </div>
+  <figure class="diagram">
+    <img src="img/diagram-host-stack.svg" width="960" height="380" alt="Diagram: with a usual coordinator the Zigbee network stack runs in the coordinator firmware; with ZigbeeHostStack it runs in zeesm and the radio only sends and receives." loading="lazy">
+    <figcaption>Where the Zigbee network stack runs.</figcaption>
+  </figure>
+</section>
+
+<section class="feature wide" id="esp32">
+  <div class="text">
+    <p class="num">06 · ESP32</p>
+    <h2>ESP32 boards as coordinators</h2>
+    <p>Espressif's ESP32 chips with a built-in Zigbee radio can work as a coordinator. zeesm has its own driver for ESP32 coordinators that run the espzb firmware, built on Espressif's own Zigbee SDK, such as boards with the ESP32-S31.</p>
+    <ul class="checks">
+      <li>Connect over USB, serial or your network, encrypted with TLS if you like.</li>
+      <li>Create a new network on a blank ESP32 coordinator, pair devices and move to another channel.</li>
+      <li>Shows each device's signal strength when the firmware reports it.</li>
+      <li>Uses the same device knowledge as every other coordinator.</li>
+    </ul>
+  </div>
+  <figure class="diagram">
+    <img src="img/diagram-esp32.svg" width="960" height="260" alt="Diagram: Zigbee devices, an ESP32 board with espzb firmware, a USB, serial or network link, and zeesm." loading="lazy">
+    <figcaption>An ESP32 coordinator, connected the way you prefer.</figcaption>
+  </figure>
+</section>
+
+<section class="feature wide" id="mcp">
+  <div class="text">
+    <p class="num">07 · AI ASSISTANTS (MCP)</p>
+    <h2>Built in for your AI assistants and bots</h2>
+    <p>MCP, the Model Context Protocol, is the common way AI assistants plug into other software. zeesm has it built in, so any assistant or bot that speaks MCP can look at your Zigbee home and, if you let it, act on it.</p>
+    <ul class="checks">
+      <li>Ask in your own words: "Which batteries are running low?" or "Is the hallway light on? Switch it off."</li>
+      <li>Read-only unless you allow control.</li>
+      <li>Changes that could break something, like removing a network, need access you give separately, and zeesm marks them so your assistant can ask you first.</li>
+      <li>Use it on the same computer, or over your network with sign-in through your own identity provider.</li>
+      <li>Choose for each network what assistants may see.</li>
+    </ul>
+  </div>
+  <figure class="diagram">
+    <img src="img/diagram-mcp.svg" width="960" height="280" alt="Diagram: you ask your AI assistant, the assistant asks zeesm through MCP, zeesm reads devices, switches them if allowed and makes risky changes only with the access you gave." loading="lazy">
+    <figcaption>Your assistant asks, zeesm answers, and you stay in charge.</figcaption>
+  </figure>
+  <div class="demo">
+    <p class="demo-title"><span class="tag soft">Example</span> A chat with an assistant connected to zeesm</p>
+    <div class="chat" data-chat>
+      <div class="bubble you"><small>You</small><span>Which batteries are running low?</span></div>
+      <div class="bubble bot"><small>Assistant</small><span>I asked zeesm's battery planner. The hallway motion sensor needs a new battery first, then the bedroom door sensor.</span></div>
+      <div class="bubble you"><small>You</small><span>Switch off the kitchen lights, please.</span></div>
+      <div class="bubble bot"><small>Assistant</small><span>Done. zeesm confirmed that the kitchen lights are off.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="feature flip" id="discovery">
+  <div class="text">
+    <p class="num">08 · COORDINATOR DISCOVERY</p>
+    <h2>Finds your coordinator for you</h2>
+    <p>Press <b>Scan for coordinators</b> and zeesm looks for network coordinators on your local network and USB coordinators plugged into the computer. Pick one and zeesm fills in the model, address and driver.</p>
+    <ul class="checks">
+      <li>Looks only when you ask. Nothing scans in the background.</li>
+      <li>A coordinator behind a router or VPN can be looked up by its address.</li>
+      <li>Knows the radios of coordinators that have more than one.</li>
+      <li>Checks the coordinator's firmware and marks it verified before you build a network on it.</li>
+    </ul>
+  </div>
+  <figure class="shot">
+    <div class="frame plain"><img src="img/add-coordinator.png" width="1064" height="611" alt="Add coordinator: Scan for coordinators, look up by address, and choose your coordinator model." loading="lazy"></div>
+    <figcaption>Add coordinator: scan, look up by address, or choose the model.</figcaption>
+  </figure>
+</section>
+
+<section class="feature" id="channel-analyzer">
+  <div class="text">
+    <p class="num">09 · CHANNEL ANALYZER</p>
+    <h2>Find the quietest channel</h2>
+    <p>Zigbee shares the 2.4&nbsp;GHz band with Wi-Fi, Bluetooth and microwave ovens. On a noisy channel, messages get slow or lost. The channel analyzer measures the noise on all 16 Zigbee channels, shows it next to the Wi-Fi channels that overlap them, and suggests the quietest one.</p>
+    <ul class="checks">
+      <li>A standard scan takes about 2 seconds while the network keeps running.</li>
+      <li>When you create a network, <b>Advise the best channel</b> fills in the quietest one.</li>
+      <li>Move a running network to a quieter channel. Its routers and awake devices follow straight away.</li>
+    </ul>
+    <p class="note"><a href="how-it-works.html#channels">Why some channels are quieter</a></p>
+  </div>
+  <figure class="shot">
+    <div class="frame plain"><img src="img/channel-analyzer.png" width="882" height="913" alt="Channel analyzer after a scan: noise bars for Zigbee channels 11 to 26 over Wi-Fi channels 1, 6 and 11. Best channel 17, also good 13 and 18." loading="lazy"></div>
+    <figcaption>A real 2-second scan around our Garden network's radio. Here channel 17 was the quietest.</figcaption>
+  </figure>
+</section>
+
+<section class="feature flip" id="platforms">
+  <div class="text">
+    <p class="num">10 · LINUX AND WINDOWS</p>
+    <h2>Runs where your coordinator is</h2>
+    <ul class="checks">
+      <li><b>Linux:</b> ready-made builds for 64-bit PCs and 32-bit and 64-bit ARM boards, as plain files, Debian packages and container images.</li>
+      <li>On Debian-based systems zeesm runs as a locked-down system service with its own user account.</li>
+      <li><b>Windows:</b> one zeesm.exe for 64-bit Windows. Start it and open the web app in your browser.</li>
+      <li>Release files are checked before they're installed, and you can roll back to the previous version.</li>
+    </ul>
+  </div>
+  <div class="grid two">
+    <div class="card"><h3>Linux</h3><p>PCs and ARM boards. Plain files, Debian packages, container images.</p></div>
+    <div class="card"><h3>Windows</h3><p>One program for 64-bit Windows. No installer needed.</p></div>
+    <div class="card"><h3>Containers</h3><p>Small images that run without administrator rights.</p></div>
+    <div class="card"><h3>Updates</h3><p>One button in the web app. You can go back to the previous version.</p></div>
+  </div>
+</section>
+
+</div>
+
+<section class="alt" id="more"><div class="wrap">
+  <div class="section-head">
+    <p class="eyebrow">11 · Everything else</p>
+    <h2>The rest of zeesm</h2>
+    <p class="lead">All the everyday things a Zigbee gateway should do, done carefully.</p>
+  </div>
+
+  <div class="grid two">
+    <article class="card">
+      <h3>Devices</h3>
+      <ul>
+        <li>A built-in list of 4,505 device models from 464 brands. Each shows how far zeesm supports it today, worked out from device definitions.</li>
+        <li>Standard Zigbee devices work through shared support for the common Zigbee features: lights, plugs, sensors, locks, blinds, thermostats, sirens, energy meters and more.</li>
+        <li>Extra brand features for Tuya, Aqara, IKEA and others, such as Aqara cube gestures and IKEA remote arrows.</li>
+        <li>An advanced console to read and change any standard setting a device offers.</li>
+      </ul>
+    </article>
+    <figure class="shot"><div class="frame"><img src="img/supported-devices.png" width="1366" height="1000" alt="Supported devices: 4,505 devices from 464 vendors with support levels." loading="lazy"></div><figcaption>The device list, with support levels.</figcaption></figure>
+
+    <article class="card">
+      <h3>Pairing</h3>
+      <ul>
+        <li>Open pairing on the whole network, only through one chosen router, or only on the coordinator.</li>
+        <li>Pair devices that come with an install code.</li>
+        <li>Re-pairing a device asks whether to keep its name, groups and settings.</li>
+        <li>Replace a broken device with a new one and move its name, groups, bindings and scenes over.</li>
+      </ul>
+    </article>
+    <figure class="shot"><div class="frame plain"><img src="img/device-brand-settings.png" width="1020" height="255" alt="Aqara vibration sensor settings: report interval and sensitivity." loading="lazy"></div><figcaption>Brand settings for an Aqara vibration sensor.</figcaption></figure>
+
+    <article class="card">
+      <h3>Lights, rooms and scenes</h3>
+      <ul>
+        <li>Groups switch, dim and color many lights together.</li>
+        <li>Scenes save and recall the look of a room.</li>
+        <li>A color and warmth picker for every light and group.</li>
+        <li><b>Works without the hub:</b> link a remote straight to its lights, so they keep working even when the gateway is off.</li>
+      </ul>
+    </article>
+    <article class="card">
+      <h3>Device firmware updates</h3>
+      <ul>
+        <li>Check one device or a whole network for new firmware, using public firmware lists.</li>
+        <li>Install updates over the air, one at a time per network, with progress and the new version confirmed at the end.</li>
+      </ul>
+    </article>
+
+    <article class="card">
+      <h3>Backups and recovery</h3>
+      <ul>
+        <li>Save a coordinator snapshot while the network keeps running.</li>
+        <li>Download encrypted backup files with your devices, groups, bindings and scenes.</li>
+        <li>Recover the network onto a blank coordinator with the same network and device identities.</li>
+        <li>Restore a whole gateway from a backup file.</li>
+      </ul>
+    </article>
+    <figure class="shot"><div class="frame plain"><img src="img/backups.png" width="1198" height="973" alt="Backups and recovery screen for the Kitchen network." loading="lazy"></div><figcaption>Backups and recovery for one network.</figcaption></figure>
+
+    <article class="card">
+      <h3>Network health</h3>
+      <ul>
+        <li>A checkup that tells you what needs attention: offline or unstable devices, weak signals and too few routers.</li>
+        <li>Traffic statistics, off until you switch them on: devices that report too often or repeat unchanged values, commands that fail and why, with suggested reporting settings. They take 112 bytes per device while on.</li>
+        <li>A network map of who talks to whom.</li>
+        <li>Signal strength and last contact for every device, and Identify to make it blink or beep.</li>
+        <li>A battery planner that lists battery devices with the soonest replacement first.</li>
+      </ul>
+    </article>
+    <figure class="shot"><div class="frame plain"><img src="img/checkup.png" width="513" height="404" alt="Network health check: nothing needs attention, one tip to scan the network map." loading="lazy"></div><figcaption>The Garden network's checkup.</figcaption></figure>
+
+    <article class="card">
+      <h3>Connect your other apps</h3>
+      <ul>
+        <li>The web app, for your PC, tablet or phone.</li>
+        <li>An API for your own apps and scripts, with live updates.</li>
+        <li>MQTT in the Zigbee2MQTT style, for device state, commands and button actions.</li>
+        <li>Home Assistant through MQTT discovery, or through its own ZHA integration with the zeesm patch.</li>
+        <li>AI assistants through MCP.</li>
+      </ul>
+    </article>
+    <figure class="shot"><div class="frame"><img src="img/connectors.png" width="1366" height="1180" alt="Connectors screen: native API, web interface, MQTT, AI assistants (MCP) and Home Assistant ZHA." loading="lazy"></div><figcaption>Each connector is switched on only when you need it.</figcaption></figure>
+
+    <article class="card">
+      <h3>Safe by default</h3>
+      <ul>
+        <li>Password sign-in for the web app.</li>
+        <li>A separate key for each app, with only the access it needs and only for the networks you pick.</li>
+        <li>Risky changes need a confirmation.</li>
+        <li>Encrypted connections, and network keys never appear in logs or diagnostics.</li>
+        <li>Every command shows whether it worked, failed or is uncertain, so nothing fails silently.</li>
+      </ul>
+    </article>
+    <figure class="shot"><div class="frame plain"><img src="img/credentials.png" width="1094" height="916" alt="Create a client credential: name, permissions and allowed Zigbee networks." loading="lazy"></div><figcaption>A key for one app, with only the access it needs.</figcaption></figure>
+
+    <article class="card">
+      <h3>Looks and languages</h3>
+      <ul>
+        <li>English, German, French, Dutch, Italian, Spanish, Portuguese and Simplified Chinese.</li>
+        <li>Light and dark, following your device.</li>
+        <li>Five styles: Standard, High contrast, Compact, a Home Assistant look and a Zigbee2MQTT look.</li>
+        <li>Works on phones and tablets.</li>
+      </ul>
+    </article>
+    <figure class="shot"><div class="frame"><img src="img/style-zigbee2mqtt.png" width="1366" height="720" alt="The Devices screen in the Zigbee2MQTT style." loading="lazy"></div><figcaption>The Devices screen in the Zigbee2MQTT style.</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="tight"><div class="wrap">
+  <div class="callout">
+    <div><h2>How does it all fit together?</h2><p>Simple diagrams of how zeesm works, and how we measured it.</p></div>
+    <a class="button primary" href="how-it-works.html">How it works</a>
+  </div>
+</div></section>
+</main>
+
+<footer class="site-footer"><div class="wrap">
+  <div><a class="brand" href="index.html">z<span>ee</span>sm</a><p>Zigbee system manager. Open source under the GPL-3.0 license.</p></div>
+  <div><p>Screenshots: zeesm 0.1.0 on our gateway with an SMLIGHT SLZB-Ultima3, 7 October 2026. Network and radio addresses are hidden.</p></div>
+</div></footer>
+</body>
+</html>
