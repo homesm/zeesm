@@ -1,0 +1,42 @@
+{
+  "kind": "channel",
+  "channel": "dev",
+  "version": "0.9.0-dev.1",
+  "build": "59d0f9ded77a",
+  "made": 1798836458,
+  "released": 1798836466,
+  "issued": 1798836466,
+  "notes": "https://github.com/homesm/zeesm/releases/tag/v0.9.0-dev.1",
+  "files": [
+    {
+      "platform": "aarch64-linux-musl",
+      "url": "https://github.com/homesm/zeesm/releases/download/v0.9.0-dev.1/zeesm-0.9.0-dev.1-aarch64-linux-musl.tar.zst",
+      "sha512": "7a5ae09dc831345e650cb91b1bb426b554a910d94a8943c30e7f375af20a987d08666befc6496eda9a971c12fac0ee20f3339dd26cf7d73a22a2abf53399547b",
+      "size": 14656185
+    },
+    {
+      "platform": "armv7-linux-musl",
+      "url": "https://github.com/homesm/zeesm/releases/download/v0.9.0-dev.1/zeesm-0.9.0-dev.1-armv7-linux-musl.tar.zst",
+      "sha512": "c6a2eba47d1407d1f62be89716cd6a0ba6d162aea8b72748e5405021159008b4d72712b9b9e4b84755cb4f39b1de32a52545e9f7c40fb4efb69f9ab9e7596763",
+      "size": 15744234
+    },
+    {
+      "platform": "smhub-riscv64-linux-musl",
+      "url": "https://github.com/homesm/zeesm/releases/download/v0.9.0-dev.1/zeesm-0.9.0-dev.1-smhub-riscv64-linux-musl.tar.zst",
+      "sha512": "59b5c7d3faf0c811dbb40efa31738e3b3d7ab79cc419c2fab5057a8d1edc3fa928fb9bedb963a6df30c97fb7830fddf84de737d3b31d9a242afcb1f0e1e3d073",
+      "size": 16196550
+    },
+    {
+      "platform": "x86_64-linux-musl",
+      "url": "https://github.com/homesm/zeesm/releases/download/v0.9.0-dev.1/zeesm-0.9.0-dev.1-x86_64-linux-musl.tar.zst",
+      "sha512": "83d6f1994ca775a6bba782c9979d3f6d1bf4a79edfc26524ca0079e924474aff56967df58cd2d95b2c61f2c99b81b29db121dec8de12e31b8cbd562fc8c790cc",
+      "size": 15523170
+    },
+    {
+      "platform": "x86_64-windows",
+      "url": "https://github.com/homesm/zeesm/releases/download/v0.9.0-dev.1/zeesm-0.9.0-dev.1-x86_64-windows.exe",
+      "sha512": "74fce48aec655bd5ed6fd5e9da934d7be5d38cbe97a643a70d5e40ec73d71451216d9b6ba68bee34ca6d6709dd1ca95086ca31725fd705adc6cb2896a7886f13",
+      "size": 49307648
+    }
+  ]
+}
