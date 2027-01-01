@@ -1,0 +1,56 @@
+[Unit]
+Description=zeesm Zigbee system manager
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+# The daemon tells systemd when its API is ready.
+Type=notify
+NotifyAccess=main
+TimeoutStartSec=180s
+User=zeesm
+Group=zeesm
+# Serial coordinators are usually owned by the dialout group.
+SupplementaryGroups=dialout
+ExecStart=/usr/bin/zeesm serve --config /etc/zeesm/zeesm.toml
+Restart=on-failure
+RestartSec=5s
+# Shutdown drains bounded work, refreshes recovery checkpoints and flushes storage within 45 s;
+# a Z-Stack coordinator over TCP needs about 25 s of that for its checkpoint.
+TimeoutStopSec=60s
+StateDirectory=zeesm
+StateDirectoryMode=0700
+RuntimeDirectory=zeesm
+RuntimeDirectoryMode=0750
+ConfigurationDirectory=zeesm
+UMask=0077
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallErrorNumber=EPERM
+CapabilityBoundingSet=
+AmbientCapabilities=
+# Serial adapters remain accessible through DeviceAllow plus group permissions.
+DevicePolicy=closed
+DeviceAllow=char-ttyUSB rw
+DeviceAllow=char-ttyACM rw
+DeviceAllow=char-ttyS rw
+DeviceAllow=char-ttyAMA rw
+
+[Install]
+WantedBy=multi-user.target

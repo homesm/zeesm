@@ -1,0 +1,8 @@
+import {useEffect,useState} from 'preact/hooks';
+import {t} from './i18n';
+type Resource={id:string;revision:string;name:string;ha_exposure:'none'|'mqtt'|'zha'};
+export function DeviceSettings({resource,act}:{resource:Resource;act:(target:Record<string,string>,action:string,args:Record<string,string>,revision?:string)=>Promise<boolean>}){
+  const [name,setName]=useState(resource.name),[exposure,setExposure]=useState<string>(resource.ha_exposure),[busy,setBusy]=useState(false);
+  useEffect(()=>{setName(resource.name);setExposure(resource.ha_exposure)},[resource.id,resource.revision]);
+  return <section aria-label={t('Device settings')}><h2>{t('Device settings')}</h2><form onSubmit={async e=>{e.preventDefault();setBusy(true);try{await act({kind:'resource',id:resource.id},'device.settings',{name,ha_exposure:exposure},resource.revision)}finally{setBusy(false)}}}><fieldset disabled={busy}><label>{t('Device name')}<input aria-label={t('Device name')} value={name} maxLength={128} required onInput={e=>setName(e.currentTarget.value)}/></label><label>{t('Home Assistant exposure')}<select aria-label={t('Home Assistant exposure')} value={exposure} onChange={e=>setExposure(e.currentTarget.value)}><option value="none">{t('None')}</option><option value="mqtt">{t('MQTT discovery')}</option><option value="zha">{t('ZHA remote gateway')}</option></select></label><p>{t('Applies when the selected connector is enabled. One automatic HA path per device prevents duplicate entities. API access and ordinary MQTT state remain available.')}</p><button disabled={busy||!name.trim()||(name.trim()===resource.name&&exposure===resource.ha_exposure)}>{busy?t('Saving…'):t('Save device settings')}</button></fieldset></form></section>
+}

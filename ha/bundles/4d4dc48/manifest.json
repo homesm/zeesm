@@ -1,0 +1,47 @@
+{
+  "ha_commit": "4d4dc48acb1f4f8f36b4b66fdb75e3fb0adceb52",
+  "zha_requirement": "zha==2.3.0",
+  "rpc_major": 1,
+  "entity_schema": 1,
+  "patch_sha256": "1c8898daa2c07df0aaf3100d8a48cc087a0e2cc2c65cf8e737b0744f30b93b6b",
+  "source_sha256": {
+    "homeassistant/components/zha/__init__.py": "aadfc5cdf3f790c58f4897491bcf8d7bbb9111a625fbbca7aad4fe9efc169767",
+    "homeassistant/components/zha/config_flow.py": "5abf242c5a4fd8f868d4968794f989ff8951d3d57b043dad7f5997d43409c6b1",
+    "homeassistant/components/zha/websocket_api.py": "1df67f5bdac82f9cada28dafb51f835ee65cef1f552a41475ff56410b845c306",
+    "homeassistant/components/zha/services.py": "f419b6bb07f5e47fce6b0b4f6fd78ad665ca0508b073d28f7e76c9252dcf3f1f",
+    "homeassistant/components/zha/strings.json": "978f2463e8e2ee12db9d4a0c5ac0b1c6c28d2546bd19cfc009841232103ad572"
+  },
+  "result_sha256": {
+    "homeassistant/components/zha/__init__.py": "bdd4e959fc3bbe6e641f7ea559de53e51bae92beb1928c48968236ef5747a87e",
+    "homeassistant/components/zha/config_flow.py": "0869e264be27e85d1dac44cd8c76321b013612dbaeca32ac32e4d7eb9a29932d",
+    "homeassistant/components/zha/websocket_api.py": "ceccd0e8461f57f47983eedefbe643630eeeecaf848f97933932253cc123055f",
+    "homeassistant/components/zha/services.py": "37e1c4716b8d2e47e904e84d5e2f6fc8cb5e470111ae79964e37830d8d0f747e",
+    "homeassistant/components/zha/strings.json": "82734b7dde354de5c68721d653f43a03094f06cc1f28f7f61b358a56d4c6b368",
+    "homeassistant/components/zha/remote/__init__.py": "a61c9a7579a25e042032d8a5bb0bc8e71f2a51c1927052a73afd9efbac40e56e",
+    "homeassistant/components/zha/remote/adapter.py": "2b39b29427ffcc29cb987d1f49143653bca17743d2214e8cf201f5f92cf46328",
+    "homeassistant/components/zha/remote/client.py": "015532788023b421e6d5b1145a3a2a82b4cfa938cfc343f569a45a3d492357d3",
+    "homeassistant/components/zha/remote/dispatch.py": "2c970b85a2ecf4b092a00fe29738421bca497e154335e565fac6f8b7394181da",
+    "homeassistant/components/zha/remote/flow.py": "2c10f57a77b9c7be33213054ca671bd5b417f631edcf7133ecf581c48def3dff",
+    "homeassistant/components/zha/remote/model.py": "9f158b7c21d16b8a78d61d48d9c1fa0e57f3e488c4dda684d0533a44e89d3deb"
+  },
+  "real_ha_verified": false,
+  "entity_domains": [
+    "switch",
+    "sensor",
+    "binary_sensor",
+    "number"
+  ],
+  "validation": [
+    "exact upstream source",
+    "Python AST",
+    "patch apply and byte comparison",
+    "cross-language daemon/emulator E2E"
+  ],
+  "comparison_sources": {
+    "homeassistant/components/zha/entity.py": "3b7f5dc30262ee5c2486d4d95955d2d3f95f55f2cc736f6d4d37a79e8dccbd20",
+    "homeassistant/components/zha/switch.py": "1844e43ad5d86c894d223a9d12e40256a00283c7792ef5c943db75ad97c7985f",
+    "homeassistant/components/zha/sensor.py": "1d30c4c6582ca1dfb0a5e116d523511b8733a3859462710c43ecd81b339f3264",
+    "homeassistant/components/zha/binary_sensor.py": "cde0de452495be10c7019c820e6fe01b508eb67b14c11be4e09c1fa765ba0c5f",
+    "homeassistant/components/zha/number.py": "e8ca5df1f3a39ea85945692c3c74d2af2617ed0e72d05f97c1ab43cb28a4ba91"
+  }
+}

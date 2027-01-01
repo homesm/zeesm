@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 380" role="img" aria-labelledby="title desc">
+<title id="title">Where the Zigbee network stack runs</title>
+<desc id="desc">With a usual coordinator, the Zigbee network stack runs inside the coordinator's firmware and the gateway software sends it requests. With ZigbeeHostStack, the Zigbee network stack runs inside zeesm on your computer, and the radio runs simple radio co-processor firmware that only sends and receives.</desc>
+<style>
+.panel{fill:#ffffff;stroke:#eadccd;stroke-width:1.5}
+.box{fill:#faf2ea;stroke:#c8b3a2;stroke-width:1.5}
+.strong{fill:#fde9dc;stroke:#b54a1a;stroke-width:2}
+.stack{fill:#b54a1a}
+.flow{stroke:#b54a1a;stroke-width:2.5;fill:none}
+.line{stroke:#c8b3a2;stroke-width:2;fill:none}
+.accent{fill:#b54a1a}
+text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.t{fill:#2e231d;font-size:15px}
+.s{fill:#5e4f45;font-size:13px}
+.h{fill:#2e231d;font-size:18px;font-weight:700}
+.w{fill:#ffffff;font-size:15px;font-weight:700}
+.l{fill:#5e4f45;font-size:12px;font-weight:700;letter-spacing:1.2px}
+@media (prefers-color-scheme:dark){
+.panel{fill:#261e19;stroke:#3e3129}.box{fill:#2f251f;stroke:#6e5b4e}.strong{fill:#43271a;stroke:#ff9b66}
+.stack,.accent{fill:#ff9b66}.flow{stroke:#ff9b66}.line{stroke:#6e5b4e}
+.t,.h{fill:#f6ece3}.s,.l{fill:#d6c5b8}.w{fill:#2a150b}}
+</style>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="accent"/></marker></defs>
+
+<rect class="panel" x="10" y="10" width="455" height="360" rx="16"/>
+<text class="h" x="237" y="44" text-anchor="middle">Usual coordinator</text>
+<text class="l" x="40" y="80">YOUR COMPUTER</text>
+<rect class="box" x="40" y="90" width="395" height="78" rx="12"/>
+<text class="t" x="237" y="124" text-anchor="middle">Gateway software</text>
+<text class="s" x="237" y="146" text-anchor="middle">devices, apps and settings</text>
+<path class="flow" d="M237 170 L237 210" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+<text class="l" x="40" y="232">COORDINATOR</text>
+<rect class="box" x="40" y="242" width="395" height="112" rx="12"/>
+<rect class="stack" x="62" y="256" width="351" height="44" rx="8"/><text class="w" x="237" y="284" text-anchor="middle">Zigbee network stack (in firmware)</text>
+<rect class="strong" x="62" y="308" width="351" height="34" rx="8"/><text class="t" x="237" y="330" text-anchor="middle">Radio</text>
+
+<rect class="panel" x="495" y="10" width="455" height="360" rx="16"/>
+<text class="h" x="722" y="44" text-anchor="middle">ZigbeeHostStack</text>
+<text class="l" x="525" y="80">YOUR COMPUTER</text>
+<rect class="strong" x="525" y="90" width="395" height="132" rx="12"/>
+<text class="t" x="722" y="120" text-anchor="middle">zeesm</text>
+<text class="s" x="722" y="140" text-anchor="middle">devices, apps and settings</text>
+<rect class="stack" x="547" y="156" width="351" height="48" rx="8"/><text class="w" x="722" y="186" text-anchor="middle">Zigbee network stack (in zeesm)</text>
+<path class="flow" d="M722 224 L722 262" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+<text class="l" x="525" y="286">RADIO</text>
+<rect class="box" x="525" y="296" width="395" height="58" rx="12"/>
+<text class="t" x="722" y="321" text-anchor="middle">Radio co-processor firmware</text>
+<text class="s" x="722" y="341" text-anchor="middle">only sends and receives</text>
+</svg>

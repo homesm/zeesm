@@ -1,0 +1,10 @@
+# zeesm configuration (schema 1). Add [[networks]] and [[coordinators]] records for each
+# Zigbee network; see the deployment documentation. Optional connectors stay disabled.
+schema_version = 1
+data_dir = "/var/lib/zeesm"
+
+[api]
+listen = "127.0.0.1:8787"
+unix_socket = "/run/zeesm/api.sock"
+# Unix account allowed to administer credentials through the local socket.
+administrator_uid = 0

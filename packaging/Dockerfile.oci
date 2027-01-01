@@ -1,0 +1,22 @@
+# Minimal non-root image from a staged static musl binary; no shell, broker or runtime.
+FROM scratch
+ARG TARGETPLATFORM
+ARG VERSION
+ARG REVISION
+ARG VARIANT
+COPY rootfs/ /
+COPY --chown=10001:10001 empty/ /var/lib/zeesm/
+COPY --chown=10001:10001 empty/ /run/zeesm/
+COPY --chown=10001:10001 empty/ /tmp/
+COPY bin/${TARGETPLATFORM}/zeesm /usr/bin/zeesm
+COPY bin/${TARGETPLATFORM}/LICENSE bin/${TARGETPLATFORM}/THIRD-PARTY-LICENCES.txt /usr/share/doc/zeesm/
+USER 10001:10001
+VOLUME ["/var/lib/zeesm"]
+EXPOSE 8787
+ENTRYPOINT ["/usr/bin/zeesm"]
+CMD ["serve", "--config", "/etc/zeesm/zeesm.toml"]
+LABEL org.opencontainers.image.title="zeesm-${VARIANT}" \
+      org.opencontainers.image.version="${VERSION}" \
+      org.opencontainers.image.revision="${REVISION}" \
+      org.opencontainers.image.licenses="GPL-3.0-or-later" \
+      org.opencontainers.image.description="Zigbee system manager; map serial devices and a data volume explicitly"

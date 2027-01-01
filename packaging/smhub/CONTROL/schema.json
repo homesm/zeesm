@@ -1,0 +1,19 @@
+{
+    "system": {
+        "data_dir": {
+            "default": [
+                "/opt/zeesm/data",
+                "/opt/zeesm/etc"
+            ],
+            "type": "path"
+        },
+        "iframe_port": {
+            "default": 8787,
+            "type": "integer"
+        },
+        "service": {
+            "default": true,
+            "type": "boolean"
+        }
+    }
+}

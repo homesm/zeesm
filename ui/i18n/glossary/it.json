@@ -1,0 +1,199 @@
+{
+ "address": {
+  "avoid": [],
+  "use": "tu (informal)"
+ },
+ "exceptions": [
+  {
+   "reason": "Here “backup” names the backup radio that takes over the network, not a backup copy.",
+   "term": "backup",
+   "text": "{coordinator} · backup for {network}"
+  }
+ ],
+ "locale": "it",
+ "same_as_english": [
+  "Baud rate",
+  "Beta",
+  "Broker",
+  "Build {commit}",
+  "Chip",
+  "Cluster",
+  "Cluster {cluster} → {destination}",
+  "Database {value}",
+  "Debug",
+  "Driver",
+  "Driver: {driver}",
+  "Endpoint",
+  "Firmware",
+  "Gas",
+  "Gateway",
+  "Gateway / {section}",
+  "Info",
+  "Layout",
+  "No",
+  "Offline",
+  "Online",
+  "Password",
+  "Radio",
+  "Radio {name}",
+  "Radio {number}",
+  "Reporting",
+  "Router",
+  "Snapshot {status}",
+  "Standard",
+  "Trust center",
+  "Wi-Fi {channel}",
+  "datapoint {dp}",
+  "offline",
+  "online",
+  "{count} bytes",
+  "{count} radios",
+  "{hours} h {minutes} min",
+  "{minutes} min",
+  "{part} (endpoint {endpoint})"
+ ],
+ "schema_version": 1,
+ "terms": {
+  "Zigbee network": {
+   "avoid": [],
+   "match": "ret[ei] Zigbee",
+   "use": "rete Zigbee"
+  },
+  "backup": {
+   "avoid": [],
+   "match": "backup",
+   "use": "backup"
+  },
+  "backup radio": {
+   "avoid": [],
+   "match": "riserva",
+   "use": "radio di riserva"
+  },
+  "binding": {
+   "avoid": [
+    "collegament(?:o|i) diretti?"
+   ],
+   "match": "binding",
+   "use": "binding"
+  },
+  "channel": {
+   "avoid": [],
+   "match": "canal[ei]",
+   "use": "canale"
+  },
+  "connector": {
+   "avoid": [],
+   "match": "connettor",
+   "use": "connettore"
+  },
+  "coordinator": {
+   "avoid": [],
+   "match": "coordinator[ei]",
+   "use": "coordinatore"
+  },
+  "credential": {
+   "avoid": [],
+   "match": "credenzial",
+   "use": "credenziale"
+  },
+  "device": {
+   "avoid": [],
+   "match": "dispositiv",
+   "use": "dispositivo"
+  },
+  "encrypted": {
+   "avoid": [],
+   "match": "cifra|crittograf",
+   "use": "cifrato"
+  },
+  "end device": {
+   "avoid": [],
+   "match": "final[ei]",
+   "use": "dispositivo finale"
+  },
+  "firmware": {
+   "avoid": [],
+   "match": "firmware",
+   "use": "firmware"
+  },
+  "gateway": {
+   "avoid": [],
+   "match": "gateway",
+   "use": "gateway"
+  },
+  "group": {
+   "avoid": [],
+   "match": "grupp",
+   "use": "gruppo"
+  },
+  "install code": {
+   "avoid": [],
+   "match": "codic[ei] di installazione",
+   "use": "codice di installazione"
+  },
+  "interview": {
+   "avoid": [],
+   "match": "interroga",
+   "use": "interrogare"
+  },
+  "network": {
+   "avoid": [],
+   "match": "(?<![\\p{L}_])ret[ei](?![\\p{L}_])",
+   "use": "rete"
+  },
+  "network key": {
+   "avoid": [],
+   "match": "chiav[ei] di rete",
+   "use": "chiave di rete"
+  },
+  "operation": {
+   "avoid": [],
+   "match": "operazion",
+   "use": "operazione"
+  },
+  "pairing": {
+   "avoid": [
+    "(?<![\\p{L}_])associ"
+   ],
+   "match": "abbin",
+   "use": "abbinare"
+  },
+  "profile": {
+   "avoid": [],
+   "match": "profil",
+   "use": "profilo"
+  },
+  "radio": {
+   "avoid": [],
+   "match": "radio",
+   "use": "radio"
+  },
+  "router": {
+   "avoid": [],
+   "match": "router",
+   "use": "router"
+  },
+  "scene": {
+   "avoid": [],
+   "match": "scen[ae]",
+   "use": "scena"
+  },
+  "setting": {
+   "avoid": [],
+   "match": "impostazion",
+   "use": "impostazione"
+  },
+  "snapshot": {
+   "avoid": [
+    "istantane[ae]"
+   ],
+   "match": "snapshot",
+   "use": "snapshot"
+  },
+  "topic": {
+   "avoid": [],
+   "match": "topic",
+   "use": "topic"
+  }
+ }
+}

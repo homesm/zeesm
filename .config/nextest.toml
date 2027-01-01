@@ -1,0 +1,28 @@
+# cargo-nextest settings for every test run in the development image (docs/building.md#tests).
+
+[profile.default]
+# A failing test is reported as failed; it is never retried into a pass.
+retries = 0
+# Report every failure of a run, not only the first.
+fail-fast = false
+# Tests are reported after one minute and ended after ten.
+slow-timeout = { period = "60s", terminate-after = 10 }
+# Daemon and emulator tests start several processes each and mostly wait on them, so the 24 cores of the
+# development machine run 24 at a time.
+test-threads = 24
+# Ignored tests that need a setup of their own, which their tool provides: tools/validate_open_export.py,
+# tools/validate_mcp_authelia.py and the explicit benchmark-input export. Every other ignored test runs in
+# the development image with `--run-ignored all` (ESPZB needs ESPZB_REFERENCE, see tools/run-regression.sh).
+default-filter = """
+  not (test(~open_exports_for_external_readers)
+    | test(~mcp_http_external_authelia_on_another_host)
+    | test(~package_list_export_resource_fixtures))
+"""
+
+[profile.default.junit]
+path = "junit.xml"
+
+# For .github/check.sh: GitHub's machines have 4 cores, and more daemon tests than that at once push each
+# other past their time limits. The rest is as in the default profile.
+[profile.ci]
+test-threads = 4

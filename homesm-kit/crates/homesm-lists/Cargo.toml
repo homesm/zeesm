@@ -1,0 +1,15 @@
+[package]
+name = "homesm-lists"
+description = "HomeSM: the lists a home fetches: the update channel documents, held to their rules and to where a release may come from, and which release is the newer; and the marketplace's catalogue, held to its limits, with an app's file held to its author's repository"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+
+[lints]
+workspace = true

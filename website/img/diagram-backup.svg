@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" role="img" aria-labelledby="title desc">
+<title id="title">How the backup coordinator takes over</title>
+<desc id="desc">Step 1: the network runs on the main coordinator while zeesm keeps snapshots and the backup waits. Step 2: the main coordinator stops answering and zeesm keeps trying to reconnect for the time you chose. Step 3: zeesm restores the latest snapshot onto the backup coordinator and the network runs there. Step 4: when the main coordinator answers again, zeesm keeps it quiet, and you move the network back when you are ready.</desc>
+<style>
+.panel{fill:#ffffff;stroke:#eadccd;stroke-width:1.5}
+.box{fill:#faf2ea;stroke:#c8b3a2;stroke-width:1.5}
+.on{fill:#e5f3e8;stroke:#2f7d4f;stroke-width:2}
+.off{fill:#faf2ea;stroke:#c8b3a2;stroke-width:1.5;stroke-dasharray:5 5}
+.bad{fill:#fde8e1;stroke:#c2410c;stroke-width:2}
+.strong{fill:#fde9dc;stroke:#b54a1a;stroke-width:2}
+.flow{stroke:#b54a1a;stroke-width:2.5;fill:none}
+.wait{stroke:#c8b3a2;stroke-width:2;fill:none;stroke-dasharray:4 5}
+.accent{fill:#b54a1a}.badc{stroke:#c2410c;stroke-width:3}
+text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.t{fill:#2e231d;font-size:14px}
+.s{fill:#5e4f45;font-size:13px}
+.n{fill:#b54a1a;font-size:13px;font-weight:700;letter-spacing:1px}
+.h{fill:#2e231d;font-size:16px;font-weight:700}
+.z{fill:#b54a1a;font-size:16px;font-weight:800}
+@media (prefers-color-scheme:dark){
+.panel{fill:#261e19;stroke:#3e3129}.box,.off{fill:#2f251f;stroke:#6e5b4e}.on{fill:#1f3326;stroke:#86d6a1}.bad{fill:#3a1d14;stroke:#f59e7a}
+.strong{fill:#43271a;stroke:#ff9b66}.flow{stroke:#ff9b66}.wait{stroke:#6e5b4e}.accent{fill:#ff9b66}.badc{stroke:#f59e7a}
+.t,.h{fill:#f6ece3}.s{fill:#d6c5b8}.n,.z{fill:#ff9b66}}
+</style>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="accent"/></marker></defs>
+
+<!-- Step 1 -->
+<rect class="panel" x="8" y="8" width="226" height="344" rx="14"/>
+<text class="n" x="24" y="36">STEP 1</text><text class="h" x="24" y="60">Everything normal</text>
+<rect class="strong" x="71" y="80" width="100" height="40" rx="10"/><text class="z" x="121" y="106" text-anchor="middle">zeesm</text>
+<rect class="on" x="24" y="170" width="92" height="52" rx="10"/><text class="t" x="70" y="200" text-anchor="middle">Main</text>
+<rect class="off" x="126" y="170" width="92" height="52" rx="10"/><text class="t" x="172" y="200" text-anchor="middle">Backup</text>
+<path class="flow" d="M100 120 L75 168" marker-end="url(#arrow)"/>
+<text class="s" x="24" y="262">The network runs on the</text><text class="s" x="24" y="280">main coordinator. zeesm</text><text class="s" x="24" y="298">keeps snapshots of it.</text><text class="s" x="24" y="316">The backup waits.</text>
+
+<!-- Step 2 -->
+<rect class="panel" x="246" y="8" width="226" height="344" rx="14"/>
+<text class="n" x="262" y="36">STEP 2</text><text class="h" x="262" y="60">Main stops answering</text>
+<rect class="strong" x="309" y="80" width="100" height="40" rx="10"/><text class="z" x="359" y="106" text-anchor="middle">zeesm</text>
+<rect class="bad" x="262" y="170" width="92" height="52" rx="10"/><text class="t" x="308" y="200" text-anchor="middle">Main</text>
+<path class="badc" d="M340 160 L362 182 M362 160 L340 182"/>
+<rect class="off" x="364" y="170" width="92" height="52" rx="10"/><text class="t" x="410" y="200" text-anchor="middle">Backup</text>
+<path class="wait" d="M338 120 L313 168"/>
+<text class="s" x="262" y="262">zeesm keeps trying to</text><text class="s" x="262" y="280">reconnect for the time</text><text class="s" x="262" y="298">you chose, for example</text><text class="s" x="262" y="316">10 minutes.</text>
+
+<!-- Step 3 -->
+<rect class="panel" x="484" y="8" width="226" height="344" rx="14"/>
+<text class="n" x="500" y="36">STEP 3</text><text class="h" x="500" y="60">Backup takes over</text>
+<rect class="strong" x="547" y="80" width="100" height="40" rx="10"/><text class="z" x="597" y="106" text-anchor="middle">zeesm</text>
+<rect class="bad" x="500" y="170" width="92" height="52" rx="10"/><text class="t" x="546" y="200" text-anchor="middle">Main</text>
+<rect class="on" x="602" y="170" width="92" height="52" rx="10"/><text class="t" x="648" y="200" text-anchor="middle">Backup</text>
+<path class="flow" d="M618 120 L643 168" marker-end="url(#arrow)"/>
+<text class="s" x="500" y="262">zeesm writes the latest</text><text class="s" x="500" y="280">snapshot onto the backup</text><text class="s" x="500" y="298">and the same network</text><text class="s" x="500" y="316">carries on there.</text>
+
+<!-- Step 4 -->
+<rect class="panel" x="722" y="8" width="230" height="344" rx="14"/>
+<text class="n" x="738" y="36">STEP 4</text><text class="h" x="738" y="60">Move back</text>
+<rect class="strong" x="787" y="80" width="100" height="40" rx="10"/><text class="z" x="837" y="106" text-anchor="middle">zeesm</text>
+<rect class="on" x="738" y="170" width="92" height="52" rx="10"/><text class="t" x="784" y="200" text-anchor="middle">Main</text>
+<rect class="off" x="842" y="170" width="92" height="52" rx="10"/><text class="t" x="888" y="200" text-anchor="middle">Backup</text>
+<path class="flow" d="M816 120 L791 168" marker-end="url(#arrow)"/>
+<text class="s" x="738" y="262">When the main one is</text><text class="s" x="738" y="280">back, zeesm keeps it quiet</text><text class="s" x="738" y="298">until you choose Move</text><text class="s" x="738" y="316">back.</text>
+</svg>

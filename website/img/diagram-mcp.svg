@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 280" role="img" aria-labelledby="title desc">
+<title id="title">An AI assistant using zeesm through MCP</title>
+<desc id="desc">You ask your AI assistant a question such as which batteries are low. The assistant asks zeesm through MCP. zeesm answers from your devices, switches things only if you allowed control, and makes risky changes only with the access you gave, marking them so the assistant can ask you first.</desc>
+<style>
+.box{fill:#faf2ea;stroke:#c8b3a2;stroke-width:1.5}
+.strong{fill:#fde9dc;stroke:#b54a1a;stroke-width:2}
+.bubble{fill:#ffffff;stroke:#c8b3a2;stroke-width:1.5}
+.flow{stroke:#b54a1a;stroke-width:2.5;fill:none}
+.accent{fill:#b54a1a}
+.ok{fill:#2f7d4f}.wait{fill:#9a6400}
+text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.t{fill:#2e231d;font-size:15px}
+.s{fill:#5e4f45;font-size:13px}
+.q{fill:#2e231d;font-size:15px;font-style:italic}
+.big{fill:#b54a1a;font-size:24px;font-weight:800;letter-spacing:-1px}
+.l{fill:#b54a1a;font-size:13px;font-weight:700}
+@media (prefers-color-scheme:dark){
+.box{fill:#2f251f;stroke:#6e5b4e}.strong{fill:#43271a;stroke:#ff9b66}.bubble{fill:#261e19;stroke:#6e5b4e}
+.flow{stroke:#ff9b66}.accent,.l{fill:#ff9b66}.ok{fill:#86d6a1}.wait{fill:#f2c46b}
+.t,.q{fill:#f6ece3}.s{fill:#d6c5b8}.big{fill:#ff9b66}}
+</style>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="accent"/></marker></defs>
+
+<path class="bubble" d="M32 60 h218 a12 12 0 0 1 12 12 v62 a12 12 0 0 1 -12 12 h-170 l-20 22 v-22 h-28 a12 12 0 0 1 -12 -12 v-62 a12 12 0 0 1 12 -12 z"/>
+<text class="s" x="34" y="84">You</text>
+<text class="q" x="34" y="108">"Which batteries are</text>
+<text class="q" x="34" y="128">running low?"</text>
+
+<rect class="box" x="300" y="70" width="190" height="70" rx="14"/>
+<text class="t" x="395" y="102" text-anchor="middle">AI assistant</text>
+<text class="s" x="395" y="122" text-anchor="middle">chatbot or agent</text>
+<path class="flow" d="M264 105 L298 105" marker-end="url(#arrow)"/>
+<path class="flow" d="M492 105 L598 105" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+<text class="l" x="545" y="94" text-anchor="middle">MCP</text>
+
+<rect class="strong" x="600" y="40" width="340" height="200" rx="16"/>
+<text class="big" x="770" y="78" text-anchor="middle">zeesm</text>
+<circle class="ok" cx="628" cy="108" r="6"/><text class="t" x="644" y="113">reads devices and sensors</text>
+<circle class="ok" cx="628" cy="140" r="6"/><text class="t" x="644" y="145">switches things if you allowed it</text>
+<circle class="wait" cx="628" cy="172" r="6"/><text class="t" x="644" y="177">risky changes only with</text>
+<text class="t" x="644" y="197">the access you gave it</text>
+<text class="s" x="770" y="226" text-anchor="middle">only the networks you shared</text>
+</svg>

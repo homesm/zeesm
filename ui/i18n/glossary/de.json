@@ -1,0 +1,229 @@
+{
+ "address": {
+  "avoid": [
+   "(?<![\\p{L}_])(?:[Dd]u|[Dd]ich|[Dd]ir|[Dd]ein|[Dd]eine|[Dd]einen|[Dd]einem|[Dd]einer|[Dd]eines)(?![\\p{L}_])",
+   "(?<![\\p{L}_])(?:Ändere|Wähle|Gib|Verwende|Stoppe|Starte|Öffne|Drücke|Prüfe|Klicke|Lege|Füge|Entferne|Setze|Speichere)(?![\\p{L}_])"
+  ],
+  "use": "Sie (formal)"
+ },
+ "exceptions": [
+  {
+   "reason": "Here “backup” names the backup radio that takes over the network, not a backup copy.",
+   "term": "backup",
+   "text": "{coordinator} · backup for {network}"
+  }
+ ],
+ "locale": "de",
+ "same_as_english": [
+  "Adapter",
+  "Alarm",
+  "Beta",
+  "Broker",
+  "Build {commit}",
+  "Chip",
+  "Cluster",
+  "Cluster {cluster} → {destination}",
+  "Code",
+  "Debug",
+  "Export {status}",
+  "Firmware",
+  "Gas",
+  "Gateway",
+  "Gateway / {section}",
+  "Generation {generation}",
+  "Image",
+  "Info",
+  "Native API",
+  "Normal",
+  "Offline",
+  "Online",
+  "Orange",
+  "PAN ID (optional)",
+  "Port",
+  "Reporting",
+  "Revision",
+  "Router",
+  "Scan {status}",
+  "Signal",
+  "Signal: {quality}",
+  "Snapshot {status}",
+  "Standard",
+  "Status",
+  "Thermostat",
+  "Update {status}",
+  "Updates",
+  "Version",
+  "Version {version}",
+  "Version {version} · {size} KiB",
+  "Vibration",
+  "Warm",
+  "offline",
+  "online"
+ ],
+ "schema_version": 1,
+ "terms": {
+  "Zigbee network": {
+   "avoid": [
+    "Zigbee-Netz(?![\\p{L}_])",
+    "Zigbee Netzwerk"
+   ],
+   "match": "Zigbee-Netzwerk",
+   "use": "Zigbee-Netzwerk"
+  },
+  "backup": {
+   "avoid": [
+    "(?<![\\p{L}_])Backups?(?![\\p{L}_])",
+    "Backup-"
+   ],
+   "match": "sicherung|sichern|gesichert|sichert",
+   "use": "Sicherung"
+  },
+  "backup radio": {
+   "avoid": [
+    "Reservefunkmodul",
+    "Backup-Funkmodul"
+   ],
+   "match": "ersatzfunkmodul",
+   "use": "Ersatzfunkmodul"
+  },
+  "binding": {
+   "avoid": [],
+   "match": "bindung",
+   "use": "Bindung"
+  },
+  "channel": {
+   "avoid": [],
+   "match": "kanal|kanäle",
+   "use": "Kanal"
+  },
+  "connector": {
+   "avoid": [
+    "(?<![\\p{L}_])Connector"
+   ],
+   "match": "konnektor",
+   "use": "Konnektor"
+  },
+  "coordinator": {
+   "avoid": [
+    "(?<![\\p{L}_])Coordinator(?![\\p{L}_])"
+   ],
+   "match": "koordinator",
+   "use": "Koordinator"
+  },
+  "credential": {
+   "avoid": [
+    "Zugangsberechtigung"
+   ],
+   "match": "zugangsdaten",
+   "use": "Zugangsdaten"
+  },
+  "device": {
+   "avoid": [],
+   "match": "gerät",
+   "use": "Gerät"
+  },
+  "encrypted": {
+   "avoid": [],
+   "match": "verschlüssel",
+   "use": "verschlüsselt"
+  },
+  "end device": {
+   "avoid": [],
+   "match": "endgerät",
+   "use": "Endgerät"
+  },
+  "firmware": {
+   "avoid": [],
+   "match": "firmware",
+   "use": "Firmware"
+  },
+  "gateway": {
+   "avoid": [],
+   "match": "gateway",
+   "use": "Gateway"
+  },
+  "group": {
+   "avoid": [],
+   "match": "gruppe",
+   "use": "Gruppe"
+  },
+  "install code": {
+   "avoid": [],
+   "match": "installationscode",
+   "use": "Installationscode"
+  },
+  "interview": {
+   "avoid": [],
+   "match": "interview",
+   "use": "Interview"
+  },
+  "network": {
+   "avoid": [
+    "(?<![\\p{L}_])Netz(?:es)?(?![\\p{L}_])"
+   ],
+   "match": "netzwerk",
+   "use": "Netzwerk"
+  },
+  "network key": {
+   "avoid": [],
+   "match": "netzwerkschlüssel",
+   "use": "Netzwerkschlüssel"
+  },
+  "operation": {
+   "avoid": [],
+   "match": "vorgang|vorgäng",
+   "use": "Vorgang"
+  },
+  "pairing": {
+   "avoid": [
+    "anlern",
+    "(?<![\\p{L}_])Pairing"
+   ],
+   "match": "koppl|koppel",
+   "use": "koppeln"
+  },
+  "profile": {
+   "avoid": [],
+   "match": "profil",
+   "use": "Profil"
+  },
+  "radio": {
+   "avoid": [
+    "(?<![\\p{L}_])Radios?(?![\\p{L}_])"
+   ],
+   "match": "funk",
+   "use": "Funkmodul"
+  },
+  "router": {
+   "avoid": [],
+   "match": "router",
+   "use": "Router"
+  },
+  "scene": {
+   "avoid": [],
+   "match": "szene",
+   "use": "Szene"
+  },
+  "setting": {
+   "avoid": [],
+   "match": "einstellung",
+   "use": "Einstellung"
+  },
+  "snapshot": {
+   "avoid": [
+    "Schnappschuss",
+    "Momentaufnahme"
+   ],
+   "match": "snapshot",
+   "use": "Snapshot"
+  },
+  "topic": {
+   "avoid": [
+    "Thema",
+    "Themen"
+   ],
+   "match": "topic",
+   "use": "Topic"
+  }
+ }
+}

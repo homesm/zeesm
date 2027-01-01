@@ -1,0 +1,24 @@
+schema_version = 1
+id = "standard.on_off_commands"
+version = "1.1.0"
+runtime_api = 1
+vendor = "Zigbee standard"
+model = "On/off remote endpoint"
+description = "Standard On/Off client commands as distinct events; physical compatibility unverified."
+mappings = []
+[[matches]]
+endpoint = 1
+input_clusters = []
+output_clusters = [6]
+[[components]]
+key = "on_off_actions"
+capabilities = ["zeesm.button@1"]
+[[events]]
+component = "on_off_actions"
+primitive = "zcl.on_off_commands"
+endpoint = 1
+actions = ["off", "on", "toggle"]
+[[setup]]
+kind = "bind"
+component = "on_off_actions"
+cluster = 6

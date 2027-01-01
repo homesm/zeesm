@@ -1,0 +1,193 @@
+[package]
+name = "zeesm"
+version = "0.9.0"
+edition = "2024"
+rust-version = "1.99"
+license = "GPL-3.0-or-later"
+description = "Zigbee system manager"
+default-run = "zeesm"
+
+[workspace]
+members = ["crates/zeesm-held", "crates/zeesm-tables", "crates/zigbee-host-stack"]
+# Built as such but never linted or tested with the workspace: HomeSM's crates (homesm-kit/README.md)
+# and patched copies of dependencies.
+exclude = ["homesm-kit", "vendor/rumqttc"]
+
+[features]
+default = []
+ui = []
+mqtt = ["dep:rumqttc"]
+mcp = ["dep:rmcp", "dep:schemars", "dep:jsonwebtoken", "dep:base64"]
+zha = []
+radio-serial = ["dep:tokio-serial"]
+radio-znp = ["radio-serial", "green-power"]
+radio-ezsp = ["radio-serial", "green-power"]
+radio-ember = ["radio-ezsp"]
+radio-espzb = ["radio-serial"]
+radio-deconz = ["radio-serial"]
+radio-xbee = ["radio-serial"]
+# Green Power sink security (AES-CCM*) for the backends that carry Green Power frames.
+green-power = ["dep:aes", "dep:ccm"]
+# ZigbeeHostStack on a Spinel RCP: in `full` (and so the Windows program), switched off at run
+# time until a radio uses it; the headless set leaves it out.
+radio-zhs = ["dep:zigbee-host-stack", "dep:aes", "dep:ccm", "radio-serial", "green-power"]
+full = ["ui", "mqtt", "mcp", "zha", "radio-znp", "radio-ezsp", "radio-deconz", "radio-xbee", "radio-espzb", "radio-zhs", "self-update"]
+# The standalone program's own updates (docs/deployment.md#updates): it reads the file of its
+# channel with HomeSM's reader and installs a release in its data directory. The HomeSM module
+# has none: HomeSM brings it along.
+self-update = ["dep:homesm-lists"]
+# Plain HTTP for the API and web UI on a local network (`[api] plain_http`). No release
+# variant has it; only the SMHUB application package builds with it
+# (docs/deployment.md#smhub-application-package).
+lan-http = []
+# Windows only: start without arguments to serve the web UI built into the program
+# (packaging/build_windows.py supplies the UI archive; docs/building.md#windows-build).
+desktop = ["ui", "self-update"]
+# The `module` role: zeesm as HomeSM's Zigbee module, speaking HomeSM's module protocol on the
+# socket or pipe the HomeSM core gives it (docs/homesm-module.md). HomeSM's crates are the copies
+# in homesm-kit/ (docs/building.md#sources).
+homesm-module = ["dep:homesm-modkit", "dep:homesm-protocol", "dep:homesm-base"]
+
+[dependencies]
+axum = { version = "0.8", features = ["ws", "json"] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "io-util", "sync", "time", "signal", "fs", "process"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["float_roundtrip", "raw_value"] }
+jsonschema = { version = "0.58.4", default-features = false, features = ["macros"] }
+toml = "0.9"
+uuid = { version = "1", features = ["v4", "v5", "serde"] }
+chrono = { version = "0.4", default-features = false, features = ["clock", "serde"] }
+rusqlite = { version = "0.41", features = ["bundled"] }
+rand = "0.9"
+ciborium = "0.2"
+sha2 = "0.11"
+# SHA3-256 for the checksums of IKEA's firmware index; already built for `age`.
+sha3 = "0.12"
+subtle = "2"
+hex = "0.4"
+libc = "0.2"
+# Chooses the interface of each multicast DNS query in a coordinator search; already built for tokio.
+socket2 = "0.6"
+clap = { version = "4", features = ["derive", "env"] }
+anyhow = "1"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
+futures-util = "0.3"
+tower = { version = "0.5", features = ["util"] }
+tower-http = { version = "0.6", features = ["fs", "limit", "set-header"] }
+fs2 = "0.4"
+rumqttc = { version = "0.25", optional = true, default-features = false, features = ["use-rustls-no-provider"] }
+rustls = { version = "0.23.46", default-features = false, features = ["ring", "std", "tls12"] }
+tokio-rustls = { version = "0.26", default-features = false, features = ["ring", "tls12"] }
+tokio-serial = { version = "5.5", default-features = false, optional = true }
+hyper = { version = "1", features = ["server", "client", "http1"] }
+hyper-util = { version = "0.1", features = ["tokio", "service"] }
+rmcp = { version = "3.17", optional = true, default-features = false, features = ["server", "macros", "transport-io", "transport-streamable-http-server"] }
+jsonwebtoken = { version = "12", optional = true, default-features = false, features = ["rust_crypto"] }
+base64 = { version = "0.22", optional = true }
+schemars = { version = "1", optional = true }
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+tar = { version = "0.4.46", default-features = false }
+zstd = { version = "0.13.6", default-features = false }
+age = { version = "0.13", default-features = false, features = ["legacy"] }
+# Inflates the deflated members of uploaded ZIP archives (Zigbee2MQTT data directories).
+miniz_oxide = { version = "0.8", default-features = false, features = ["with-alloc"] }
+zeesm-held = { path = "crates/zeesm-held" }
+zeesm-tables = { path = "crates/zeesm-tables" }
+zigbee-host-stack = { path = "crates/zigbee-host-stack", optional = true }
+# The Green Power sink and the RCP emulator peers use these directly.
+aes = { version = "0.8", optional = true }
+ccm = { version = "0.5", optional = true, default-features = false }
+# HomeSM's module kit, protocol and shared types, for the `module` role (`homesm-module`).
+homesm-modkit = { path = "homesm-kit/crates/homesm-modkit", optional = true }
+homesm-protocol = { path = "homesm-kit/crates/homesm-protocol", optional = true }
+homesm-base = { path = "homesm-kit/crates/homesm-base", optional = true }
+# HomeSM's reader of update channel files (`self-update`).
+homesm-lists = { path = "homesm-kit/crates/homesm-lists", optional = true }
+
+# Process memory, CPU time and free disk space for the runtime summary on Windows, the
+# system directory whose rundll32 opens the browser for a desktop start, and the network
+# interfaces a coordinator search sends its multicast DNS query from.
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = ["Win32_Devices_DeviceAndDriverInstallation", "Win32_Devices_Properties", "Win32_Foundation", "Win32_NetworkManagement_IpHelper", "Win32_NetworkManagement_Ndis", "Win32_Networking_WinSock", "Win32_Storage_FileSystem", "Win32_System_LibraryLoader", "Win32_System_Memory", "Win32_System_ProcessStatus", "Win32_System_Registry", "Win32_System_SystemInformation", "Win32_System_Threading"] }
+
+[dev-dependencies]
+ring = "0.17"
+base64 = "0.22"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+tokio-tungstenite = "0.28"
+tempfile = "3"
+# Paused time for the tests of time bounds (a coordinator restart of 12 s); programs never
+# enable it.
+tokio = { version = "1", features = ["test-util"] }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = true
+panic = "abort"
+
+# The HomeSM module build (`--profile module --features homesm-module,radio-znp,radio-ezsp`):
+# optimized for size, which on an SMHUB is also the resident code that stays in memory.
+[profile.module]
+inherits = "release"
+opt-level = "s"
+lto = "fat"
+
+# The module build while developing (`MODULE_PROFILE=module-dev`): as `module`, with thin
+# link-time optimization over 16 codegen units, so it links in parallel; a little larger and
+# slower, so packages and every measurement use `module`.
+[profile.module-dev]
+inherits = "module"
+lto = "thin"
+codegen-units = 16
+
+[[bin]]
+name = "zeesm-emulator"
+path = "src/bin/emulator.rs"
+
+[[bin]]
+name = "zeesm-znp-emulator"
+path = "src/bin/znp_emulator.rs"
+required-features = ["radio-znp"]
+
+[[bin]]
+name = "zeesm-xbee-emulator"
+path = "src/bin/xbee_emulator.rs"
+required-features = ["radio-xbee"]
+
+[[bin]]
+name = "zeesm-deconz-emulator"
+path = "src/bin/deconz_emulator.rs"
+required-features = ["radio-deconz"]
+
+[[bin]]
+name = "zeesm-ezsp-emulator"
+path = "src/bin/ezsp_emulator.rs"
+required-features = ["radio-ezsp"]
+
+[[bin]]
+name = "zeesm-rcp-emulator"
+path = "src/bin/rcp_emulator.rs"
+required-features = ["radio-zhs"]
+
+# About twenty test and emulator binaries each link the whole crate. Full debug information made
+# those links need more memory than a 4 GB build VM has; line tables keep backtraces useful.
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+debug = false
+
+# Generated tables: no code worth debugging.
+[profile.dev.package.zeesm-tables]
+debug = false
+
+# Password derivation runs 1.2 million SHA-256 compressions; keep debug test builds usable.
+[profile.dev.package.sha2]
+opt-level = 3
+
+[patch.crates-io]
+# rumqttc without the superseded rustls-webpki 0.102 (vendor/rumqttc/PROVENANCE.md).
+rumqttc = { path = "vendor/rumqttc" }

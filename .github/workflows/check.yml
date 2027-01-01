@@ -1,0 +1,31 @@
+# Checks every pull request and every push to main: formatting, strict Clippy
+# and the tests, through the organisation's shared check
+# (https://github.com/homesm/.github/blob/main/docs/workflows.md). A pull
+# request runs the unit tests; main, every night and a run by hand run all.
+name: check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 15 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    uses: homesm/.github/.github/workflows/check.yml@main
+    with:
+      name: lint
+      command: sh .github/check.sh lint
+      timeout-minutes: 90
+  tests:
+    uses: homesm/.github/.github/workflows/check.yml@main
+    with:
+      name: tests
+      command: sh .github/check.sh ${{ github.event_name == 'pull_request' && 'unit-tests' || 'tests' }}
+      timeout-minutes: 180
+      dependency-review: false

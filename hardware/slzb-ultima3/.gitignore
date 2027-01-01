@@ -1,0 +1,6 @@
+# Firmware images stay local; README.md lists each with its source and SHA-256.
+firmware/*
+!firmware/.gitkeep
+# The hardware daemon's API token and generated configuration.
+tools/zhs-cfg/
+__pycache__/

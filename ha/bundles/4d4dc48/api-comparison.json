@@ -1,0 +1,117 @@
+{
+  "ha_commit": "4d4dc48acb1f4f8f36b4b66fdb75e3fb0adceb52",
+  "routes": [
+    {
+      "method": "zha/configuration",
+      "status": "explicit_not_supported"
+    },
+    {
+      "method": "zha/configuration/update",
+      "status": "explicit_not_supported"
+    },
+    {
+      "method": "zha/device",
+      "status": "mapped"
+    },
+    {
+      "method": "zha/devices",
+      "status": "mapped"
+    },
+    {
+      "method": "zha/devices/bind",
+      "status": "explicit_not_supported"
+    },
+    {
+      "method": "zha/devices/bindable",
+      "status": "explicit_not_supported"
+    },
+    {
+      "method": "zha/devices/clusters",
+      "status": "explicit_not_supported"
+    },
+    {
+      "method": "zha/devices/clusters/attributes",
+      "status": "explicit_not_supported"
+    },
+    {
+      "method": "zha/devices/clusters/attributes/value",
+      "status": "explicit_not_supported"
+    },
+    {
+      "method": "zha/devices/clusters/commands",
+      "status": "explicit_not_supported"
+    },
+    {
+      "method": "zha/devices/groupable",
+      "status": "explicit_not_supported"
+    },
+    {
+      "method": "zha/devices/permit",
+      "status": "mapped"
+    },
+    {
+      "method": "zha/devices/reconfigure",
+      "status": "explicit_not_supported"
+    },
+    {
+      "method": "zha/devices/unbind",
+      "status": "explicit_not_supported"
+    },
+    {
+      "method": "zha/group",
+      "status": "partial"
+    },
+    {
+      "method": "zha/group/add",
+      "status": "explicit_not_supported"
+    },
+    {
+      "method": "zha/group/members/add",
+      "status": "explicit_not_supported"
+    },
+    {
+      "method": "zha/group/members/remove",
+      "status": "explicit_not_supported"
+    },
+    {
+      "method": "zha/group/remove",
+      "status": "explicit_not_supported"
+    },
+    {
+      "method": "zha/groups",
+      "status": "partial"
+    },
+    {
+      "method": "zha/groups/bind",
+      "status": "explicit_not_supported"
+    },
+    {
+      "method": "zha/groups/unbind",
+      "status": "explicit_not_supported"
+    },
+    {
+      "method": "zha/network/backups/create",
+      "status": "explicit_not_supported"
+    },
+    {
+      "method": "zha/network/backups/list",
+      "status": "explicit_not_supported"
+    },
+    {
+      "method": "zha/network/backups/restore",
+      "status": "explicit_not_supported"
+    },
+    {
+      "method": "zha/network/change_channel",
+      "status": "explicit_not_supported"
+    },
+    {
+      "method": "zha/network/settings",
+      "status": "explicit_not_supported"
+    },
+    {
+      "method": "zha/topology/update",
+      "status": "explicit_not_supported"
+    }
+  ]
+}

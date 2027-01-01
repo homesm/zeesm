@@ -1,0 +1,128 @@
+/* Zigbee2MQTT style: a familiar look for Zigbee2MQTT users, with a dark navigation bar, square-ish
+   bordered cards and bright blue actions. Colors are chosen for zeesm; no Zigbee2MQTT code,
+   assets or logos are used. */
+:root[data-style=zigbee2mqtt]{
+  --radius:6px;
+  --radius-md:6px;
+  --radius-lg:8px;
+  --control-padding:6px 12px;
+  --field-padding:8px 12px;
+  --nav-padding:9px 14px;
+  --panel-padding:18px;
+  --cell-padding:10px 10px;
+}
+:root[data-style=zigbee2mqtt][data-theme=light]{
+  --bg:#ffffff;
+  --bg-sidebar:#343a40;
+  --surface:#ffffff;
+  --surface-raised:#f8f9fa;
+  --surface-sunken:#f1f3f5;
+  --field:#ffffff;
+  --control:#f1f3f5;
+  --control-hover:#e2e6ea;
+  --selected:#e7f1ff;
+  --row-hover:#f1f6ff;
+  --badge-bg:#f8f9fa;
+  --icon-bg:#e7f1ff;
+  --notice-bg:#e7f1ff;
+  --danger-surface:#fbeaec;
+  --border:#dee2e6;
+  --border-strong:#868e96;
+  --border-accent:#9ec5fe;
+  --border-success:#a3cfbb;
+  --border-warning:#ffda6a;
+  --border-danger:#f1aeb5;
+  --text:#212529;
+  --text-strong:#16191c;
+  --text-secondary:#495057;
+  --text-muted:#5c636a;
+  --accent:#0b5ed7;
+  --accent-text:#0a4fb4;
+  --primary:#0b5ed7;
+  --primary-hover:#0a4fb4;
+  --on-primary:#ffffff;
+  --danger:#bb2d3b;
+  --danger-hover:#9f2633;
+  --on-danger:#ffffff;
+  --error:#b02a37;
+  --success:#146c43;
+  --warning:#865d00;
+  --warning-line:#9a6f00;
+  --status-ok:#198754;
+  --status-wait:#9a6f00;
+  --map-bg:#ffffff;
+  --map-bg-edge:#f1f3f5;
+  --switch-off:#868e96;
+  --switch-on:#0b5ed7;
+  --switch-knob:#ffffff;
+}
+:root[data-style=zigbee2mqtt][data-theme=dark]{
+  --bg:#212529;
+  --bg-sidebar:#1a1d20;
+  --surface:#2b3035;
+  --surface-raised:#343a40;
+  --surface-sunken:#1a1d20;
+  --field:#212529;
+  --control:#343a40;
+  --control-hover:#495057;
+  --selected:#0b3d82;
+  --row-hover:#343a40;
+  --badge-bg:#212529;
+  --icon-bg:#0b3d82;
+  --notice-bg:#0f2c55;
+  --danger-surface:#3a1d21;
+  --border:#495057;
+  --border-strong:#868e96;
+  --border-accent:#3d74c7;
+  --border-success:#2f6b4d;
+  --border-warning:#7a6320;
+  --border-danger:#7a2f37;
+  --text:#dee2e6;
+  --text-strong:#f8f9fa;
+  --text-secondary:#c3c9cf;
+  --text-muted:#adb5bd;
+  --accent:#6ea8fe;
+  --accent-text:#9ec5fe;
+  --primary:#3d8bfd;
+  --primary-hover:#6ea8fe;
+  --on-primary:#06152d;
+  --danger:#ea868f;
+  --danger-hover:#f1aeb5;
+  --on-danger:#2c0b0e;
+  --error:#ea868f;
+  --success:#75b798;
+  --warning:#ffda6a;
+  --warning-line:#ffc107;
+  --status-ok:#75b798;
+  --status-wait:#ffc107;
+  --map-bg:#2b3035;
+  --map-bg-edge:#212529;
+  --map-node-ring:#212529;
+  --map-halo:#212529;
+  --switch-off:#868e96;
+  --switch-on:#3d8bfd;
+  --switch-knob:#16191c;
+}
+/* The light theme keeps a dark navigation bar. */
+:root[data-style=zigbee2mqtt][data-theme=light] aside{
+  --text:#f8f9fa;
+  --text-strong:#ffffff;
+  --text-secondary:#dee2e6;
+  --text-muted:#c3c9cf;
+  --accent:#9ec5fe;
+  --accent-text:#ffffff;
+  --selected:#0a58ca;
+  --control:#495057;
+  --control-hover:#4b5258;
+  --field:#2b3035;
+  --border:#495057;
+  --border-strong:#adb5bd;
+  --status-ok:#75b798;
+  --status-wait:#ffc107;
+  --error:#f1aeb5;
+  --success:#75b798;
+  --warning:#ffda6a;
+  --warning-line:#ffc107;
+  color-scheme:dark;
+}
+:root[data-style=zigbee2mqtt] nav button{border-radius:var(--radius)}

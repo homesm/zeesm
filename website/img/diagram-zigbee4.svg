@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 330" role="img" aria-labelledby="title desc">
+<title id="title">Device keys in Zigbee 3.0 and Zigbee 4.0</title>
+<desc id="desc">In Zigbee 3.0, a joining device usually starts from a well-known key that every device shares, unless it has a printed install code. In Zigbee 4.0, the device and the network agree a fresh key of their own when it joins, and use it to protect what they send each other.</desc>
+<style>
+.panel{fill:#ffffff;stroke:#eadccd;stroke-width:1.5}
+.box{fill:#faf2ea;stroke:#c8b3a2;stroke-width:1.5}
+.strong{fill:#fde9dc;stroke:#b54a1a;stroke-width:2}
+.flow{stroke:#b54a1a;stroke-width:2.5;fill:none}
+.line{stroke:#c8b3a2;stroke-width:2;fill:none}
+.accent{fill:#b54a1a}.grey{fill:#c8b3a2}
+.keyA{fill:#c8b3a2}.keyB{fill:#2f7d4f}
+text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.t{fill:#2e231d;font-size:15px}
+.s{fill:#5e4f45;font-size:13px}
+.h{fill:#2e231d;font-size:17px;font-weight:700}
+.g{fill:#2f7d4f;font-size:14px;font-weight:700}
+@media (prefers-color-scheme:dark){
+.panel{fill:#261e19;stroke:#3e3129}.box{fill:#2f251f;stroke:#6e5b4e}.strong{fill:#43271a;stroke:#ff9b66}
+.flow{stroke:#ff9b66}.line{stroke:#6e5b4e}.accent{fill:#ff9b66}.grey,.keyA{fill:#6e5b4e}.keyB{fill:#86d6a1}
+.t,.h{fill:#f6ece3}.s{fill:#d6c5b8}.g{fill:#86d6a1}}
+</style>
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="accent"/></marker>
+<marker id="garrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="grey"/></marker>
+<g id="key"><circle cx="0" cy="0" r="9"/><rect x="6" y="-3" width="22" height="6" rx="2"/><rect x="20" y="3" width="4" height="7"/><rect x="25" y="3" width="3" height="5"/></g>
+</defs>
+
+<rect class="panel" x="10" y="10" width="455" height="310" rx="16"/>
+<text class="h" x="237" y="44" text-anchor="middle">Zigbee 3.0</text>
+<rect class="box" x="40" y="80" width="130" height="56" rx="12"/><text class="t" x="105" y="113" text-anchor="middle">New device</text>
+<rect class="strong" x="305" y="80" width="130" height="56" rx="12"/><text class="t" x="370" y="113" text-anchor="middle">Network</text>
+<path class="line" d="M172 108 L303 108" marker-end="url(#garrow)"/>
+<use href="#key" class="keyA" x="222" y="88"/>
+<text class="s" x="237" y="178" text-anchor="middle">Usually starts from one well-known key</text>
+<text class="s" x="237" y="198" text-anchor="middle">that every Zigbee 3.0 device shares,</text>
+<text class="s" x="237" y="218" text-anchor="middle">unless it has a printed install code.</text>
+
+<rect class="panel" x="495" y="10" width="455" height="310" rx="16"/>
+<text class="h" x="722" y="44" text-anchor="middle">Zigbee 4.0</text>
+<rect class="box" x="525" y="80" width="130" height="56" rx="12"/><text class="t" x="590" y="113" text-anchor="middle">New device</text>
+<rect class="strong" x="790" y="80" width="130" height="56" rx="12"/><text class="t" x="855" y="113" text-anchor="middle">Network</text>
+<path class="flow" d="M659 100 L786 100" marker-end="url(#arrow)"/>
+<path class="flow" d="M786 118 L659 118" marker-end="url(#arrow)"/>
+<use href="#key" class="keyB" x="707" y="146"/>
+<text class="g" x="722" y="184" text-anchor="middle">a fresh key of their own</text>
+<text class="s" x="722" y="208" text-anchor="middle">The device and the network agree a new</text>
+<text class="s" x="722" y="228" text-anchor="middle">key when it joins, so each device has its</text>
+<text class="s" x="722" y="248" text-anchor="middle">own key with the network.</text>
+</svg>
