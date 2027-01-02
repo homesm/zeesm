@@ -1,0 +1,193 @@
+{
+ "address": {
+  "avoid": [
+   "(?<![\\p{L}_])(?:[Tt]ú|[Tt]us?|[Tt]i|[Cc]ontigo)(?![\\p{L}_])"
+  ],
+  "use": "usted (formal)"
+ },
+ "exceptions": [
+  {
+   "reason": "Here “backup” names the backup radio that takes over the network, not a backup copy.",
+   "term": "backup",
+   "text": "{coordinator} · backup for {network}"
+  }
+ ],
+ "locale": "es",
+ "same_as_english": [
+  "Beta",
+  "Chip",
+  "Endpoint",
+  "Error",
+  "Firmware",
+  "Gas",
+  "General",
+  "No",
+  "Normal",
+  "Radio",
+  "Radio {name}",
+  "Radio {number}",
+  "Radios",
+  "Router",
+  "Wi-Fi {channel}",
+  "color",
+  "local",
+  "{count} bytes",
+  "{count} radios",
+  "{hours} h {minutes} min",
+  "{minutes} min",
+  "{part} (endpoint {endpoint})"
+ ],
+ "schema_version": 1,
+ "terms": {
+  "Zigbee network": {
+   "avoid": [],
+   "match": "red(?:es)? Zigbee",
+   "use": "red Zigbee"
+  },
+  "backup": {
+   "avoid": [
+    "respaldar"
+   ],
+   "match": "copias? de seguridad",
+   "use": "copia de seguridad"
+  },
+  "backup radio": {
+   "avoid": [
+    "radios? de reserva"
+   ],
+   "match": "respaldo",
+   "use": "radio de respaldo"
+  },
+  "binding": {
+   "avoid": [
+    "(?<![\\p{L}_])vínculos?(?![\\p{L}_])"
+   ],
+   "match": "vinculaci",
+   "use": "vinculación"
+  },
+  "channel": {
+   "avoid": [],
+   "match": "canal",
+   "use": "canal"
+  },
+  "connector": {
+   "avoid": [],
+   "match": "conector",
+   "use": "conector"
+  },
+  "coordinator": {
+   "avoid": [],
+   "match": "coordinador",
+   "use": "coordinador"
+  },
+  "credential": {
+   "avoid": [],
+   "match": "credencial",
+   "use": "credencial"
+  },
+  "device": {
+   "avoid": [
+    "aparato"
+   ],
+   "match": "dispositivo",
+   "use": "dispositivo"
+  },
+  "encrypted": {
+   "avoid": [
+    "encripta"
+   ],
+   "match": "cifra",
+   "use": "cifrado"
+  },
+  "end device": {
+   "avoid": [],
+   "match": "final",
+   "use": "dispositivo final"
+  },
+  "firmware": {
+   "avoid": [],
+   "match": "firmware",
+   "use": "firmware"
+  },
+  "gateway": {
+   "avoid": [],
+   "match": "pasarela",
+   "use": "pasarela"
+  },
+  "group": {
+   "avoid": [],
+   "match": "grupo",
+   "use": "grupo"
+  },
+  "install code": {
+   "avoid": [],
+   "match": "códigos? de instalación",
+   "use": "código de instalación"
+  },
+  "interview": {
+   "avoid": [],
+   "match": "entrevist",
+   "use": "entrevista"
+  },
+  "network": {
+   "avoid": [],
+   "match": "(?<![\\p{L}_])red(?:es)?(?![\\p{L}_])",
+   "use": "red"
+  },
+  "network key": {
+   "avoid": [],
+   "match": "claves? de (?:la )?red",
+   "use": "clave de red"
+  },
+  "operation": {
+   "avoid": [],
+   "match": "operaci",
+   "use": "operación"
+  },
+  "pairing": {
+   "avoid": [
+    "parear",
+    "Dispositivos vinculados"
+   ],
+   "match": "emparej",
+   "use": "emparejar"
+  },
+  "profile": {
+   "avoid": [],
+   "match": "perfil",
+   "use": "perfil"
+  },
+  "radio": {
+   "avoid": [],
+   "match": "radio",
+   "use": "radio"
+  },
+  "router": {
+   "avoid": [
+    "enrutador"
+   ],
+   "match": "router",
+   "use": "router"
+  },
+  "scene": {
+   "avoid": [],
+   "match": "escena",
+   "use": "escena"
+  },
+  "setting": {
+   "avoid": [],
+   "match": "ajuste",
+   "use": "ajuste"
+  },
+  "snapshot": {
+   "avoid": [],
+   "match": "instantáne",
+   "use": "instantánea"
+  },
+  "topic": {
+   "avoid": [],
+   "match": "tema",
+   "use": "tema"
+  }
+ }
+}

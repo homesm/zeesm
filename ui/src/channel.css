@@ -1,0 +1,37 @@
+/* Channel analyzer: loaded with the scan views only. Colors come from the appearance
+   variables in tokens.css. */
+.channel-chart{--scan-quiet:var(--success);--scan-moderate:var(--warning);--scan-busy:var(--error);--scan-line:var(--border-strong);display:block;width:100%;max-width:820px;height:auto;margin:8px 0 4px;border:var(--border-width) solid var(--border);border-radius:var(--radius-lg);background:radial-gradient(ellipse at 50% 120%,var(--map-bg),var(--map-bg-edge))}
+.channel-chart.compact{max-width:560px}
+.channel-chart .axis{stroke:var(--scan-line);stroke-width:1}
+.channel-chart .wifi path{fill:var(--accent);fill-opacity:.07;stroke:var(--accent);stroke-opacity:.35;stroke-dasharray:4 4}
+.channel-chart .wifi text{fill:var(--text-muted);font-size:11px;text-anchor:middle}
+.channel-chart .bar rect{fill:var(--scan-line);transform-box:fill-box;transform-origin:50% 100%;animation:channel-grow .55s cubic-bezier(.2,.8,.3,1.15) both}
+.channel-chart .bar.quiet rect{fill:var(--scan-quiet)}
+.channel-chart .bar.moderate rect{fill:var(--scan-moderate)}
+.channel-chart .bar.busy rect{fill:var(--scan-busy)}
+.channel-chart .bar.none rect{fill-opacity:.35;animation:none}
+.channel-chart .bar.best rect{stroke:var(--text-strong);stroke-width:2;filter:drop-shadow(0 0 6px var(--scan-quiet))}
+.channel-chart .bar.chosen rect{stroke:var(--accent);stroke-width:2;stroke-dasharray:3 2}
+.channel-chart .label{fill:var(--text-secondary);font-size:12px;text-anchor:middle}
+.channel-chart .bar.best .label{fill:var(--text-strong);font-weight:700}
+.channel-chart .tag{fill:var(--warning);font-size:16px;text-anchor:middle;animation:channel-pop .4s .65s both}
+.channel-chart .now{fill:var(--accent);font-size:10px;text-anchor:middle}
+.channel-chart.scanning .bar rect{opacity:.3}
+.channel-chart .sweep{stroke:var(--accent);stroke-width:2;filter:drop-shadow(0 0 5px var(--accent));animation:channel-sweep 1.4s ease-in-out infinite alternate}
+@keyframes channel-grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes channel-pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes channel-sweep{from{transform:translateX(0)}to{transform:translateX(580px)}}
+@media(prefers-reduced-motion:reduce){.channel-chart *{animation:none!important}}
+.channel-analyzer{display:grid;gap:14px;max-width:880px}
+.channel-analyzer .toolbar{flex-wrap:wrap;gap:12px;margin:0}
+.channel-analyzer label{display:grid;gap:6px;font-size:13px}
+.channel-analyzer select,.channel-advice select{font:inherit;background:var(--field);color:var(--text-strong);border:var(--border-width) solid var(--border-strong);border-radius:var(--radius);padding:10px}
+.channel-verdict{display:flex;gap:16px;align-items:center;border:var(--border-width) solid var(--border-success);border-radius:var(--radius-md);background:var(--surface-raised);padding:14px 18px}
+.channel-verdict strong{font-size:34px;line-height:1;color:var(--success);min-width:2ch;text-align:center}
+.channel-verdict p{margin:0;font-size:13px}
+.channel-verdict h3{margin:0 0 4px;font-size:15px}
+.channel-readings table{margin-top:8px}.channel-readings td,.channel-readings th{padding:8px 10px}
+.channel-field{display:flex;flex-wrap:wrap;align-items:end;gap:10px}
+.channel-field>label{flex:0 1 220px}
+.channel-advice{margin:4px 0 8px}
+.channel-advice p{margin:6px 0;font-size:13px}

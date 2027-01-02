@@ -1,0 +1,14 @@
+/* Compact: smaller text, spacing and corners to fit more on screen. Uses the standard colors. */
+:root[data-style=compact]{
+  --font-size:13px;
+  --radius:5px;
+  --radius-md:7px;
+  --radius-lg:8px;
+  --control-padding:5px 10px;
+  --field-padding:7px 9px;
+  --nav-padding:7px 10px;
+  --panel-padding:14px;
+  --cell-padding:8px;
+  --row-padding:8px 14px;
+  --workspace-padding:18px 24px;
+}

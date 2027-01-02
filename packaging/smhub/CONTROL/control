@@ -1,0 +1,7 @@
+Package: zeesm
+Version: 0.9.0-1~beta1
+Architecture: riscv64
+Maintainer: user@localhost.com
+Description: Zigbee system manager: a standalone Zigbee gateway with a web UI, an API and optional MQTT
+Priority: optional
+Required-OS-Version: 1.0.2

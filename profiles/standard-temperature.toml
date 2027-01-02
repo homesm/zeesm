@@ -1,0 +1,31 @@
+schema_version = 1
+id = "standard.temperature"
+version = "1.1.0"
+runtime_api = 1
+vendor = "Zigbee standard"
+model = "Temperature measurement"
+description = "Conservative standard temperature mapping. Emulator tested; physical compatibility unverified."
+[[matches]]
+endpoint = 1
+input_clusters = [1026]
+[[components]]
+key = "temperature"
+capabilities = ["zeesm.temperature@1"]
+[[mappings]]
+component = "temperature"
+capability = "zeesm.temperature@1"
+primitive = "zcl.temperature"
+endpoint = 1
+cluster = 1026
+attribute = 0
+[[setup]]
+kind = "bind"
+component = "temperature"
+cluster = 1026
+[[setup]]
+kind = "report"
+component = "temperature"
+property = "temperature"
+minimum_interval_s = 10
+maximum_interval_s = 3600
+change_raw = 10

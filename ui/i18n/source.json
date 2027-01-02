@@ -1,0 +1,8475 @@
+[
+ {
+  "text": "(Cut at 1 KiB.)"
+ },
+ {
+  "text": "(line {line}, column {column})"
+ },
+ {
+  "text": "(stale)"
+ },
+ {
+  "text": "(unnamed)"
+ },
+ {
+  "text": "(withheld)"
+ },
+ {
+  "text": "({count} times)",
+  "one": "({count} time)"
+ },
+ {
+  "text": "({time} left)"
+ },
+ {
+  "text": "+{count} more"
+ },
+ {
+  "text": "1 month"
+ },
+ {
+  "text": "1 year"
+ },
+ {
+  "text": "1. Choose the radio"
+ },
+ {
+  "text": "1. Record what the device does"
+ },
+ {
+  "text": "2 weeks"
+ },
+ {
+  "text": "2. Name the network"
+ },
+ {
+  "text": "2. Share the support file"
+ },
+ {
+  "text": "3 months"
+ },
+ {
+  "text": "3. Make it work with a local profile"
+ },
+ {
+  "text": "3. Put a Zigbee network on the radio"
+ },
+ {
+  "text": "30 min ago"
+ },
+ {
+  "text": "4. Start the network"
+ },
+ {
+  "text": "6 months"
+ },
+ {
+  "text": "60 min ago"
+ },
+ {
+  "text": "A USB device of unknown kind: its firmware is read only when you turn that on below."
+ },
+ {
+  "text": "A backup cannot be written onto this radio type. Z-Stack, EmberZNet, ZigbeeHostStack, deCONZ and ESPZB radios take one."
+ },
+ {
+  "text": "A backup radio is available for networks on Silicon Labs (EmberZNet) coordinators."
+ },
+ {
+  "text": "A backup radio takes over the network when this coordinator stops responding for the time above."
+ },
+ {
+  "text": "A battery device sleeps and does not answer; choose Yes only for a device that listens all the time."
+ },
+ {
+  "text": "A catalog contains device support rules. Installing a package makes it available; activating it updates device interpretation."
+ },
+ {
+  "text": "A command"
+ },
+ {
+  "text": "A coordinator is the physical device. Some devices hold two or more radios; each radio can run its own Zigbee network."
+ },
+ {
+  "text": "A copy of {network} on the radio it used before is erased too, so no two radios hold the same network. Nothing was written yet."
+ },
+ {
+  "text": "A dark navigation bar, bordered cards and blue buttons, similar to Zigbee2MQTT."
+ },
+ {
+  "text": "A device did not answer. Check that it has power and is in range, then select Retry."
+ },
+ {
+  "text": "A device did not take its membership back. Check that it is powered, then verify the group."
+ },
+ {
+  "text": "A device lost its membership. zeesm puts it back when the device answers."
+ },
+ {
+  "text": "A device lost this stored scene. zeesm stores it again when the device answers."
+ },
+ {
+  "text": "A device on batteries answers only while awake: press its button just before asking it."
+ },
+ {
+  "text": "A draft profile keeps what already works and adds every value the device reported that was not understood. Rename the placeholders after the steps that changed them."
+ },
+ {
+  "text": "A firmware folder configured on the gateway does not exist."
+ },
+ {
+  "text": "A firmware folder configured on the gateway holds more than 256 entries; it is not read."
+ },
+ {
+  "text": "A firmware folder configured on the gateway, or a file in it, could not be read."
+ },
+ {
+  "text": "A fresh backup of {network} is saved first."
+ },
+ {
+  "text": "A fresh network gets new security keys."
+ },
+ {
+  "text": "A fresh network gets new security keys. Your {count} devices will need to pair again; they keep their names and settings when you pair them.",
+  "one": "A fresh network gets new security keys. Your {count} device will need to pair again; it keeps its name and settings when you pair it."
+ },
+ {
+  "text": "A fresh network needs a radio without a network."
+ },
+ {
+  "text": "A fresh recovery checkpoint was not saved. Review the network warning before replacing its coordinator."
+ },
+ {
+  "text": "A known device that rejoins without the network key gets it again at any time."
+ },
+ {
+  "text": "A known device that rejoins without the network key gets it again only with its own link key or while pairing is open."
+ },
+ {
+  "text": "A known model fills in its radios and ports from the manufacturer settings. This does not mean the model has been tested with zeesm."
+ },
+ {
+  "text": "A network is still starting or stopping, or other settings are being saved. Try again when that has finished."
+ },
+ {
+  "text": "A network key update that was never switched on was left out; every device keeps the current key."
+ },
+ {
+  "text": "A network radio: zeesm reaches it over the network, so its baud rate and flow control are set on the adapter, not here."
+ },
+ {
+  "text": "A new Zigbee network with its own security key is created on {coordinator}. Pairing stays closed, and the network stays stopped until you start it."
+ },
+ {
+  "text": "A new backup is taken after this time even when nothing changed."
+ },
+ {
+  "text": "A previous attempt needs verification. Resume with its original settings to keep the same identity and key."
+ },
+ {
+  "text": "A radio treats the channel as busy above this level. Raise it if frames fail with “channel access failure” in a noisy place. Off: each radio keeps its firmware’s own threshold."
+ },
+ {
+  "text": "A replacement with {name} did not finish. Continue to finish it; steps already done are kept."
+ },
+ {
+  "text": "A restore from this snapshot cannot bring back {count} Zigbee 4.0 devices completely.",
+  "one": "A restore from this snapshot cannot bring back {count} Zigbee 4.0 device completely."
+ },
+ {
+  "text": "A restore onto the radio did not finish, so zeesm cannot tell what the radio holds now. The network stays stopped until the restore is checked."
+ },
+ {
+  "text": "A serial number is listed twice."
+ },
+ {
+  "text": "AI assistants (MCP)"
+ },
+ {
+  "text": "API credential"
+ },
+ {
+  "text": "API credentials let scripts, MCP clients and other integrations use the gateway with only the access they need."
+ },
+ {
+  "text": "API framing mode"
+ },
+ {
+  "text": "API mode 1"
+ },
+ {
+  "text": "APS {value}"
+ },
+ {
+  "text": "About {count} days left",
+  "one": "About {count} day left"
+ },
+ {
+  "text": "About {count} months left",
+  "one": "About {count} month left"
+ },
+ {
+  "text": "About {count} weeks left",
+  "one": "About {count} week left"
+ },
+ {
+  "text": "About {count} years left",
+  "one": "About {count} year left"
+ },
+ {
+  "text": "About … left"
+ },
+ {
+  "text": "Accepted commands are tracked separately from observed device state. Up to {count} recent operations are shown."
+ },
+ {
+  "text": "Accepting this also erases the other Zigbee network the radio holds (PAN ID {pan}); no backup of it is kept."
+ },
+ {
+  "text": "Access"
+ },
+ {
+  "text": "Acknowledgements with a reserved bit set, discarded. A rising count points to a radio firmware fault."
+ },
+ {
+  "text": "Action"
+ },
+ {
+  "text": "Activate catalog"
+ },
+ {
+  "text": "Active"
+ },
+ {
+  "text": "Active color mode"
+ },
+ {
+  "text": "Active interpretation profiles"
+ },
+ {
+  "text": "Activity"
+ },
+ {
+  "text": "Activity entries"
+ },
+ {
+  "text": "Activity may be missing here: the gateway no longer held its history when this view continued."
+ },
+ {
+  "text": "Adapter"
+ },
+ {
+  "text": "Add a Zigbee network with a radio to scan channels."
+ },
+ {
+  "text": "Add a Zigbee network with a radio to use Touchlink."
+ },
+ {
+  "text": "Add a coordinator"
+ },
+ {
+  "text": "Add a device…"
+ },
+ {
+  "text": "Add a local profile"
+ },
+ {
+  "text": "Add another Silicon Labs coordinator of the same type that no network uses to choose it as the backup radio."
+ },
+ {
+  "text": "Add coordinator"
+ },
+ {
+  "text": "Add network"
+ },
+ {
+  "text": "Add or change radios in Networks → Coordinators"
+ },
+ {
+  "text": "Add radio"
+ },
+ {
+  "text": "Add user"
+ },
+ {
+  "text": "Add {lights} to a new group, {group}"
+ },
+ {
+  "text": "Add {lights} to the group {group}"
+ },
+ {
+  "text": "Address"
+ },
+ {
+  "text": "Administrator password"
+ },
+ {
+  "text": "Administrator recovery is available through the local admin command on your gateway host."
+ },
+ {
+  "text": "Advanced"
+ },
+ {
+  "text": "Advanced (TOML)"
+ },
+ {
+  "text": "Advanced radio settings"
+ },
+ {
+  "text": "Advanced: device settings console"
+ },
+ {
+  "text": "Advanced: exact values"
+ },
+ {
+  "text": "Advise the best channel"
+ },
+ {
+  "text": "Affected devices"
+ },
+ {
+  "text": "After a device joins, configure its bindings and reporting from its device support profile."
+ },
+ {
+  "text": "After the wait, zeesm moves the network to the backup radio from its latest snapshot, and devices reconnect by themselves. The backup radio takes this network's address, and moving back gives it its own address again. On older Silicon Labs firmware the address can be written only once and stays permanently."
+ },
+ {
+  "text": "After the wait, zeesm moves the network to the backup radio from its latest snapshot. The backup radio keeps its own address, so some devices, mainly ones that report straight to the coordinator, may need pairing again."
+ },
+ {
+  "text": "Air quality"
+ },
+ {
+  "text": "Alarm"
+ },
+ {
+  "text": "All"
+ },
+ {
+  "text": "All Zigbee networks"
+ },
+ {
+  "text": "All devices"
+ },
+ {
+  "text": "All lines"
+ },
+ {
+  "text": "All networks"
+ },
+ {
+  "text": "All radios in use"
+ },
+ {
+  "text": "All resources in the allowed Zigbee networks"
+ },
+ {
+  "text": "Allow Zigbee network recovery over MQTT"
+ },
+ {
+  "text": "Allow ZigbeeHostStack"
+ },
+ {
+  "text": "Allow backup exports over MQTT"
+ },
+ {
+  "text": "Allow coordinator backups over MQTT"
+ },
+ {
+  "text": "Allow devices to rejoin without their own key"
+ },
+ {
+  "text": "Allow firmware updates requested over MQTT"
+ },
+ {
+  "text": "Allow installing an older version"
+ },
+ {
+  "text": "Allow removing devices over MQTT"
+ },
+ {
+  "text": "Allow the device to rejoin"
+ },
+ {
+  "text": "Allowed"
+ },
+ {
+  "text": "Allowed Zigbee networks"
+ },
+ {
+  "text": "Allowed firmware servers"
+ },
+ {
+  "text": "Allowed users"
+ },
+ {
+  "text": "Allowed {min} to {max}"
+ },
+ {
+  "text": "Also good: {channels}"
+ },
+ {
+  "text": "Also read the firmware of USB devices of unknown kind"
+ },
+ {
+  "text": "Also request removal of child devices"
+ },
+ {
+  "text": "Always important"
+ },
+ {
+  "text": "An administrator sets up Zigbee networks."
+ },
+ {
+  "text": "An encrypted backup can be restored into a new network later. If you might want this network back, export one from Backups first."
+ },
+ {
+  "text": "An encrypted backup exported from zeesm. Devices, groups, bindings and scenes come back."
+ },
+ {
+  "text": "Announce devices to Home Assistant (MQTT discovery)"
+ },
+ {
+  "text": "Another program on this computer is using the radio. Close it and check again."
+ },
+ {
+  "text": "Another radio"
+ },
+ {
+  "text": "Another radio is attached"
+ },
+ {
+  "text": "Any feature"
+ },
+ {
+  "text": "Any state"
+ },
+ {
+  "text": "Any time"
+ },
+ {
+  "text": "Anyone who can reach this gateway’s address gets full control, including pairing, device removal and backups. Use this only on a network you trust."
+ },
+ {
+  "text": "Appearance"
+ },
+ {
+  "text": "Application"
+ },
+ {
+  "text": "Applied and read back at the next start. Firmware may round or limit the value; the network card shows the observed dBm. Leave empty to keep the coordinator setting."
+ },
+ {
+  "text": "Applies when the selected connector is enabled. One automatic HA path per device prevents duplicate entities. API access and ordinary MQTT state remain available."
+ },
+ {
+  "text": "Applies without restarting the network. Debug and trace are temporary, limited to 200 events per second, and never include frame payloads or keys; after the expiry this network returns to the daemon default."
+ },
+ {
+  "text": "Apply and restart gateway"
+ },
+ {
+  "text": "Apply configuration"
+ },
+ {
+  "text": "Apply profile"
+ },
+ {
+  "text": "Apply reporting"
+ },
+ {
+  "text": "Archive check"
+ },
+ {
+  "text": "Archive of Home Assistant's .storage folder"
+ },
+ {
+  "text": "Archive restore outcome"
+ },
+ {
+  "text": "Archive restore {status}: {message}"
+ },
+ {
+  "text": "Archives of Home Assistant's records are at most 32 MiB."
+ },
+ {
+  "text": "Archives restored here are limited to 32 MiB; use zeesm backup restore on the gateway for larger ones."
+ },
+ {
+  "text": "Areas"
+ },
+ {
+  "text": "Ask the device to leave"
+ },
+ {
+  "text": "Ask the device what it supports"
+ },
+ {
+  "text": "Ask this device to leave the Zigbee network. Local settings and history remain available. Wake a sleeping device before sending the request."
+ },
+ {
+  "text": "Ask {device} to leave the Zigbee network?"
+ },
+ {
+  "text": "Asking the device…"
+ },
+ {
+  "text": "Asking {ieee} to identify…"
+ },
+ {
+  "text": "Assign a coordinator first."
+ },
+ {
+  "text": "Assign a coordinator to an empty, stopped network before creation."
+ },
+ {
+  "text": "Assign a radio to this network before scanning."
+ },
+ {
+  "text": "Assign a radio to this network before using Touchlink."
+ },
+ {
+  "text": "Assign its previous radio again in the network settings, or a Z-Stack, EmberZNet, ZigbeeHostStack, deCONZ or ESPZB radio, which the network can then move to."
+ },
+ {
+  "text": "Assign the owning coordinator before recovery."
+ },
+ {
+  "text": "Assign {network} to another radio first."
+ },
+ {
+  "text": "Assigned coordinator"
+ },
+ {
+  "text": "Assistants on this computer can also use the zeesm mcp command without turning this on."
+ },
+ {
+  "text": "At its check-in the device was asked to stay awake for the update."
+ },
+ {
+  "text": "Attach to an existing network using matching coordinator firmware."
+ },
+ {
+  "text": "Attribute"
+ },
+ {
+  "text": "Authenticated"
+ },
+ {
+  "text": "Automatic coordinator backups and encrypted backup exports."
+ },
+ {
+  "text": "Automatic device setup"
+ },
+ {
+  "text": "Automatic matching"
+ },
+ {
+  "text": "Automatic recovery requires a supported driver and a current security checkpoint. An occupied, mismatched coordinator is never overwritten."
+ },
+ {
+  "text": "Availability"
+ },
+ {
+  "text": "Availability not confirmed"
+ },
+ {
+  "text": "Available"
+ },
+ {
+  "text": "Available for activation"
+ },
+ {
+  "text": "Back"
+ },
+ {
+  "text": "Back to networks"
+ },
+ {
+  "text": "Back to the list"
+ },
+ {
+  "text": "Back up at least every"
+ },
+ {
+  "text": "Back up coordinators automatically"
+ },
+ {
+  "text": "Backup check"
+ },
+ {
+  "text": "Backup export"
+ },
+ {
+  "text": "Backup export keys"
+ },
+ {
+  "text": "Backup file or Zigbee2MQTT archive"
+ },
+ {
+  "text": "Backup progress"
+ },
+ {
+  "text": "Backup radio"
+ },
+ {
+  "text": "Backups"
+ },
+ {
+  "text": "Backups and recovery"
+ },
+ {
+  "text": "Basic settings for this gateway."
+ },
+ {
+  "text": "Batteries"
+ },
+ {
+  "text": "Battery"
+ },
+ {
+  "text": "Battery devices report rarely, so they get a longer limit."
+ },
+ {
+  "text": "Battery devices sleep most of the time. The update is offered again right after each message the device sends, so it starts when the device next wakes up."
+ },
+ {
+  "text": "Battery-powered"
+ },
+ {
+  "text": "Baud rate"
+ },
+ {
+  "text": "Before any step"
+ },
+ {
+  "text": "Best channel: {channel}"
+ },
+ {
+  "text": "Beta"
+ },
+ {
+  "text": "Between 5 minutes and 4 hours, starting within 30 days."
+ },
+ {
+  "text": "Binding destination"
+ },
+ {
+  "text": "Binding removed."
+ },
+ {
+  "text": "Binding source"
+ },
+ {
+  "text": "Binding {source} to {destination}, cluster {cluster}"
+ },
+ {
+  "text": "Bindings"
+ },
+ {
+  "text": "Bindings and scenes are removed and groups lose their members. Backups of the old network are kept."
+ },
+ {
+  "text": "Bindings let devices send cluster commands or reports to the coordinator, another device or a group. Support depends on the source device."
+ },
+ {
+  "text": "Blank coordinator recovery"
+ },
+ {
+  "text": "Blind or curtain"
+ },
+ {
+  "text": "Blue"
+ },
+ {
+  "text": "Brand"
+ },
+ {
+  "text": "Brand extensions"
+ },
+ {
+  "text": "Brightness"
+ },
+ {
+  "text": "Brightness (0–254)"
+ },
+ {
+  "text": "Brightness for {name}"
+ },
+ {
+  "text": "Brightness {level}/254"
+ },
+ {
+  "text": "Bring a network over from Zigbee2MQTT or ZHA"
+ },
+ {
+  "text": "Bring a network over with its coordinator backup: coordinator_backup.json from Zigbee2MQTT, or the backup ZHA downloads. Devices stay paired."
+ },
+ {
+  "text": "Broker"
+ },
+ {
+  "text": "Broker address (host:port)"
+ },
+ {
+  "text": "Browser language"
+ },
+ {
+  "text": "Build {commit}"
+ },
+ {
+  "text": "Busiest devices"
+ },
+ {
+  "text": "Busiest devices: {shown} of {count} counted",
+  "one": "Busiest devices: {shown} of {count} counted"
+ },
+ {
+  "text": "Busy"
+ },
+ {
+  "text": "Busy-channel threshold"
+ },
+ {
+  "text": "Button: {action}"
+ },
+ {
+  "text": "Buttons"
+ },
+ {
+  "text": "Buttons and remotes"
+ },
+ {
+  "text": "CA certificate file"
+ },
+ {
+  "text": "CO₂"
+ },
+ {
+  "text": "CPU"
+ },
+ {
+  "text": "Camera"
+ },
+ {
+  "text": "Can be controlled directly by {controller}, even when zeesm is off"
+ },
+ {
+  "text": "Cancel"
+ },
+ {
+  "text": "Cancel edit"
+ },
+ {
+  "text": "Cancel scan"
+ },
+ {
+  "text": "Cancel update"
+ },
+ {
+  "text": "Cancelled"
+ },
+ {
+  "text": "Cancelled."
+ },
+ {
+  "text": "Capability attribute table"
+ },
+ {
+  "text": "Capability attributes"
+ },
+ {
+  "text": "Captured from a stopped source. Recovery rechecks current eligibility before use."
+ },
+ {
+  "text": "Capturing the recovery checkpoint"
+ },
+ {
+  "text": "Cards for every change"
+ },
+ {
+  "text": "Cards for important changes, highlights for the rest"
+ },
+ {
+  "text": "Catalog file for development"
+ },
+ {
+  "text": "Catalog installation is unavailable. Set the update address in gateway settings."
+ },
+ {
+  "text": "Catalog operation {operation}: {status}."
+ },
+ {
+  "text": "Catalog package"
+ },
+ {
+  "text": "Catalog revision {revision} · {state}"
+ },
+ {
+  "text": "Catalog {generation}"
+ },
+ {
+  "text": "Change a setting"
+ },
+ {
+  "text": "Change channel"
+ },
+ {
+  "text": "Change gateway settings"
+ },
+ {
+  "text": "Change gateway settings, check them, then apply. Files with passwords or keys are referenced by their location on the gateway; never enter a secret here."
+ },
+ {
+  "text": "Change network key"
+ },
+ {
+  "text": "Change one setting on the device itself, then note which one"
+ },
+ {
+  "text": "Change password"
+ },
+ {
+  "text": "Change settings"
+ },
+ {
+  "text": "Change the network key"
+ },
+ {
+  "text": "Change the network key of {network}?"
+ },
+ {
+  "text": "Change these only for a busy or noisy radio environment; the defaults suit most homes."
+ },
+ {
+  "text": "Change threshold"
+ },
+ {
+  "text": "Change threshold (raw units)"
+ },
+ {
+  "text": "Change to {setting}"
+ },
+ {
+  "text": "Changes appear as the coordinator reports them."
+ },
+ {
+  "text": "Changes collect in the live panel, which the bell opens. Nothing slides in."
+ },
+ {
+  "text": "Changes light up the device where it is shown and add to the count on the bell. Nothing slides in."
+ },
+ {
+  "text": "Changes saved."
+ },
+ {
+  "text": "Changing settings and sending commands needs control permission. You can still read values."
+ },
+ {
+  "text": "Changing the address or encryption needs a restart; use the Configuration page."
+ },
+ {
+  "text": "Changing the network key…"
+ },
+ {
+  "text": "Changing values here can change how the device behaves. Use it only for settings you understand."
+ },
+ {
+  "text": "Channel"
+ },
+ {
+  "text": "Channel 11 shares its frequencies with Wi-Fi channel 1."
+ },
+ {
+  "text": "Channel access attempts (CSMA backoffs)"
+ },
+ {
+  "text": "Channel advice"
+ },
+ {
+  "text": "Channel analyzer"
+ },
+ {
+  "text": "Channel change"
+ },
+ {
+  "text": "Channel change outcome: {status}. The coordinator channel was not confirmed."
+ },
+ {
+  "text": "Channel readings"
+ },
+ {
+  "text": "Channel use (estimate)"
+ },
+ {
+  "text": "Channel {channel}"
+ },
+ {
+  "text": "Channel {channel} had the least interference in this scan."
+ },
+ {
+  "text": "Channel {channel} is almost as quiet as the quietest channel and sits between the usual Wi-Fi channels, which suits most devices."
+ },
+ {
+  "text": "Channel {channel} selected."
+ },
+ {
+  "text": "Channel {channel}, PAN ID {pan}"
+ },
+ {
+  "text": "Channel {channel}: {level}, energy {energy} of 255"
+ },
+ {
+  "text": "Check Operations for the restore outcome."
+ },
+ {
+  "text": "Check again"
+ },
+ {
+  "text": "Check all devices for updates"
+ },
+ {
+  "text": "Check catalog operation"
+ },
+ {
+  "text": "Check changes"
+ },
+ {
+  "text": "Check every device on this network against the update source. Nothing is installed automatically."
+ },
+ {
+  "text": "Check firmware"
+ },
+ {
+  "text": "Check folder"
+ },
+ {
+  "text": "Check for updates"
+ },
+ {
+  "text": "Check free disk space and the gateway log, then start the network again."
+ },
+ {
+  "text": "Check network health"
+ },
+ {
+  "text": "Check now"
+ },
+ {
+  "text": "Check on mains-powered devices"
+ },
+ {
+  "text": "Check profile"
+ },
+ {
+  "text": "Check that it runs Zigbee coordinator firmware for its driver; the firmware check shows what it runs."
+ },
+ {
+  "text": "Check that the coordinator is powered and connected, and that its address or serial port is right. Then start the network again."
+ },
+ {
+  "text": "Check that {device} is powered and in range, then try again."
+ },
+ {
+  "text": "Check the radio"
+ },
+ {
+  "text": "Check the restore"
+ },
+ {
+  "text": "Check the restore of {network}?"
+ },
+ {
+  "text": "Check whether the update source offers newer firmware for this device. Nothing is installed until you choose Install update."
+ },
+ {
+  "text": "Checked {date}"
+ },
+ {
+  "text": "Checking"
+ },
+ {
+  "text": "Checking Home Assistant's records…"
+ },
+ {
+  "text": "Checking devices…"
+ },
+ {
+  "text": "Checking for updates…"
+ },
+ {
+  "text": "Checking reviews the settings and current capacity. It does not apply changes, open referenced files or test connections."
+ },
+ {
+  "text": "Checking the archive…"
+ },
+ {
+  "text": "Checking the backup and the radio…"
+ },
+ {
+  "text": "Checking the binding on the device…"
+ },
+ {
+  "text": "Checking the group on its devices…"
+ },
+ {
+  "text": "Checking the image file"
+ },
+ {
+  "text": "Checking the network…"
+ },
+ {
+  "text": "Checking the radio firmware."
+ },
+ {
+  "text": "Checking the restore needs network management and backup permissions."
+ },
+ {
+  "text": "Checking the scene on the devices…"
+ },
+ {
+  "text": "Checking…"
+ },
+ {
+  "text": "Child"
+ },
+ {
+  "text": "Chip"
+ },
+ {
+  "text": "Choose a Zigbee OTA image between 62 bytes and 32 MiB."
+ },
+ {
+  "text": "Choose a catalog package between 1 byte and 64 MiB."
+ },
+ {
+  "text": "Choose a channel suited to nearby Wi-Fi and your devices."
+ },
+ {
+  "text": "Choose a coordinator"
+ },
+ {
+  "text": "Choose a device or coordinator"
+ },
+ {
+  "text": "Choose a new password"
+ },
+ {
+  "text": "Choose another way"
+ },
+ {
+  "text": "Choose at least one kind of activity."
+ },
+ {
+  "text": "Choose from 1 minute to 7 days."
+ },
+ {
+  "text": "Choose from {min} to {max}."
+ },
+ {
+  "text": "Choose how long to keep trying to use a backup radio."
+ },
+ {
+  "text": "Choose how zeesm looks. Your choice is saved with your settings and applies in every browser you sign in to."
+ },
+ {
+  "text": "Choose the new device"
+ },
+ {
+  "text": "Choose the password you will use to sign in to this gateway."
+ },
+ {
+  "text": "Choose the radio, create a new Zigbee network or bring yours over from a backup, then start it."
+ },
+ {
+  "text": "Choose the radio, put a Zigbee network on it — a new one, or yours from a backup — and start it. Each step is saved, so you can leave and continue later."
+ },
+ {
+  "text": "Choose which connectors can see and control the devices of each Zigbee network. A network that is not shared stays fully usable here and through the native API."
+ },
+ {
+  "text": "Clear"
+ },
+ {
+  "text": "Clear or change the requested power in the network settings, then start the network again."
+ },
+ {
+  "text": "Clear requested power"
+ },
+ {
+  "text": "Client certificate authentication"
+ },
+ {
+  "text": "Client certificate file"
+ },
+ {
+  "text": "Client name"
+ },
+ {
+  "text": "Client private-key file"
+ },
+ {
+  "text": "Close"
+ },
+ {
+  "text": "Close editor"
+ },
+ {
+  "text": "Close pairing"
+ },
+ {
+  "text": "Close pairing on {network}"
+ },
+ {
+  "text": "Close settings"
+ },
+ {
+  "text": "Closed"
+ },
+ {
+  "text": "Cluster"
+ },
+ {
+  "text": "Cluster ID"
+ },
+ {
+  "text": "Cluster {cluster} on endpoint {endpoint}: {status}, {attributes} attributes"
+ },
+ {
+  "text": "Cluster {cluster} → {destination}"
+ },
+ {
+  "text": "Code"
+ },
+ {
+  "text": "Code read from the camera."
+ },
+ {
+  "text": "Color capabilities"
+ },
+ {
+  "text": "Color loop"
+ },
+ {
+  "text": "Color presets"
+ },
+ {
+  "text": "Color temperature"
+ },
+ {
+  "text": "Color temperature (mired)"
+ },
+ {
+  "text": "Color temperature limits are unverified. Retry the device interview before changing temperature."
+ },
+ {
+  "text": "Color wheel for {name}"
+ },
+ {
+  "text": "Combine into one coordinator"
+ },
+ {
+  "text": "Command"
+ },
+ {
+  "text": "Command accepted. Waiting for the coordinator outcome."
+ },
+ {
+  "text": "Command {command}"
+ },
+ {
+  "text": "Command {command} on cluster {cluster} — {meaning}"
+ },
+ {
+  "text": "Command {status}"
+ },
+ {
+  "text": "Commands"
+ },
+ {
+  "text": "Commands appear for administrators and for the commands this credential sent. Availability checks and measurement polls that the gateway sends on its own are not commands and are not listed."
+ },
+ {
+  "text": "Commands failed {count} times because the radio channel was busy. Wi-Fi or other 2.4 GHz equipment may interfere; the channel analyzer shows how busy each channel is.",
+  "one": "A command failed {count} time because the radio channel was busy. Wi-Fi or other 2.4 GHz equipment may interfere; the channel analyzer shows how busy each channel is."
+ },
+ {
+  "text": "Commands in progress and recent results"
+ },
+ {
+  "text": "Commands that failed"
+ },
+ {
+  "text": "Compact"
+ },
+ {
+  "text": "Configuration"
+ },
+ {
+  "text": "Configuration draft (TOML)"
+ },
+ {
+  "text": "Configuration exceeds 64 KiB of UTF-8 text."
+ },
+ {
+  "text": "Configuration operation {id}: {status}."
+ },
+ {
+  "text": "Configuration revision {revision}"
+ },
+ {
+  "text": "Configuration validation result"
+ },
+ {
+  "text": "Confirm password"
+ },
+ {
+  "text": "Confirm removal"
+ },
+ {
+  "text": "Confirm revocation"
+ },
+ {
+  "text": "Confirm rotation"
+ },
+ {
+  "text": "Confirmed by the device"
+ },
+ {
+  "text": "Connect"
+ },
+ {
+  "text": "Connect to your gateway"
+ },
+ {
+  "text": "Connect {controller} to {destination} for {function}"
+ },
+ {
+  "text": "Connecting to broker"
+ },
+ {
+  "text": "Connecting to your gateway…"
+ },
+ {
+  "text": "Connecting to zeesm…"
+ },
+ {
+  "text": "Connecting…"
+ },
+ {
+  "text": "Connection"
+ },
+ {
+  "text": "Connection history expired. Reconnecting for a fresh view."
+ },
+ {
+  "text": "Connection lost, gave up"
+ },
+ {
+  "text": "Connection lost. Gave up after {count} reconnection attempts. Devices and settings are kept; start the network to try again.",
+  "one": "Connection lost. Gave up after {count} reconnection attempt. Devices and settings are kept; start the network to try again."
+ },
+ {
+  "text": "Connection type"
+ },
+ {
+  "text": "Connections"
+ },
+ {
+  "text": "Connectors"
+ },
+ {
+  "text": "Control lights directly"
+ },
+ {
+  "text": "Control lights directly: {key}"
+ },
+ {
+  "text": "Cool"
+ },
+ {
+  "text": "Coordinator"
+ },
+ {
+  "text": "Coordinator IEEE"
+ },
+ {
+  "text": "Coordinator IP address and port"
+ },
+ {
+  "text": "Coordinator address"
+ },
+ {
+  "text": "Coordinator backups are at most 4 MiB."
+ },
+ {
+  "text": "Coordinator capabilities"
+ },
+ {
+  "text": "Coordinator connection lost at {time}. It did not return in time, so attempts continue every 5 minutes. Next attempt at {next}. Stop the network to end the attempts."
+ },
+ {
+  "text": "Coordinator connection lost at {time}. Next attempt at {next}."
+ },
+ {
+  "text": "Coordinator diagnostics"
+ },
+ {
+  "text": "Coordinator emulator"
+ },
+ {
+  "text": "Coordinator identity"
+ },
+ {
+  "text": "Coordinator identity is not available for checkpoint capture."
+ },
+ {
+  "text": "Coordinator name"
+ },
+ {
+  "text": "Coordinator now reports channel {channel}. {impact}"
+ },
+ {
+  "text": "Coordinator only"
+ },
+ {
+  "text": "Coordinator recovery"
+ },
+ {
+  "text": "Coordinator recovery operation"
+ },
+ {
+  "text": "Coordinator restored. Start the network to use it."
+ },
+ {
+  "text": "Coordinator security state verified. The network is ready to start."
+ },
+ {
+  "text": "Coordinator settings"
+ },
+ {
+  "text": "Coordinator settings saved. Other running networks remain connected."
+ },
+ {
+  "text": "Coordinator snapshot"
+ },
+ {
+  "text": "Coordinator snapshot saved. Restore availability depends on the driver and current security state."
+ },
+ {
+  "text": "Coordinator snapshots are not available for this driver."
+ },
+ {
+  "text": "Coordinator type"
+ },
+ {
+  "text": "Coordinator unreachable"
+ },
+ {
+  "text": "Coordinator validation result"
+ },
+ {
+  "text": "Coordinator {name}"
+ },
+ {
+  "text": "Coordinator: {name}"
+ },
+ {
+  "text": "Coordinators"
+ },
+ {
+  "text": "Coordinators already added"
+ },
+ {
+  "text": "Coordinators overview"
+ },
+ {
+  "text": "Copy secret"
+ },
+ {
+  "text": "Could not connect to the radio. Check that it is powered and that the address or port is right."
+ },
+ {
+  "text": "Could not refresh the accepted operation. Check its status to continue. {message}"
+ },
+ {
+  "text": "Couldn’t check: {reason}"
+ },
+ {
+  "text": "Counted at {time}."
+ },
+ {
+  "text": "Counters"
+ },
+ {
+  "text": "Counting since {date} ({duration})."
+ },
+ {
+  "text": "Counting started when traffic statistics were switched on and starts again when the gateway restarts. Channel use and route searches are estimates from frame sizes, not radio measurements."
+ },
+ {
+  "text": "Counting started {time}. The figures are more reliable after {minutes} minutes."
+ },
+ {
+  "text": "Counts the messages each device sends and the commands that fail, for Diagnostics → Traffic. Uses about {bytes} bytes of memory per device while on; switching it off frees that memory."
+ },
+ {
+  "text": "Create Zigbee network"
+ },
+ {
+  "text": "Create a binding"
+ },
+ {
+  "text": "Create a client credential"
+ },
+ {
+  "text": "Create a group"
+ },
+ {
+  "text": "Create a new Zigbee network"
+ },
+ {
+  "text": "Create a new Zigbee network on the assigned coordinator. Its identity and security key are saved privately before formation. If the coordinator still holds another network, you are asked before anything is erased."
+ },
+ {
+  "text": "Create a profile from this recording"
+ },
+ {
+  "text": "Create a separate credential for each client. Grant only the access it needs. Rotation preserves its identity and permissions; revocation stops access until explicitly rotated."
+ },
+ {
+  "text": "Create binding"
+ },
+ {
+  "text": "Create credential"
+ },
+ {
+  "text": "Create group"
+ },
+ {
+  "text": "Create network"
+ },
+ {
+  "text": "Create on blank coordinator"
+ },
+ {
+  "text": "Create the draft again"
+ },
+ {
+  "text": "Create {network}?"
+ },
+ {
+  "text": "Creating the network did not finish. Choose Resume creation: zeesm checks the radio and finishes with the same settings."
+ },
+ {
+  "text": "Creating…"
+ },
+ {
+  "text": "Creation operation"
+ },
+ {
+  "text": "Creation progress"
+ },
+ {
+  "text": "Creation settings"
+ },
+ {
+  "text": "Creation {status}"
+ },
+ {
+  "text": "Creation {status} · {stage}"
+ },
+ {
+  "text": "Credential management"
+ },
+ {
+  "text": "Credential revoked. Its sessions and queued commands no longer have access."
+ },
+ {
+  "text": "Credential saved. Copy the secret now; it cannot be retrieved later."
+ },
+ {
+  "text": "Credential {client}"
+ },
+ {
+  "text": "Current password"
+ },
+ {
+  "text": "Current readings"
+ },
+ {
+  "text": "Daemon default"
+ },
+ {
+  "text": "Daemon log"
+ },
+ {
+  "text": "Dark"
+ },
+ {
+  "text": "Data folder"
+ },
+ {
+  "text": "Database cache"
+ },
+ {
+  "text": "Database {value}"
+ },
+ {
+  "text": "Daylight"
+ },
+ {
+  "text": "Debug"
+ },
+ {
+  "text": "Debug and above"
+ },
+ {
+  "text": "Debug and trace lines above {limit} per second are dropped."
+ },
+ {
+  "text": "Decrypt the file with age, then import it in Zigbee2MQTT or ZHA. Stop this network for good before the other application runs it."
+ },
+ {
+  "text": "Default"
+ },
+ {
+  "text": "Delete local device record"
+ },
+ {
+  "text": "Delete local record"
+ },
+ {
+  "text": "Delete the local record of {device}?"
+ },
+ {
+  "text": "Desired members"
+ },
+ {
+  "text": "Desired revision {revision} · Observed {observed}"
+ },
+ {
+  "text": "Detach this device from groups, bindings and scenes"
+ },
+ {
+  "text": "Details and settings"
+ },
+ {
+  "text": "Details and settings for {device}"
+ },
+ {
+  "text": "Development"
+ },
+ {
+  "text": "Development build"
+ },
+ {
+  "text": "Device"
+ },
+ {
+  "text": "Device address (IEEE)"
+ },
+ {
+  "text": "Device answer"
+ },
+ {
+  "text": "Device availability"
+ },
+ {
+  "text": "Device catalogs"
+ },
+ {
+  "text": "Device configuration confirmed."
+ },
+ {
+  "text": "Device configuration could not be confirmed."
+ },
+ {
+  "text": "Device contact"
+ },
+ {
+  "text": "Device declarations recorded during the interview. These are separate from live readings."
+ },
+ {
+  "text": "Device definition was not changed"
+ },
+ {
+  "text": "Device identification"
+ },
+ {
+  "text": "Device interview"
+ },
+ {
+  "text": "Device interview completed"
+ },
+ {
+  "text": "Device interview progress"
+ },
+ {
+  "text": "Device inventory"
+ },
+ {
+  "text": "Device lifecycle"
+ },
+ {
+  "text": "Device models"
+ },
+ {
+  "text": "Device name"
+ },
+ {
+  "text": "Device names could not be read: {reason}"
+ },
+ {
+  "text": "Device now reports version {version} (was {previous}). The device details are being refreshed."
+ },
+ {
+  "text": "Device parts"
+ },
+ {
+  "text": "Device profile"
+ },
+ {
+  "text": "Device records"
+ },
+ {
+  "text": "Device removal over MQTT"
+ },
+ {
+  "text": "Device replacement"
+ },
+ {
+  "text": "Device response"
+ },
+ {
+  "text": "Device roles"
+ },
+ {
+  "text": "Device scene ID"
+ },
+ {
+  "text": "Device scene storage"
+ },
+ {
+  "text": "Device scene {id}"
+ },
+ {
+  "text": "Device settings"
+ },
+ {
+  "text": "Device status {status}"
+ },
+ {
+  "text": "Device support"
+ },
+ {
+  "text": "Device support needs a completed interview. Re-interview this device under Maintenance first."
+ },
+ {
+  "text": "Device support updates"
+ },
+ {
+  "text": "Device to pair through"
+ },
+ {
+  "text": "Device type"
+ },
+ {
+  "text": "Devices"
+ },
+ {
+  "text": "Devices appear as waiting for their interview. Routers are interviewed when the network starts; battery devices when they next wake up."
+ },
+ {
+  "text": "Devices can join only with the code printed on them, entered in Pair with a code. Devices without a code cannot join. Devices already in the network stay."
+ },
+ {
+  "text": "Devices confirm membership individually. Unsupported or unreachable members remain visible as partial results."
+ },
+ {
+  "text": "Devices share the trust center key"
+ },
+ {
+  "text": "Devices store on/off, brightness and one color (XY, hue/saturation or color temperature) together for each endpoint. Select one color mode per light. A device that cannot store a value reports it as failed."
+ },
+ {
+  "text": "Devices that Zigbee2MQTT interviewed work at once with their names. Their records are completed when they are next heard: routers when the network starts, battery devices when they wake up."
+ },
+ {
+  "text": "Devices that need brand features zeesm does not implement yet; standard parts still work."
+ },
+ {
+  "text": "Devices then use the main radio's address again; some may need pairing again."
+ },
+ {
+  "text": "Devices whose own link key came from the EmberZNet hashed key keep working; a later trust-center rejoin may need pairing again."
+ },
+ {
+  "text": "Devices with their interview"
+ },
+ {
+  "text": "Devices with their own link key"
+ },
+ {
+  "text": "Diagnostic"
+ },
+ {
+  "text": "Diagnostics"
+ },
+ {
+  "text": "Did not finish"
+ },
+ {
+  "text": "Direct control"
+ },
+ {
+  "text": "Direct control by {controller} did not finish"
+ },
+ {
+  "text": "Direct control information is unavailable: {message}"
+ },
+ {
+  "text": "Direct control of {lights} did not finish"
+ },
+ {
+  "text": "Direct control setup"
+ },
+ {
+  "text": "Direct control stopped."
+ },
+ {
+  "text": "Disabled"
+ },
+ {
+  "text": "Discard changes"
+ },
+ {
+  "text": "Discard recording"
+ },
+ {
+  "text": "Disconnect {controller} from {destination} for {function}"
+ },
+ {
+  "text": "Discovery needs control permission."
+ },
+ {
+  "text": "Discovery: {count} clusters",
+  "one": "Discovery: {count} cluster"
+ },
+ {
+  "text": "Dismiss"
+ },
+ {
+  "text": "Done"
+ },
+ {
+  "text": "Done."
+ },
+ {
+  "text": "Done. The device confirmed the command."
+ },
+ {
+  "text": "Done. The device reports part of the requested state."
+ },
+ {
+  "text": "Done. The device reports the new state."
+ },
+ {
+  "text": "Done. {controller} now controls {lights} directly, even when zeesm or Wi-Fi is off."
+ },
+ {
+  "text": "Door or window"
+ },
+ {
+  "text": "Doors, motion and alarms"
+ },
+ {
+  "text": "Download"
+ },
+ {
+  "text": "Download encrypted backup"
+ },
+ {
+  "text": "Download expired. Create a new export."
+ },
+ {
+  "text": "Download support file"
+ },
+ {
+  "text": "Downloading the update"
+ },
+ {
+  "text": "Downloading version {version}…"
+ },
+ {
+  "text": "Draft needs changes"
+ },
+ {
+  "text": "Draft passes preflight"
+ },
+ {
+  "text": "Driver"
+ },
+ {
+  "text": "Driver: {driver}"
+ },
+ {
+  "text": "Dropped log lines"
+ },
+ {
+  "text": "Duration"
+ },
+ {
+  "text": "During the scan its radio leaves channel {channel} for about {seconds} seconds. Devices may briefly lose contact, and messages sent in that time can be lost. Nothing is changed on the network."
+ },
+ {
+  "text": "Each connector lets other software reach your Zigbee devices. Turn on only what you use: a connector that is off opens no connection and runs no background work."
+ },
+ {
+  "text": "Each device gets its own key derived from a hashed trust center key"
+ },
+ {
+  "text": "Each found radio is asked which firmware it runs, the most likely kind first. A USB radio is asked at its usual speed first, then at 115,200, 230,400, 460,800 and 921,600 baud with each flow control its protocol can use, then the other kinds its chip may run, and last whether a bootloader or a command line answers. A USB device of unknown kind is asked for every kind in turn, the most common first; a device that is no coordinator, such as a modem, receives those requests too."
+ },
+ {
+  "text": "Each radio needs Zigbee coordinator firmware, or OpenThread RCP firmware for ZigbeeHostStack."
+ },
+ {
+  "text": "Each radio needs Zigbee coordinator firmware."
+ },
+ {
+  "text": "Each serial number has six characters, 0-9 and A-F, as printed on the light."
+ },
+ {
+  "text": "Each unit: {unit}."
+ },
+ {
+  "text": "Edit"
+ },
+ {
+  "text": "Edit coordinator"
+ },
+ {
+  "text": "Edit group"
+ },
+ {
+  "text": "Edit members"
+ },
+ {
+  "text": "Edit network"
+ },
+ {
+  "text": "Edit scene"
+ },
+ {
+  "text": "Edit {name}"
+ },
+ {
+  "text": "Editing view"
+ },
+ {
+  "text": "Electrical measurement"
+ },
+ {
+  "text": "Emulated network"
+ },
+ {
+  "text": "Enabled"
+ },
+ {
+  "text": "Encrypted archive"
+ },
+ {
+  "text": "Encrypted export"
+ },
+ {
+  "text": "Encrypted full exports and coordinator snapshots of this radio type require a stopped network; stopping it saves a snapshot."
+ },
+ {
+  "text": "Encrypted full exports require a stopped network. Local coordinator snapshots can be saved while it runs."
+ },
+ {
+  "text": "Encryption (TLS)"
+ },
+ {
+  "text": "End device"
+ },
+ {
+  "text": "Endpoint"
+ },
+ {
+  "text": "Endpoint table"
+ },
+ {
+  "text": "Energy"
+ },
+ {
+  "text": "Energy by channel. Recommended channel {channel}."
+ },
+ {
+  "text": "Energy meter"
+ },
+ {
+  "text": "English is built in. Other languages are optional packs downloaded from the configured source and served by this gateway."
+ },
+ {
+  "text": "Enhanced hue"
+ },
+ {
+  "text": "Enter a number."
+ },
+ {
+  "text": "Enter a whole number."
+ },
+ {
+  "text": "Enter at most {count} values."
+ },
+ {
+  "text": "Enter the full location, starting from the top folder."
+ },
+ {
+  "text": "Enter the one-time setup code from the zeesm service log or the setup-code file in its data directory. Then choose the administrator password."
+ },
+ {
+  "text": "Enter up to eight age X25519 public recipients, one per line."
+ },
+ {
+  "text": "Entity IDs"
+ },
+ {
+  "text": "Erase the coordinator and create the network"
+ },
+ {
+  "text": "Erase the coordinator?"
+ },
+ {
+  "text": "Erase {other} from this radio?"
+ },
+ {
+  "text": "Error"
+ },
+ {
+  "text": "Errors only"
+ },
+ {
+  "text": "Escaped API mode 2"
+ },
+ {
+  "text": "Estimates use the battery readings each device sends on its own, at most one a day. An estimate needs about two weeks of readings and starts again when a battery is replaced."
+ },
+ {
+  "text": "Event"
+ },
+ {
+  "text": "Event: {event}"
+ },
+ {
+  "text": "Events"
+ },
+ {
+  "text": "Events may be missing: {reason}"
+ },
+ {
+  "text": "Every change as soon as it is built. For testing; it can break."
+ },
+ {
+  "text": "Every change slides in as a card. In busy networks the cards are summed up as a count."
+ },
+ {
+  "text": "Every channel is busy here. Moving the coordinator away from Wi-Fi routers and USB 3 ports can help."
+ },
+ {
+  "text": "Every device gets a new network key, then the network switches to it. A device that misses the new key, for example a battery device that sleeps for more than an hour, loses the network until it joins again."
+ },
+ {
+  "text": "Everything"
+ },
+ {
+  "text": "Everything else was restored and verified. The network is ready to start."
+ },
+ {
+  "text": "Everything: devices, groups, bindings, scenes and the coordinator"
+ },
+ {
+  "text": "Evidence"
+ },
+ {
+  "text": "Exceptional"
+ },
+ {
+  "text": "Expired"
+ },
+ {
+  "text": "Expires"
+ },
+ {
+  "text": "Expiry (optional)"
+ },
+ {
+  "text": "Export encrypted backup"
+ },
+ {
+  "text": "Export {status}"
+ },
+ {
+  "text": "Exports exclude API credentials, browser sessions, TLS private keys and broker credentials. Export does not restore a radio or change its assignment."
+ },
+ {
+  "text": "Extended PAN"
+ },
+ {
+  "text": "Extended PAN ID (optional)"
+ },
+ {
+  "text": "Extra brand features"
+ },
+ {
+  "text": "Factory new"
+ },
+ {
+  "text": "Factory reset"
+ },
+ {
+  "text": "Fade over {seconds} s"
+ },
+ {
+  "text": "Failed"
+ },
+ {
+  "text": "Failed commands"
+ },
+ {
+  "text": "Failed commands per minute"
+ },
+ {
+  "text": "Fair"
+ },
+ {
+  "text": "Fan"
+ },
+ {
+  "text": "Feature"
+ },
+ {
+  "text": "File version {from} → {to}"
+ },
+ {
+  "text": "File version {version}"
+ },
+ {
+  "text": "Files read"
+ },
+ {
+  "text": "Filled in from the found coordinator. Check the settings, then validate and save."
+ },
+ {
+  "text": "Filter by brand"
+ },
+ {
+  "text": "Filter by feature"
+ },
+ {
+  "text": "Filter by support level"
+ },
+ {
+  "text": "Find a device"
+ },
+ {
+  "text": "Find, identify and factory reset Touchlink lights close to a coordinator, for example a light that belongs to another system or that you cannot reset with its switch."
+ },
+ {
+  "text": "Fine"
+ },
+ {
+  "text": "Finished versions. The right choice for most homes."
+ },
+ {
+  "text": "Firmware"
+ },
+ {
+  "text": "Firmware check"
+ },
+ {
+  "text": "Firmware check result"
+ },
+ {
+  "text": "Firmware check results"
+ },
+ {
+  "text": "Firmware folders on this gateway"
+ },
+ {
+  "text": "Firmware not updated"
+ },
+ {
+  "text": "Firmware payload limit"
+ },
+ {
+  "text": "Firmware update"
+ },
+ {
+  "text": "Firmware update lists"
+ },
+ {
+  "text": "Firmware update operation"
+ },
+ {
+  "text": "Firmware update progress"
+ },
+ {
+  "text": "Firmware updated"
+ },
+ {
+  "text": "Firmware updates"
+ },
+ {
+  "text": "Fit"
+ },
+ {
+  "text": "Fix the highlighted settings first."
+ },
+ {
+  "text": "Flow control"
+ },
+ {
+  "text": "Folder on the gateway that holds the zeesm database. Change it only after moving the data there yourself."
+ },
+ {
+  "text": "Folders on the gateway where you place Zigbee OTA files, one full location per line. Check for updates offers the newest matching file from these folders before it looks in the update lists. Leave empty to use only the update lists."
+ },
+ {
+  "text": "Follow live"
+ },
+ {
+  "text": "For a new installation. Devices pair with it from the start."
+ },
+ {
+  "text": "For example: Home"
+ },
+ {
+  "text": "For example: turned the dial to 25 °C"
+ },
+ {
+  "text": "For safety the password is read from a file on the gateway and is never shown or stored in the page. Broker encryption (TLS) is set on the Configuration page."
+ },
+ {
+  "text": "Forgot the password? Run {command} on the gateway host to get a new setup code."
+ },
+ {
+  "text": "Found coordinators"
+ },
+ {
+  "text": "Found here; its settings use {configured}."
+ },
+ {
+  "text": "Frame retries"
+ },
+ {
+  "text": "Free disk"
+ },
+ {
+  "text": "From"
+ },
+ {
+  "text": "From Zigbee2MQTT"
+ },
+ {
+  "text": "From Zigbee2MQTT, the whole data folder also brings device names, groups and interviews: upload the archive its backup download makes, or name the folder on this gateway."
+ },
+ {
+  "text": "From {time} it tries every 5 minutes, or switches to the backup radio if one is set."
+ },
+ {
+  "text": "Full release notes"
+ },
+ {
+  "text": "Gas"
+ },
+ {
+  "text": "Gateway"
+ },
+ {
+  "text": "Gateway / {section}"
+ },
+ {
+  "text": "Gateway action {action}: {status}"
+ },
+ {
+  "text": "Gateway configuration"
+ },
+ {
+  "text": "Gateway data"
+ },
+ {
+  "text": "Gateway data {value}, highest {peak}"
+ },
+ {
+  "text": "Gateway default"
+ },
+ {
+  "text": "Gateway setting"
+ },
+ {
+  "text": "Gateway setting (mains-powered devices only)"
+ },
+ {
+  "text": "Gateway synchronization timed out."
+ },
+ {
+  "text": "General"
+ },
+ {
+  "text": "Generate automatically"
+ },
+ {
+  "text": "Generation {generation}"
+ },
+ {
+  "text": "Give the backup radio this network's address"
+ },
+ {
+  "text": "Give the backup radio this network's address?"
+ },
+ {
+  "text": "Give {network} the backup's network identity?"
+ },
+ {
+  "text": "Giving the network the backup's identity…"
+ },
+ {
+  "text": "Go to devices"
+ },
+ {
+  "text": "Good"
+ },
+ {
+  "text": "Green"
+ },
+ {
+  "text": "Group name"
+ },
+ {
+  "text": "Group removed."
+ },
+ {
+  "text": "Group {id} · {confirmed}/{count} members confirmed",
+  "one": "Group {id} · {confirmed}/{count} members confirmed"
+ },
+ {
+  "text": "Group {name}"
+ },
+ {
+  "text": "Group: {name}"
+ },
+ {
+  "text": "Groups"
+ },
+ {
+  "text": "Groups & scenes"
+ },
+ {
+  "text": "Groups, bindings and scenes on the device"
+ },
+ {
+  "text": "Groups, scenes and bindings"
+ },
+ {
+  "text": "Handled by their own controls on Overview, not in this console: {parts}."
+ },
+ {
+  "text": "Hardware (RTS/CTS)"
+ },
+ {
+  "text": "Health"
+ },
+ {
+  "text": "Health report interval in minutes (0 = off)"
+ },
+ {
+  "text": "Health reports"
+ },
+ {
+  "text": "Health reports publish the gateway's memory and CPU use, the devices online and the free disk space. In Home Assistant, each network's gateway device then also shows them with its coordinator's firmware, address and channel."
+ },
+ {
+  "text": "Hexadecimal values received during the interview, before display padding was removed."
+ },
+ {
+  "text": "Hide"
+ },
+ {
+  "text": "Hide console"
+ },
+ {
+  "text": "Hide source"
+ },
+ {
+  "text": "High contrast"
+ },
+ {
+  "text": "Higher mired values are warmer; 250 mired is 4000 K."
+ },
+ {
+  "text": "Highest since start: {peak}"
+ },
+ {
+  "text": "Highlights only"
+ },
+ {
+  "text": "Hold it, then release"
+ },
+ {
+  "text": "Home Assistant .storage folder on this gateway"
+ },
+ {
+  "text": "Home Assistant ZHA"
+ },
+ {
+  "text": "Home Assistant discovery"
+ },
+ {
+  "text": "Home Assistant discovery prefix"
+ },
+ {
+  "text": "Home Assistant entities"
+ },
+ {
+  "text": "Home Assistant exposure"
+ },
+ {
+  "text": "Home Assistant keeps the names, areas and entity IDs of the devices ZHA presented. Import its records so that this network's devices get the same entity IDs and areas over MQTT, and devices without a name of their own take the name you gave them in Home Assistant."
+ },
+ {
+  "text": "Home Assistant records"
+ },
+ {
+  "text": "Home Assistant setting: {setting}"
+ },
+ {
+  "text": "Home Assistant style"
+ },
+ {
+  "text": "Home Assistant's records could not be checked."
+ },
+ {
+  "text": "Host commands"
+ },
+ {
+  "text": "Host commands · Requires zeesm online"
+ },
+ {
+  "text": "Host stack"
+ },
+ {
+  "text": "How do you want to start?"
+ },
+ {
+  "text": "How estimates work"
+ },
+ {
+  "text": "How long a mains-powered device can stay silent before it is shown as offline."
+ },
+ {
+  "text": "How many times each setup step is tried before it waits for the next interview."
+ },
+ {
+  "text": "How often a radio waits and listens again when the channel is busy before giving up on a frame. Default 4."
+ },
+ {
+  "text": "How often an unacknowledged frame is sent again. More retries deliver more on weak links but use more airtime. Default 3."
+ },
+ {
+  "text": "How to show them"
+ },
+ {
+  "text": "How zeesm notices offline devices and sets up new ones."
+ },
+ {
+  "text": "Hue"
+ },
+ {
+  "text": "Hue (degrees)"
+ },
+ {
+  "text": "Hue and saturation"
+ },
+ {
+  "text": "Hue lights print a six-character serial number on the bulb or its box. The reset is sent on every channel, takes about 16 seconds and gets no answer: switch the light on and watch it blink."
+ },
+ {
+  "text": "Hue {hue}°, saturation {saturation}%"
+ },
+ {
+  "text": "Hue/saturation"
+ },
+ {
+  "text": "Humidity"
+ },
+ {
+  "text": "I have a setup code"
+ },
+ {
+  "text": "I have saved it"
+ },
+ {
+  "text": "IEEE address"
+ },
+ {
+  "text": "IEEE address, such as 0x00124b0000000001"
+ },
+ {
+  "text": "IP address or host name"
+ },
+ {
+  "text": "Identifiers"
+ },
+ {
+  "text": "Identify"
+ },
+ {
+  "text": "Identity provider (issuer)"
+ },
+ {
+  "text": "Identity provider keys (JWKS address)"
+ },
+ {
+  "text": "Idle"
+ },
+ {
+  "text": "If it runs on batteries, press its button now and every few seconds."
+ },
+ {
+  "text": "If the latest snapshot cannot fully restore some Zigbee 4.0 devices, zeesm does not switch by itself. A switch then needs a request through the API or MCP that accepts those devices, and they may need pairing again."
+ },
+ {
+  "text": "If the main radio is only cut off, for example its cable or Wi-Fi, it may keep running the network until zeesm reaches it again; zeesm then stops it at once. Moving back is up to you."
+ },
+ {
+  "text": "If the radio or its address changed, correct the radio settings first. You can also start a fresh network instead; the unfinished restore then ends."
+ },
+ {
+  "text": "If the wrong radio is connected, connect the right one or assign it in the network settings. If you replaced the radio, use one without a network: Start then offers to restore the last backup onto it."
+ },
+ {
+  "text": "If the wrong radio is connected, connect the right one or assign it in the network settings. To run {network} on this radio instead, overwrite the radio: zeesm erases the network it holds and writes the last backup of {network} onto it."
+ },
+ {
+  "text": "Illuminance"
+ },
+ {
+  "text": "Image"
+ },
+ {
+  "text": "Import Home Assistant records"
+ },
+ {
+  "text": "Import backup"
+ },
+ {
+  "text": "Import from Zigbee2MQTT or ZHA"
+ },
+ {
+  "text": "Import outcome"
+ },
+ {
+  "text": "Import this backup into {network}?"
+ },
+ {
+  "text": "Important"
+ },
+ {
+  "text": "Important changes show as cards when cards are on. Normal changes light up the device and add to the count on the bell."
+ },
+ {
+  "text": "Important changes slide in as cards. Other changes light up the device where it is shown and add to the count on the bell."
+ },
+ {
+  "text": "Imported. The MQTT connector publishes the devices again with these entity IDs and areas."
+ },
+ {
+  "text": "Imported. The network on the radio was read and taken over without writing to it."
+ },
+ {
+  "text": "Imported. The radio holds the network and its security state was read back and verified."
+ },
+ {
+  "text": "Importing a backup needs backup permission."
+ },
+ {
+  "text": "In progress"
+ },
+ {
+  "text": "In use"
+ },
+ {
+  "text": "In use by {count} radios. Change their driver in Networks → Coordinators before turning it off.",
+  "one": "In use by {count} radio. Change its driver in Networks → Coordinators before turning it off."
+ },
+ {
+  "text": "Incomplete restore"
+ },
+ {
+  "text": "Info"
+ },
+ {
+  "text": "Information and above"
+ },
+ {
+  "text": "Input clusters"
+ },
+ {
+  "text": "Install"
+ },
+ {
+  "text": "Install a catalog package"
+ },
+ {
+  "text": "Install and use"
+ },
+ {
+  "text": "Install and use for this device"
+ },
+ {
+  "text": "Install catalog"
+ },
+ {
+  "text": "Install from a file (advanced)"
+ },
+ {
+  "text": "Install this profile?"
+ },
+ {
+  "text": "Install update"
+ },
+ {
+  "text": "Install {language}"
+ },
+ {
+  "text": "Installed catalog active"
+ },
+ {
+  "text": "Installed {time}"
+ },
+ {
+  "text": "Installing profiles needs profile management permission."
+ },
+ {
+  "text": "Installing…"
+ },
+ {
+  "text": "Instant"
+ },
+ {
+  "text": "Integrations"
+ },
+ {
+  "text": "Interface languages"
+ },
+ {
+  "text": "Interview failed"
+ },
+ {
+  "text": "Interview finished."
+ },
+ {
+  "text": "Interview finished. Identified as {manufacturer} {model}."
+ },
+ {
+  "text": "Interview in progress…"
+ },
+ {
+  "text": "Interview incomplete"
+ },
+ {
+  "text": "Interview {status}. Check Operations for details."
+ },
+ {
+  "text": "Interviewed capability attributes"
+ },
+ {
+  "text": "Interviewed endpoints"
+ },
+ {
+  "text": "Invalid frames from the radio"
+ },
+ {
+  "text": "It announced itself again"
+ },
+ {
+  "text": "It announced itself with a new network address"
+ },
+ {
+  "text": "It applies to no device on this gateway yet."
+ },
+ {
+  "text": "It did not work."
+ },
+ {
+  "text": "It expired before it ran."
+ },
+ {
+  "text": "It joined the “{network}” Zigbee network as {name}."
+ },
+ {
+  "text": "It rejoined and received the network key again"
+ },
+ {
+  "text": "It rejoined with the network key it holds"
+ },
+ {
+  "text": "Its buttons will handle {functions}."
+ },
+ {
+  "text": "Its network"
+ },
+ {
+  "text": "Join group {name}"
+ },
+ {
+  "text": "Joining and security"
+ },
+ {
+  "text": "Keep Home Assistant entities from ZHA"
+ },
+ {
+  "text": "Keep a fresh copy of each coordinator’s network settings, updated after changes and on a schedule."
+ },
+ {
+  "text": "Keep binding"
+ },
+ {
+  "text": "Keep coordinator setting"
+ },
+ {
+  "text": "Keep each device's last state on the broker"
+ },
+ {
+  "text": "Keep encrypted backup downloads until they expire"
+ },
+ {
+  "text": "Keep group"
+ },
+ {
+  "text": "Keep it"
+ },
+ {
+  "text": "Keep it with {network}"
+ },
+ {
+  "text": "Keep name, groups and settings"
+ },
+ {
+  "text": "Keep network"
+ },
+ {
+  "text": "Keep scene"
+ },
+ {
+  "text": "Keep the other network"
+ },
+ {
+  "text": "Keep the radio on USB or a wired network connection; a Wi-Fi link can drop frames."
+ },
+ {
+  "text": "Keep trying"
+ },
+ {
+  "text": "Keep trying for"
+ },
+ {
+  "text": "Keeps trying until the coordinator returns or the network is stopped."
+ },
+ {
+  "text": "LQI average"
+ },
+ {
+  "text": "LQI {lqi}"
+ },
+ {
+  "text": "LQI {lqi} of 255"
+ },
+ {
+  "text": "Language"
+ },
+ {
+  "text": "Last heard"
+ },
+ {
+  "text": "Last heard from the device: {time}."
+ },
+ {
+  "text": "Last hour"
+ },
+ {
+  "text": "Last known value"
+ },
+ {
+  "text": "Last looked {when}"
+ },
+ {
+  "text": "Last read"
+ },
+ {
+  "text": "Last rejoined"
+ },
+ {
+  "text": "Last rejoined {time}: {how}."
+ },
+ {
+  "text": "Last report {time}"
+ },
+ {
+  "text": "Last seen"
+ },
+ {
+  "text": "Last seen {time}"
+ },
+ {
+  "text": "Latest action"
+ },
+ {
+  "text": "Latest action of {name}"
+ },
+ {
+  "text": "Latest action: {action}, {time}"
+ },
+ {
+  "text": "Layout"
+ },
+ {
+  "text": "Leave both empty to keep the existing expiry. An expired credential needs a future date or removal of its expiry."
+ },
+ {
+  "text": "Leave empty and the gateway picks a free number. Enter one only to match a number another system already uses."
+ },
+ {
+  "text": "Leave empty for all resources in the allowed Zigbee networks. Resource IDs are available in device details."
+ },
+ {
+  "text": "Leave identifiers empty to generate them. Security keys are generated and retained by the daemon."
+ },
+ {
+  "text": "Leave outcome: {status}. Local device record retained."
+ },
+ {
+  "text": "Leave request acknowledged. Local device record retained. Departure remains unverified."
+ },
+ {
+  "text": "Leave unchecked to allow all Zigbee networks."
+ },
+ {
+  "text": "Left as it is"
+ },
+ {
+  "text": "Left network"
+ },
+ {
+  "text": "Left the network"
+ },
+ {
+  "text": "Less secure: during such a rejoin the network key is protected only by a publicly known key, so anyone listening nearby can read it. Turn it on only for old devices that lose their key."
+ },
+ {
+  "text": "Let a remote or wall switch control lights by itself, so it keeps working even if zeesm or Wi-Fi is down."
+ },
+ {
+  "text": "Lets AI assistants that support the Model Context Protocol read and, if allowed, control devices. Each assistant user signs in through your identity provider."
+ },
+ {
+  "text": "Lets the ZHA integration in Home Assistant use zeesm as its Zigbee gateway. Home Assistant needs the zeesm patch for its ZHA integration and a zeesm access token."
+ },
+ {
+  "text": "Level"
+ },
+ {
+  "text": "Level for {name}"
+ },
+ {
+  "text": "Light"
+ },
+ {
+  "text": "Light color"
+ },
+ {
+  "text": "Light color for {name}"
+ },
+ {
+  "text": "Light controls for {name}"
+ },
+ {
+  "text": "Light or dark"
+ },
+ {
+  "text": "Lights that cannot dim only switch on and off."
+ },
+ {
+  "text": "Link {link}"
+ },
+ {
+  "text": "Links"
+ },
+ {
+  "text": "List"
+ },
+ {
+  "text": "Listening on all 16 channels…"
+ },
+ {
+  "text": "Live"
+ },
+ {
+  "text": "Live events received while this device is in view. Up to 100 events are kept in this browser view; older events are discarded."
+ },
+ {
+  "text": "Live feed"
+ },
+ {
+  "text": "Live notifications"
+ },
+ {
+  "text": "Live panel only"
+ },
+ {
+  "text": "Live setting"
+ },
+ {
+  "text": "Live updates are not connected."
+ },
+ {
+  "text": "Live updates are paused while this tab is hidden. This view loads when you return to the tab."
+ },
+ {
+  "text": "Live updates from zeesm"
+ },
+ {
+  "text": "Live updates on"
+ },
+ {
+  "text": "Live updates paused"
+ },
+ {
+  "text": "Live, newest first: {count} entries. Up to {limit} are kept in this view.",
+  "one": "Live, newest first: {count} entry. Up to {limit} are kept in this view."
+ },
+ {
+  "text": "Load more removed devices"
+ },
+ {
+  "text": "Load network for live values and tools"
+ },
+ {
+  "text": "Load previous settings"
+ },
+ {
+  "text": "Loading Touchlink."
+ },
+ {
+  "text": "Loading backups."
+ },
+ {
+  "text": "Loading battery estimates…"
+ },
+ {
+  "text": "Loading channel analyzer."
+ },
+ {
+  "text": "Loading channel settings."
+ },
+ {
+  "text": "Loading coordinator settings."
+ },
+ {
+  "text": "Loading coordinators."
+ },
+ {
+  "text": "Loading creation settings."
+ },
+ {
+  "text": "Loading device interview…"
+ },
+ {
+  "text": "Loading device records…"
+ },
+ {
+  "text": "Loading device settings…"
+ },
+ {
+  "text": "Loading devices."
+ },
+ {
+  "text": "Loading editor."
+ },
+ {
+  "text": "Loading firmware updates."
+ },
+ {
+  "text": "Loading languages…"
+ },
+ {
+  "text": "Loading map."
+ },
+ {
+  "text": "Loading network health."
+ },
+ {
+  "text": "Loading network settings."
+ },
+ {
+  "text": "Loading profiles…"
+ },
+ {
+  "text": "Loading removal."
+ },
+ {
+  "text": "Loading saved observations."
+ },
+ {
+  "text": "Loading signal…"
+ },
+ {
+  "text": "Loading traffic statistics…"
+ },
+ {
+  "text": "Loading view…"
+ },
+ {
+  "text": "Loading {network}…"
+ },
+ {
+  "text": "Loading…"
+ },
+ {
+  "text": "Local control · No account · No cloud"
+ },
+ {
+  "text": "Local coordinator snapshot"
+ },
+ {
+  "text": "Local coordinator snapshots"
+ },
+ {
+  "text": "Local deletion: {status}"
+ },
+ {
+  "text": "Local profiles"
+ },
+ {
+  "text": "Local socket"
+ },
+ {
+  "text": "Location of the private key file on the gateway, used to open uploaded backups. Enter only the file location; the key itself never goes in this form."
+ },
+ {
+  "text": "Lock"
+ },
+ {
+  "text": "Lock: {action}"
+ },
+ {
+  "text": "Log level"
+ },
+ {
+  "text": "Log lines"
+ },
+ {
+  "text": "Logs"
+ },
+ {
+  "text": "Look for updates automatically"
+ },
+ {
+  "text": "Look for updates now"
+ },
+ {
+  "text": "Look up"
+ },
+ {
+  "text": "Looking for Touchlink devices on channels 11 to 26…"
+ },
+ {
+  "text": "Looking for matching devices…"
+ },
+ {
+  "text": "Looking up the update source…"
+ },
+ {
+  "text": "Looking…"
+ },
+ {
+  "text": "Lowest battery"
+ },
+ {
+  "text": "MQTT apps can ask for a fresh coordinator backup."
+ },
+ {
+  "text": "MQTT apps can ask for an encrypted backup export. Needs at least one backup export key."
+ },
+ {
+  "text": "MQTT apps can start a coordinator recovery from the saved backup."
+ },
+ {
+  "text": "MQTT discovery"
+ },
+ {
+  "text": "MQTT topic prefix"
+ },
+ {
+  "text": "Machine translation, not yet reviewed"
+ },
+ {
+  "text": "Main navigation"
+ },
+ {
+  "text": "Maintenance"
+ },
+ {
+  "text": "Makes the device blink or beep for 10 seconds so you can find it."
+ },
+ {
+  "text": "Manage"
+ },
+ {
+  "text": "Manage Zigbee networks. Assign physical radios in each network's settings."
+ },
+ {
+  "text": "Manufacturer / image type"
+ },
+ {
+  "text": "Manufacturer IDs: {ids}"
+ },
+ {
+  "text": "Map"
+ },
+ {
+  "text": "Map exceeds the browser observation limit."
+ },
+ {
+  "text": "Map zoom"
+ },
+ {
+  "text": "Mark offline when silent"
+ },
+ {
+  "text": "Mark step"
+ },
+ {
+  "text": "Match this device"
+ },
+ {
+  "text": "Match this device follows the light or dark setting of your computer, phone or browser."
+ },
+ {
+  "text": "Maximum color temperature (mired)"
+ },
+ {
+  "text": "Maximum interval"
+ },
+ {
+  "text": "Maximum interval (seconds)"
+ },
+ {
+  "text": "Measured at {time}; each part is an estimate."
+ },
+ {
+  "text": "Memory in use"
+ },
+ {
+  "text": "Memory only zeesm uses. The system cannot free it: when memory runs short it can only move it to the page file or swap, which slows zeesm down."
+ },
+ {
+  "text": "Memory used"
+ },
+ {
+  "text": "Memory: about {bytes} bytes per device while on, about {total} for the {count} devices of this network. Switching it off frees that memory.",
+  "one": "Memory: about {bytes} bytes per device while on, about {total} for the {count} device of this network. Switching it off frees that memory."
+ },
+ {
+  "text": "Messages"
+ },
+ {
+  "text": "Messages and failed commands per minute"
+ },
+ {
+  "text": "Messages per minute"
+ },
+ {
+  "text": "Minimum color temperature (mired)"
+ },
+ {
+  "text": "Minimum interval"
+ },
+ {
+  "text": "Minimum interval (seconds)"
+ },
+ {
+  "text": "Minute"
+ },
+ {
+  "text": "Missing"
+ },
+ {
+  "text": "Mode"
+ },
+ {
+  "text": "Moderate"
+ },
+ {
+  "text": "Most battery devices directly on a coordinator"
+ },
+ {
+  "text": "Motion"
+ },
+ {
+  "text": "Move back"
+ },
+ {
+  "text": "Move back to the main radio"
+ },
+ {
+  "text": "Move the network to this radio"
+ },
+ {
+  "text": "Move the network to this radio?"
+ },
+ {
+  "text": "Move the old device to Removed devices"
+ },
+ {
+  "text": "Move this network from channel {from} to channel {to}. Routers and awake devices follow the coordinator's broadcast; sleeping end devices that miss it must rejoin or be paired again."
+ },
+ {
+  "text": "Move to channel {channel}"
+ },
+ {
+  "text": "Move to this radio"
+ },
+ {
+  "text": "Move {network} back to the main radio?"
+ },
+ {
+  "text": "Move {network} to channel {channel}?"
+ },
+ {
+  "text": "Move {network} to this radio?"
+ },
+ {
+  "text": "Moving back to the main radio"
+ },
+ {
+  "text": "Name and settings"
+ },
+ {
+  "text": "Name at most 16 serial numbers at a time."
+ },
+ {
+  "text": "Name or IEEE address"
+ },
+ {
+  "text": "Names"
+ },
+ {
+  "text": "Native API"
+ },
+ {
+  "text": "Native API, web page, MQTT, MCP and Home Assistant."
+ },
+ {
+  "text": "Needs attention"
+ },
+ {
+  "text": "Neighbor map for {name}"
+ },
+ {
+  "text": "Neighbor observations ({count})"
+ },
+ {
+  "text": "Network"
+ },
+ {
+  "text": "Network and assignment"
+ },
+ {
+  "text": "Network backups"
+ },
+ {
+  "text": "Network created"
+ },
+ {
+  "text": "Network creation"
+ },
+ {
+  "text": "Network creation is unavailable for this driver."
+ },
+ {
+  "text": "Network health"
+ },
+ {
+  "text": "Network identifiers"
+ },
+ {
+  "text": "Network key"
+ },
+ {
+  "text": "Network key sequence"
+ },
+ {
+  "text": "Network list"
+ },
+ {
+  "text": "Network log level"
+ },
+ {
+  "text": "Network management permission is required for recovery."
+ },
+ {
+  "text": "Network management permission is required."
+ },
+ {
+  "text": "Network map"
+ },
+ {
+  "text": "Network name"
+ },
+ {
+  "text": "Network on the radio"
+ },
+ {
+  "text": "Network operation completed."
+ },
+ {
+  "text": "Network operation progress"
+ },
+ {
+  "text": "Network operation {status}."
+ },
+ {
+  "text": "Network operation: {stage}"
+ },
+ {
+  "text": "Network removed."
+ },
+ {
+  "text": "Network restarted."
+ },
+ {
+  "text": "Network security"
+ },
+ {
+  "text": "Network settings"
+ },
+ {
+  "text": "Network settings saved."
+ },
+ {
+  "text": "Network settings {status}."
+ },
+ {
+  "text": "Network started."
+ },
+ {
+  "text": "Network status"
+ },
+ {
+  "text": "Network stopped"
+ },
+ {
+  "text": "Network stopped."
+ },
+ {
+  "text": "Network stopped. Coordinator snapshot saved."
+ },
+ {
+  "text": "Network stopped. Devices and settings are retained."
+ },
+ {
+  "text": "Network stopped. Its recovery checkpoint is still being saved."
+ },
+ {
+  "text": "Network stopped. Review its checkpoint capture outcome."
+ },
+ {
+  "text": "Network validation result"
+ },
+ {
+  "text": "Network views"
+ },
+ {
+  "text": "Network {name}"
+ },
+ {
+  "text": "Network: {network}"
+ },
+ {
+  "text": "Networks"
+ },
+ {
+  "text": "Networks overview"
+ },
+ {
+  "text": "Neutral white"
+ },
+ {
+  "text": "Never marked offline for being silent."
+ },
+ {
+  "text": "Never notify about"
+ },
+ {
+  "text": "New API credential"
+ },
+ {
+  "text": "New channel"
+ },
+ {
+  "text": "New credential secret"
+ },
+ {
+  "text": "New devices join only with an install code, while pairing is open."
+ },
+ {
+  "text": "New devices join through the nearest powered device, such as a plug or a light. Choose one close to where the new device is."
+ },
+ {
+  "text": "New devices join while pairing is open."
+ },
+ {
+  "text": "New expiry (optional)"
+ },
+ {
+  "text": "New networks are shared with every connector that is on. Changing a topic prefix moves this network to new MQTT topics; tools that use the old topics need updating."
+ },
+ {
+  "text": "New password"
+ },
+ {
+  "text": "New value"
+ },
+ {
+  "text": "New versions a little earlier."
+ },
+ {
+  "text": "Next"
+ },
+ {
+  "text": "Next devices"
+ },
+ {
+  "text": "Next links"
+ },
+ {
+  "text": "No"
+ },
+ {
+  "text": "No Touchlink device answered. Hold the device within about 50 cm of the coordinator, switch it on and scan again."
+ },
+ {
+  "text": "No Zigbee network"
+ },
+ {
+  "text": "No Zigbee network is set up yet."
+ },
+ {
+  "text": "No Zigbee network is set up yet. An administrator sets up Zigbee networks."
+ },
+ {
+  "text": "No Zigbee network to publish"
+ },
+ {
+  "text": "No Zigbee networks are configured yet."
+ },
+ {
+  "text": "No Zigbee networks are configured."
+ },
+ {
+  "text": "No Zigbee radio"
+ },
+ {
+  "text": "No battery needs replacing within {time}."
+ },
+ {
+  "text": "No battery reading yet"
+ },
+ {
+  "text": "No battery-powered devices on this network."
+ },
+ {
+  "text": "No battery-powered devices yet."
+ },
+ {
+  "text": "No bindings configured."
+ },
+ {
+  "text": "No catalog packages installed."
+ },
+ {
+  "text": "No code found. Try again or enter the code."
+ },
+ {
+  "text": "No coordinator assigned."
+ },
+ {
+  "text": "No coordinator information was found at {address}. Choose your coordinator below and enter its address."
+ },
+ {
+  "text": "No coordinator is registered yet. Add the coordinator that holds your Zigbee radio: zeesm can search your local network and USB ports for it."
+ },
+ {
+  "text": "No coordinator radio is changed."
+ },
+ {
+  "text": "No coordinator — keep stopped"
+ },
+ {
+  "text": "No coordinators are registered."
+ },
+ {
+  "text": "No coordinators registered. Add a coordinator, then assign its radio to a Zigbee network."
+ },
+ {
+  "text": "No declared modes"
+ },
+ {
+  "text": "No device has left a network."
+ },
+ {
+  "text": "No device is waiting for a re-interview."
+ },
+ {
+  "text": "No device left this network."
+ },
+ {
+  "text": "No devices found."
+ },
+ {
+  "text": "No effective settings changed."
+ },
+ {
+  "text": "No expiry"
+ },
+ {
+  "text": "No exports in the loaded operation history."
+ },
+ {
+  "text": "No groups yet. Create a group to control several devices together."
+ },
+ {
+  "text": "No language pack source is configured. Set ui.language_packs_url in the gateway configuration to install languages."
+ },
+ {
+  "text": "No lights or plugs in this Zigbee network can be controlled by this device directly."
+ },
+ {
+  "text": "No local profiles are installed."
+ },
+ {
+  "text": "No log lines match these filters yet."
+ },
+ {
+  "text": "No matching device found. Pair a new device of the same model, then search again."
+ },
+ {
+  "text": "No matching devices. Check that the Zigbee network is running, and open pairing to add devices."
+ },
+ {
+  "text": "No matching neighbor observations."
+ },
+ {
+  "text": "No network map has been scanned yet."
+ },
+ {
+  "text": "No new coordinators were found."
+ },
+ {
+  "text": "No notifications. This page does not follow device changes for them."
+ },
+ {
+  "text": "No operations yet."
+ },
+ {
+  "text": "No profile describes this device. Its standard functions work through generic controls; what the device does beyond them is not understood yet."
+ },
+ {
+  "text": "No radio uses ZigbeeHostStack yet."
+ },
+ {
+  "text": "No recovery checkpoint of this network was saved on this gateway."
+ },
+ {
+  "text": "No recovery operations in the loaded history."
+ },
+ {
+  "text": "No remotes or wall switches that can control lights directly were found."
+ },
+ {
+  "text": "No removed devices on this network."
+ },
+ {
+  "text": "No removed devices."
+ },
+ {
+  "text": "No report yet"
+ },
+ {
+  "text": "No scan saved yet."
+ },
+ {
+  "text": "No scan yet."
+ },
+ {
+  "text": "No scan yet. A scan measures radio noise on channels 11 to 26 and suggests the quietest suitable channel."
+ },
+ {
+  "text": "No scenes stored."
+ },
+ {
+  "text": "No snapshot operations in the loaded history."
+ },
+ {
+  "text": "No supported writable targets in this selection."
+ },
+ {
+  "text": "No update source is configured."
+ },
+ {
+  "text": "No value"
+ },
+ {
+  "text": "No version of this kind has been released yet."
+ },
+ {
+  "text": "No, never"
+ },
+ {
+  "text": "None"
+ },
+ {
+  "text": "None since the gateway started"
+ },
+ {
+  "text": "Normal"
+ },
+ {
+  "text": "Not allowed"
+ },
+ {
+  "text": "Not assigned"
+ },
+ {
+  "text": "Not assigned to a Zigbee network."
+ },
+ {
+  "text": "Not available"
+ },
+ {
+  "text": "Not checked"
+ },
+ {
+  "text": "Not collected"
+ },
+ {
+  "text": "Not confirmed"
+ },
+ {
+  "text": "Not connected to zeesm"
+ },
+ {
+  "text": "Not determined for this firmware"
+ },
+ {
+  "text": "Not enough history yet"
+ },
+ {
+  "text": "Not heard from the device since the update started."
+ },
+ {
+  "text": "Not heard since the gateway started"
+ },
+ {
+  "text": "Not in the list? Coordinators behind a router, VPN or another network cannot be found automatically. Enter the address to look it up."
+ },
+ {
+  "text": "Not in this build"
+ },
+ {
+  "text": "Not in use"
+ },
+ {
+  "text": "Not included in this build"
+ },
+ {
+  "text": "Not looked yet"
+ },
+ {
+  "text": "Not needed"
+ },
+ {
+  "text": "Not queried by this backend"
+ },
+ {
+  "text": "Not read yet"
+ },
+ {
+  "text": "Not reported, usually a stack older than Zigbee 3.0"
+ },
+ {
+  "text": "Not running"
+ },
+ {
+  "text": "Not seen since the gateway started"
+ },
+ {
+  "text": "Not set"
+ },
+ {
+  "text": "Not supported yet"
+ },
+ {
+  "text": "Not transmitted"
+ },
+ {
+  "text": "Not verified"
+ },
+ {
+  "text": "Not yet implemented: {features}"
+ },
+ {
+  "text": "Nothing changed."
+ },
+ {
+  "text": "Nothing needs attention"
+ },
+ {
+  "text": "Nothing needs attention. This network has no devices yet."
+ },
+ {
+  "text": "Nothing needs attention. {count} devices checked.",
+  "one": "Nothing needs attention. {count} device checked."
+ },
+ {
+  "text": "Nothing needs attention. {count} devices sent {messages} messages.",
+  "one": "Nothing needs attention. {count} device sent {messages} messages."
+ },
+ {
+  "text": "Nothing new since this page opened. Changes appear here as devices report them."
+ },
+ {
+  "text": "Nothing was received before the pause."
+ },
+ {
+  "text": "Notifications"
+ },
+ {
+  "text": "Now"
+ },
+ {
+  "text": "Now on {network}"
+ },
+ {
+  "text": "Number"
+ },
+ {
+  "text": "OTA image file"
+ },
+ {
+  "text": "Observed"
+ },
+ {
+  "text": "Observed neighbor"
+ },
+ {
+  "text": "Observed power"
+ },
+ {
+  "text": "Observed values"
+ },
+ {
+  "text": "Observed {time}"
+ },
+ {
+  "text": "Occupancy"
+ },
+ {
+  "text": "Occupied"
+ },
+ {
+  "text": "Off"
+ },
+ {
+  "text": "Off: a device without its own key can rejoin this way only while pairing is open. Devices paired with an install code always can."
+ },
+ {
+  "text": "Offer a Zigbee OTA image to this device. The device downloads it in the background while normal control continues; the update counts as applied only after the device reports the new version."
+ },
+ {
+  "text": "Offline"
+ },
+ {
+  "text": "Offline after"
+ },
+ {
+  "text": "Offline after (battery-powered)"
+ },
+ {
+  "text": "Offline after (mains-powered)"
+ },
+ {
+  "text": "Offline after {time} without a frame; the gateway does not read it."
+ },
+ {
+  "text": "Offline after {time} without a frame; the gateway reads it once before then."
+ },
+ {
+  "text": "On"
+ },
+ {
+  "text": "On a network"
+ },
+ {
+  "text": "On change only"
+ },
+ {
+  "text": "On, keeps trying"
+ },
+ {
+  "text": "On, slows down after {duration}"
+ },
+ {
+  "text": "Online"
+ },
+ {
+  "text": "Only a retired source lets the restored checkpoint rebuild a blank radio. Otherwise the restore keeps device identities and the checkpoint is evidence only."
+ },
+ {
+  "text": "Only devices of the same manufacturer and model with the same features are offered."
+ },
+ {
+  "text": "Only lights that support a setting receive it. Other members stay as they are."
+ },
+ {
+  "text": "Only needed when the code does not include it."
+ },
+ {
+  "text": "Only profiles compatible with the recorded interview are listed. Applying a profile clears previous readings until the device reports again."
+ },
+ {
+  "text": "Only the coordinator, as a coordinator backup for Zigbee2MQTT or ZHA"
+ },
+ {
+  "text": "Only the first 256 lights are listed."
+ },
+ {
+  "text": "Open"
+ },
+ {
+  "text": "Open Connectors"
+ },
+ {
+  "text": "Open Host stack"
+ },
+ {
+  "text": "Open Maintenance"
+ },
+ {
+  "text": "Open Networks"
+ },
+ {
+  "text": "Open access is on. Anyone who can reach this gateway has full control."
+ },
+ {
+  "text": "Open access without a password"
+ },
+ {
+  "text": "Open again"
+ },
+ {
+  "text": "Open console"
+ },
+ {
+  "text": "Open on the coordinator only until {time}"
+ },
+ {
+  "text": "Open on the whole network until {time}"
+ },
+ {
+  "text": "Open pairing"
+ },
+ {
+  "text": "Open pairing for {count} minutes",
+  "one": "Open pairing for {count} minute"
+ },
+ {
+  "text": "Open pairing on {network}"
+ },
+ {
+  "text": "Open pairing on {network} again"
+ },
+ {
+  "text": "Open pairing through this device for 60 seconds"
+ },
+ {
+  "text": "Open pairing, then reset or switch on a device to add it."
+ },
+ {
+  "text": "Open the device in Devices to review and install its update."
+ },
+ {
+  "text": "Open through the chosen device until {time}"
+ },
+ {
+  "text": "Open through {name} until {time}"
+ },
+ {
+  "text": "Open {name}"
+ },
+ {
+  "text": "Open, {time} left"
+ },
+ {
+  "text": "Opening {network}…"
+ },
+ {
+  "text": "Operation history"
+ },
+ {
+  "text": "Operations"
+ },
+ {
+  "text": "Orange"
+ },
+ {
+  "text": "Original catalog active"
+ },
+ {
+  "text": "Original identity bytes"
+ },
+ {
+  "text": "Other"
+ },
+ {
+  "text": "Other USB or serial coordinator"
+ },
+ {
+  "text": "Other coordinator on the local network"
+ },
+ {
+  "text": "Other devices"
+ },
+ {
+  "text": "Other firmware"
+ },
+ {
+  "text": "Other gateway data"
+ },
+ {
+  "text": "Outcome"
+ },
+ {
+  "text": "Outcome unknown"
+ },
+ {
+  "text": "Outgoing frame counter"
+ },
+ {
+  "text": "Output clusters"
+ },
+ {
+  "text": "Overlaps Wi-Fi"
+ },
+ {
+  "text": "Overview"
+ },
+ {
+  "text": "Overwrite the radio"
+ },
+ {
+  "text": "Overwrite the radio with {network}?"
+ },
+ {
+  "text": "Overwriting erases that network and writes the last backup of {network} onto the radio. No backup of the erased network is kept, and its devices lose their coordinator. Nothing was written yet."
+ },
+ {
+  "text": "Overwriting the radio…"
+ },
+ {
+  "text": "PAN ID"
+ },
+ {
+  "text": "PAN ID (optional)"
+ },
+ {
+  "text": "PAN ID {pan}, extended PAN ID {extended}, radio address {address}. No network of this gateway uses it."
+ },
+ {
+  "text": "PAN generated automatically"
+ },
+ {
+  "text": "PAN {pan}"
+ },
+ {
+  "text": "PAN {pan}, address {address}"
+ },
+ {
+  "text": "Package name"
+ },
+ {
+  "text": "Package verification"
+ },
+ {
+  "text": "Page {page} / {pages}"
+ },
+ {
+  "text": "Pages of the database file kept in memory; at most 256 KiB after start-up"
+ },
+ {
+  "text": "Pair the new device first. It takes over this device’s name, groups, links and scenes."
+ },
+ {
+  "text": "Pair this device"
+ },
+ {
+  "text": "Pair through a specific device"
+ },
+ {
+  "text": "Pair with a code"
+ },
+ {
+  "text": "Paired devices"
+ },
+ {
+  "text": "Pairing"
+ },
+ {
+  "text": "Pairing on {network} is open for {time} more"
+ },
+ {
+  "text": "Pairing opens on the whole network for 3 minutes."
+ },
+ {
+  "text": "Pairing scope"
+ },
+ {
+  "text": "Pairing through one device"
+ },
+ {
+  "text": "Pairing window"
+ },
+ {
+  "text": "Pairing with a code"
+ },
+ {
+  "text": "Parent"
+ },
+ {
+  "text": "Part of the device"
+ },
+ {
+  "text": "Partial mesh observations"
+ },
+ {
+  "text": "Partly connected"
+ },
+ {
+  "text": "Partly supported"
+ },
+ {
+  "text": "Password"
+ },
+ {
+  "text": "Password changed. Other browser sessions that used the old password are signed out."
+ },
+ {
+  "text": "Password file on the gateway (optional)"
+ },
+ {
+  "text": "Password sign-in is off. Anyone who can reach this gateway has full control."
+ },
+ {
+  "text": "Password sign-in is on."
+ },
+ {
+  "text": "Paste the text under the QR code or type the code printed on the device."
+ },
+ {
+  "text": "Pause"
+ },
+ {
+  "text": "Paused. The gateway holds new activity for about a minute and shows it when you resume; anything older is marked as missing."
+ },
+ {
+  "text": "Peak a second"
+ },
+ {
+  "text": "Per minute"
+ },
+ {
+  "text": "Per network; others connect through routers. Devices already connected keep their place."
+ },
+ {
+  "text": "Periodic and on change"
+ },
+ {
+  "text": "Permissions"
+ },
+ {
+  "text": "Physical coordinators, their radios and the Zigbee network each radio runs. Radios without a Zigbee network stay disconnected."
+ },
+ {
+  "text": "Pick a color or a white."
+ },
+ {
+  "text": "Pink"
+ },
+ {
+  "text": "Point the camera at the QR code on the device or its box."
+ },
+ {
+  "text": "Port"
+ },
+ {
+  "text": "Power"
+ },
+ {
+  "text": "Power metering"
+ },
+ {
+  "text": "Prepare the setup"
+ },
+ {
+  "text": "Presence"
+ },
+ {
+  "text": "Preserves each light’s on/off setting. Transition rounds up to 100 ms."
+ },
+ {
+  "text": "Preserves the device’s on/off setting. Transition rounds up to 100 ms."
+ },
+ {
+  "text": "Press a button on {device} so it can be updated, then try again."
+ },
+ {
+  "text": "Press a button once"
+ },
+ {
+  "text": "Press any button on {controller} just before you confirm, so it is awake."
+ },
+ {
+  "text": "Press it twice quickly"
+ },
+ {
+  "text": "Pressure"
+ },
+ {
+  "text": "Previous child"
+ },
+ {
+  "text": "Previous devices"
+ },
+ {
+  "text": "Previous links"
+ },
+ {
+  "text": "Previous · protected for rollback"
+ },
+ {
+  "text": "Processing catalog request…"
+ },
+ {
+  "text": "Profile"
+ },
+ {
+  "text": "Profile source (TOML)"
+ },
+ {
+  "text": "Profile {id} is installed and in use for this device."
+ },
+ {
+  "text": "Profile {id} is installed."
+ },
+ {
+  "text": "Profile {id} was removed."
+ },
+ {
+  "text": "Profiles"
+ },
+ {
+  "text": "Profiles installed on this gateway only, for devices no catalog profile describes. A catalog profile that matches a device always takes precedence."
+ },
+ {
+  "text": "Program files the system keeps in memory: zeesm’s code and the system libraries it uses, which other programs use too. The system can drop these pages whenever it needs memory and read them again from the files, so they are not memory only zeesm needs."
+ },
+ {
+  "text": "Program size"
+ },
+ {
+  "text": "Protocol version"
+ },
+ {
+  "text": "Public address of this gateway, ending in /mcp"
+ },
+ {
+  "text": "Public encryption recipients"
+ },
+ {
+  "text": "Public keys that can open exported backups, one per line. They start with age1. Never enter a private key here."
+ },
+ {
+  "text": "Publishes devices to an MQTT broker, for Home Assistant MQTT discovery, Node-RED and other tools."
+ },
+ {
+  "text": "Purple"
+ },
+ {
+  "text": "Quick, about {seconds} s"
+ },
+ {
+  "text": "Quiet"
+ },
+ {
+  "text": "RSSI {rssi} dBm"
+ },
+ {
+  "text": "Radio"
+ },
+ {
+  "text": "Radio address"
+ },
+ {
+  "text": "Radio busy signals"
+ },
+ {
+  "text": "Radio channel"
+ },
+ {
+  "text": "Radio chips: {chips}."
+ },
+ {
+  "text": "Radio connections, connectors and what the estimates above leave out"
+ },
+ {
+  "text": "Radio driver"
+ },
+ {
+  "text": "Radio name"
+ },
+ {
+  "text": "Radio of another network"
+ },
+ {
+  "text": "Radio settings"
+ },
+ {
+  "text": "Radio with an older copy of the network"
+ },
+ {
+  "text": "Radio with another Zigbee network"
+ },
+ {
+  "text": "Radio without a network"
+ },
+ {
+  "text": "Radio {name}"
+ },
+ {
+  "text": "Radio {number}"
+ },
+ {
+  "text": "Radios"
+ },
+ {
+  "text": "Re-interview"
+ },
+ {
+  "text": "Re-interview choice"
+ },
+ {
+  "text": "Read all settings"
+ },
+ {
+  "text": "Read and change"
+ },
+ {
+  "text": "Read current state"
+ },
+ {
+  "text": "Read it back"
+ },
+ {
+  "text": "Read only"
+ },
+ {
+  "text": "Read outcome"
+ },
+ {
+  "text": "Read reporting"
+ },
+ {
+  "text": "Read selected settings"
+ },
+ {
+  "text": "Read settings"
+ },
+ {
+  "text": "Read the device before it times out"
+ },
+ {
+  "text": "Read {count} selected settings",
+  "one": "Read {count} selected setting"
+ },
+ {
+  "text": "Read {count} values.",
+  "one": "Read {count} value."
+ },
+ {
+  "text": "Reading active endpoints"
+ },
+ {
+  "text": "Reading device capabilities"
+ },
+ {
+  "text": "Reading device information"
+ },
+ {
+  "text": "Reading endpoint descriptions"
+ },
+ {
+  "text": "Reading firmware versions: {done} of {total} devices"
+ },
+ {
+  "text": "Reading from the device…"
+ },
+ {
+  "text": "Reading manufacturer, model and firmware"
+ },
+ {
+  "text": "Reading the Zigbee version"
+ },
+ {
+  "text": "Reading the firmware of each radio to choose its driver. A program using a radio now may lose its connection for a moment."
+ },
+ {
+  "text": "Reading the gateway log needs the diagnostics permission."
+ },
+ {
+  "text": "Reading: {what} = {value} — {meaning}"
+ },
+ {
+  "text": "Reads every value from the device now, as after a power cut. Nothing is read by itself."
+ },
+ {
+  "text": "Reads the device again and sets it up as when it was first added. Choose whether to keep its name, groups and settings or start from scratch. Battery devices sleep: press the device button just before starting and again every few seconds until the interview finishes."
+ },
+ {
+  "text": "Rebuild this empty network's devices, groups, bindings and scenes from an encrypted gateway archive. The gateway decrypts it with the recovery identity configured by its administrator; the private key is never uploaded."
+ },
+ {
+  "text": "Recall scene"
+ },
+ {
+  "text": "Receive device support updates"
+ },
+ {
+  "text": "Received frame on cluster {cluster}: {length} bytes {bytes}"
+ },
+ {
+  "text": "Recent changes kept for clients"
+ },
+ {
+  "text": "Recent device events"
+ },
+ {
+  "text": "Recent exports"
+ },
+ {
+  "text": "Reception of the last frame on its last hop to the gateway. A device that reaches the gateway through another device shows that final link."
+ },
+ {
+  "text": "Recommendation"
+ },
+ {
+  "text": "Reconnect automatically"
+ },
+ {
+  "text": "Reconnect to coordinator"
+ },
+ {
+  "text": "Reconnect to the coordinator if the connection drops"
+ },
+ {
+  "text": "Reconnecting (attempt {attempt})"
+ },
+ {
+  "text": "Reconnecting opens the same coordinator again and resumes the saved network; it never forms, erases or resets it. The wait between attempts grows from 1 second to 1 minute. After the time above it switches to the backup radio if one is set, and otherwise keeps trying every 5 minutes. Stop always ends the attempts."
+ },
+ {
+  "text": "Reconnecting to zeesm…"
+ },
+ {
+  "text": "Reconnection"
+ },
+ {
+  "text": "Record restored. Re-interview this device before control."
+ },
+ {
+  "text": "Record what this device does when something is missing, share the result and make it work with a profile of your own."
+ },
+ {
+  "text": "Recorded"
+ },
+ {
+  "text": "Recorded traffic"
+ },
+ {
+  "text": "Recording"
+ },
+ {
+  "text": "Recording a device needs diagnostics permission."
+ },
+ {
+  "text": "Recording until {time}. Perform each step below, one at a time, and mark it before you start it."
+ },
+ {
+  "text": "Recover coordinator"
+ },
+ {
+  "text": "Recover the coordinator of {network}?"
+ },
+ {
+  "text": "Recovery checkpoint"
+ },
+ {
+  "text": "Recovery progress"
+ },
+ {
+  "text": "Recovery {status}"
+ },
+ {
+  "text": "Red"
+ },
+ {
+  "text": "Refresh"
+ },
+ {
+  "text": "Refresh catalogs"
+ },
+ {
+  "text": "Refresh credentials"
+ },
+ {
+  "text": "Refresh map"
+ },
+ {
+  "text": "Refresh reads neighbor tables once. Lines show observed neighbors; LQI is measured by the reporting node. Missing links remain unknown."
+ },
+ {
+  "text": "Refresh signal"
+ },
+ {
+  "text": "Refresh status"
+ },
+ {
+  "text": "Refresh values"
+ },
+ {
+  "text": "Refreshing…"
+ },
+ {
+  "text": "Relationship"
+ },
+ {
+  "text": "Release notes"
+ },
+ {
+  "text": "Released {when}"
+ },
+ {
+  "text": "Remember this device"
+ },
+ {
+  "text": "Remembered: later searches recognize this device wherever it is found."
+ },
+ {
+  "text": "Remote: {name}"
+ },
+ {
+  "text": "Removal progress"
+ },
+ {
+  "text": "Removal {status}"
+ },
+ {
+  "text": "Remove"
+ },
+ {
+  "text": "Remove binding"
+ },
+ {
+  "text": "Remove expiry"
+ },
+ {
+  "text": "Remove group"
+ },
+ {
+  "text": "Remove network"
+ },
+ {
+  "text": "Remove profile"
+ },
+ {
+  "text": "Remove profile {id}?"
+ },
+ {
+  "text": "Remove radio"
+ },
+ {
+  "text": "Remove scene"
+ },
+ {
+  "text": "Remove schedule"
+ },
+ {
+  "text": "Remove the ZHA integration in Home Assistant before the MQTT connector publishes these devices: an entity ID that ZHA still holds gets a number added."
+ },
+ {
+  "text": "Remove the group {group}"
+ },
+ {
+  "text": "Remove the old link {link}"
+ },
+ {
+  "text": "Remove this device from the inventory and suppress automatic rediscovery. This does not make it leave the radio network. A recovery record preserves identity and settings; radio cleanup of dependent records may remain pending."
+ },
+ {
+  "text": "Remove this direct device connection?"
+ },
+ {
+  "text": "Remove this group from its devices? Bindings to the group and its device scenes are removed too. Individual devices remain paired."
+ },
+ {
+  "text": "Remove this scene configuration?"
+ },
+ {
+  "text": "Remove user"
+ },
+ {
+  "text": "Remove {language}"
+ },
+ {
+  "text": "Remove {name}"
+ },
+ {
+  "text": "Remove {network}"
+ },
+ {
+  "text": "Remove {network}?"
+ },
+ {
+  "text": "Removed because they used parts this device no longer has: {items}."
+ },
+ {
+  "text": "Removed device"
+ },
+ {
+  "text": "Removed devices"
+ },
+ {
+  "text": "Removed from the “{network}” Zigbee network on {time}"
+ },
+ {
+  "text": "Removed {time}"
+ },
+ {
+  "text": "Removing does not change the coordinator radio. It may still hold this Zigbee network, so its devices stay paired to it. To reuse the radio, assign it to another network and use Create network, which asks before erasing."
+ },
+ {
+  "text": "Removing the binding from the device…"
+ },
+ {
+  "text": "Removing the group from its devices…"
+ },
+ {
+  "text": "Removing the scene…"
+ },
+ {
+  "text": "Replace device"
+ },
+ {
+  "text": "Replace now"
+ },
+ {
+  "text": "Replace soon"
+ },
+ {
+  "text": "Replace soon ({percent}%)"
+ },
+ {
+  "text": "Replace this device"
+ },
+ {
+  "text": "Replace with a new device"
+ },
+ {
+  "text": "Replace within"
+ },
+ {
+  "text": "Replace {old} with {device}?"
+ },
+ {
+  "text": "Replacement finished"
+ },
+ {
+  "text": "Replacement needs attention"
+ },
+ {
+  "text": "Replacement progress"
+ },
+ {
+  "text": "Replacing {old} with {device}"
+ },
+ {
+  "text": "Report"
+ },
+ {
+  "text": "Reported by the light"
+ },
+ {
+  "text": "Reported property"
+ },
+ {
+  "text": "Reporting"
+ },
+ {
+  "text": "Reporting configuration"
+ },
+ {
+  "text": "Reporting mode"
+ },
+ {
+  "text": "Reporting node"
+ },
+ {
+  "text": "Reports"
+ },
+ {
+  "text": "Reports and controls: {features}"
+ },
+ {
+  "text": "Requested power"
+ },
+ {
+  "text": "Requested state"
+ },
+ {
+  "text": "Requested transmit power (dBm)"
+ },
+ {
+  "text": "Requested values"
+ },
+ {
+  "text": "Requested, not confirmed yet"
+ },
+ {
+  "text": "Require an install code for every new device"
+ },
+ {
+  "text": "Require manual recovery"
+ },
+ {
+  "text": "Reset Hue lights"
+ },
+ {
+  "text": "Reset Philips Hue lights by serial number"
+ },
+ {
+  "text": "Reset these Hue lights to factory settings?"
+ },
+ {
+  "text": "Reset to factory settings"
+ },
+ {
+  "text": "Reset {ieee} to factory settings?"
+ },
+ {
+  "text": "Resetting {ieee}…"
+ },
+ {
+  "text": "Resource ID"
+ },
+ {
+  "text": "Resource UUIDs"
+ },
+ {
+  "text": "Resources"
+ },
+ {
+  "text": "Responds to: {functions}"
+ },
+ {
+  "text": "Restart"
+ },
+ {
+  "text": "Restart needed"
+ },
+ {
+  "text": "Restart network"
+ },
+ {
+  "text": "Restart required"
+ },
+ {
+  "text": "Restarting into version {version}…"
+ },
+ {
+  "text": "Restore a backup file"
+ },
+ {
+  "text": "Restore a blank assigned radio from this gateway's latest valid recovery checkpoint, or verify an interrupted restore. Your network and device identities stay the same."
+ },
+ {
+  "text": "Restore a zeesm backup file"
+ },
+ {
+  "text": "Restore archive"
+ },
+ {
+  "text": "Restore automatically from a valid checkpoint"
+ },
+ {
+  "text": "Restore defaults"
+ },
+ {
+  "text": "Restore device defaults"
+ },
+ {
+  "text": "Restore everything else"
+ },
+ {
+  "text": "Restore everything else?"
+ },
+ {
+  "text": "Restore gateway archive"
+ },
+ {
+  "text": "Restore key file"
+ },
+ {
+  "text": "Restore onto the new firmware"
+ },
+ {
+  "text": "Restore onto the new firmware?"
+ },
+ {
+  "text": "Restore the archive into {network}?"
+ },
+ {
+  "text": "Restore the last backup"
+ },
+ {
+  "text": "Restore the last backup from Backups, or create the network again."
+ },
+ {
+  "text": "Restore the last backup of {network}?"
+ },
+ {
+  "text": "Restore the previous catalog and its saved device profile assignments. Device readings will refresh under the restored rules."
+ },
+ {
+  "text": "Restore the previous catalog?"
+ },
+ {
+  "text": "Restore the uploaded archive into this network. Existing records are never overwritten; a network that already has devices is refused."
+ },
+ {
+  "text": "Restore {name}"
+ },
+ {
+  "text": "Restored onto firmware {to}; the snapshot came from {from}."
+ },
+ {
+  "text": "Restored {count} devices. {next_step}",
+  "one": "Restored {count} device. {next_step}"
+ },
+ {
+  "text": "Restoring a backup needs backup permission."
+ },
+ {
+  "text": "Restoring a zeesm backup needs the gateway's restore key file, which is not set. A gateway administrator sets the Restore key file in Configuration, then you can upload the backup again."
+ },
+ {
+  "text": "Restoring writes the network key, frame counters, devices with their own link keys and children onto the new firmware. Settings the old firmware kept for itself are not carried over. Nothing was written yet."
+ },
+ {
+  "text": "Restrict individual resources"
+ },
+ {
+  "text": "Resume"
+ },
+ {
+  "text": "Resume and verify"
+ },
+ {
+  "text": "Resume creating {network}?"
+ },
+ {
+  "text": "Resume creation"
+ },
+ {
+  "text": "Resume network creation"
+ },
+ {
+  "text": "Resuming"
+ },
+ {
+  "text": "Retry"
+ },
+ {
+  "text": "Retry same catalog request"
+ },
+ {
+  "text": "Retrying every 5 minutes (attempt {attempt})"
+ },
+ {
+  "text": "Review before sending"
+ },
+ {
+  "text": "Review change"
+ },
+ {
+  "text": "Review command"
+ },
+ {
+  "text": "Review creation"
+ },
+ {
+  "text": "Review credential change"
+ },
+ {
+  "text": "Review in Backups"
+ },
+ {
+  "text": "Review moving the network"
+ },
+ {
+  "text": "Review replacement"
+ },
+ {
+  "text": "Review retry"
+ },
+ {
+  "text": "Review the replacement"
+ },
+ {
+  "text": "Reviewed translation"
+ },
+ {
+  "text": "Revision"
+ },
+ {
+  "text": "Revoke {client}"
+ },
+ {
+  "text": "Revoked"
+ },
+ {
+  "text": "Roll back catalog"
+ },
+ {
+  "text": "Rotate {client}"
+ },
+ {
+  "text": "Rounded raised cards and light-blue accents, similar to Home Assistant."
+ },
+ {
+  "text": "Router"
+ },
+ {
+  "text": "Run"
+ },
+ {
+  "text": "Run a network map scan to see routers and end devices."
+ },
+ {
+  "text": "Run diagnostic scan"
+ },
+ {
+  "text": "Running"
+ },
+ {
+  "text": "Running on its backup radio {backup}"
+ },
+ {
+  "text": "Runtime"
+ },
+ {
+  "text": "Runtime summary"
+ },
+ {
+  "text": "Safe automatic checkpoint capture is unavailable for this driver."
+ },
+ {
+  "text": "Saturation"
+ },
+ {
+  "text": "Saturation (%)"
+ },
+ {
+  "text": "Save a small coordinator snapshot on this gateway. Encrypted downloads also include devices, groups, bindings and scenes."
+ },
+ {
+  "text": "Save and continue"
+ },
+ {
+  "text": "Save availability"
+ },
+ {
+  "text": "Save changes"
+ },
+ {
+  "text": "Save coordinator"
+ },
+ {
+  "text": "Save coordinator security state alongside the gateway database. A running network stays connected; no encryption key is needed."
+ },
+ {
+  "text": "Save coordinator snapshot"
+ },
+ {
+  "text": "Save device settings"
+ },
+ {
+  "text": "Save how they look now"
+ },
+ {
+  "text": "Save how they look now: each light of the group stores its own on/off, brightness and color as they are, and changes nothing."
+ },
+ {
+  "text": "Save it in your client's protected credential file. Leaving this screen clears the displayed secret."
+ },
+ {
+  "text": "Save members"
+ },
+ {
+  "text": "Save network"
+ },
+ {
+  "text": "Save scene"
+ },
+ {
+  "text": "Save schedule"
+ },
+ {
+  "text": "Save settings"
+ },
+ {
+  "text": "Save sharing"
+ },
+ {
+  "text": "Saved as backup evidence. Safe restoration is not established for this capture."
+ },
+ {
+  "text": "Saved locally"
+ },
+ {
+  "text": "Saved locally at {time}."
+ },
+ {
+  "text": "Saved original catalog"
+ },
+ {
+  "text": "Saved. The change is already in effect; no restart was needed."
+ },
+ {
+  "text": "Saved. zeesm restarted to apply the change."
+ },
+ {
+  "text": "Saving a backup of {network}."
+ },
+ {
+  "text": "Saving asks for confirmation, because on older firmware this cannot be undone on the backup radio."
+ },
+ {
+  "text": "Saving coordinators."
+ },
+ {
+  "text": "Saving settings."
+ },
+ {
+  "text": "Saving the network."
+ },
+ {
+  "text": "Saving the recovery checkpoint"
+ },
+ {
+  "text": "Saving the scene…"
+ },
+ {
+  "text": "Saving updates the coordinator registry without restarting the gateway. Unassigned radios stay disconnected."
+ },
+ {
+  "text": "Saving your settings and data before version {version} starts…"
+ },
+ {
+  "text": "Saving…"
+ },
+ {
+  "text": "Scan QR code"
+ },
+ {
+  "text": "Scan a running Zigbee network?"
+ },
+ {
+  "text": "Scan again"
+ },
+ {
+  "text": "Scan channels"
+ },
+ {
+  "text": "Scan for Touchlink devices"
+ },
+ {
+  "text": "Scan for coordinators"
+ },
+ {
+  "text": "Scan length"
+ },
+ {
+  "text": "Scan limits reached"
+ },
+ {
+  "text": "Scan network map"
+ },
+ {
+  "text": "Scan now"
+ },
+ {
+  "text": "Scan the network map first for fuller advice."
+ },
+ {
+  "text": "Scan your local network and USB ports for coordinators that are ready to add. Nothing is scanned until you ask."
+ },
+ {
+  "text": "Scan {status}"
+ },
+ {
+  "text": "Scanned {time}"
+ },
+ {
+  "text": "Scanning is not available right now."
+ },
+ {
+  "text": "Scanning the map needs permission to manage the network."
+ },
+ {
+  "text": "Scanning the map…"
+ },
+ {
+  "text": "Scanning…"
+ },
+ {
+  "text": "Scans run only when requested. Results appear in Operations."
+ },
+ {
+  "text": "Scene execution"
+ },
+ {
+  "text": "Scene group"
+ },
+ {
+  "text": "Scene name"
+ },
+ {
+  "text": "Scene removed."
+ },
+ {
+  "text": "Scene value {component}"
+ },
+ {
+  "text": "Scene {field} for {component}"
+ },
+ {
+  "text": "Scene {name}"
+ },
+ {
+  "text": "Scenes"
+ },
+ {
+  "text": "Scenes run by the gateway lost this device when it was removed, so they are not restored."
+ },
+ {
+  "text": "Schedule the update"
+ },
+ {
+  "text": "Schedule update"
+ },
+ {
+  "text": "Scheduled update"
+ },
+ {
+  "text": "Scheduled updates"
+ },
+ {
+  "text": "Scrollable network diagram"
+ },
+ {
+  "text": "Search again"
+ },
+ {
+  "text": "Search by vendor, model, description or manufacturer ID"
+ },
+ {
+  "text": "Search devices"
+ },
+ {
+  "text": "Search devices, models or manufacturers"
+ },
+ {
+  "text": "Search supported devices"
+ },
+ {
+  "text": "Searching your local network and USB ports for coordinators."
+ },
+ {
+  "text": "Secret cleared from this view."
+ },
+ {
+  "text": "Secret copied. Save it in a protected place."
+ },
+ {
+  "text": "Secret for {client}"
+ },
+ {
+  "text": "Security-state export"
+ },
+ {
+  "text": "Security-state export is not available for this coordinator driver."
+ },
+ {
+  "text": "Security-state recovery is not available for this coordinator driver."
+ },
+ {
+  "text": "Security-state restore"
+ },
+ {
+  "text": "See Operations for details."
+ },
+ {
+  "text": "See how busy each Zigbee channel is around this radio. Wi-Fi, Bluetooth and microwave ovens share the 2.4 GHz band; a quieter channel gives more reliable devices."
+ },
+ {
+  "text": "Select"
+ },
+ {
+  "text": "Select a node"
+ },
+ {
+  "text": "Select only one color mode for each light."
+ },
+ {
+  "text": "Select the secret and copy it using your keyboard."
+ },
+ {
+  "text": "Select up to {limit} settings at a time."
+ },
+ {
+  "text": "Select {setting}"
+ },
+ {
+  "text": "Selected log line"
+ },
+ {
+  "text": "Send"
+ },
+ {
+  "text": "Send a command"
+ },
+ {
+  "text": "Send a short check to a quiet mains-powered device before showing it as offline. Battery devices are never woken."
+ },
+ {
+  "text": "Send the new key once to all devices together, protected by the current network key"
+ },
+ {
+  "text": "Send this change to {name}?"
+ },
+ {
+  "text": "Send this command to {name}?"
+ },
+ {
+  "text": "Send to device"
+ },
+ {
+  "text": "Send to the zeesm project"
+ },
+ {
+  "text": "Sending directly is not available yet. Download the file and attach it instead."
+ },
+ {
+  "text": "Sending frames (advanced)"
+ },
+ {
+  "text": "Sending the Hue reset on every channel…"
+ },
+ {
+  "text": "Sending the image"
+ },
+ {
+  "text": "Sending to the device…"
+ },
+ {
+  "text": "Sending…"
+ },
+ {
+  "text": "Sensor readings"
+ },
+ {
+  "text": "Sent frame on cluster {cluster}: {length} bytes {bytes}"
+ },
+ {
+  "text": "Sent to coordinator"
+ },
+ {
+  "text": "Sent, but its outcome is unknown."
+ },
+ {
+  "text": "Sent, but the device did not confirm it"
+ },
+ {
+  "text": "Sent, but the device did not confirm it, so the outcome is unknown."
+ },
+ {
+  "text": "Sent. This command gets no confirmation from the device."
+ },
+ {
+  "text": "Serial device path"
+ },
+ {
+  "text": "Serial numbers"
+ },
+ {
+  "text": "Serial port"
+ },
+ {
+  "text": "Server names firmware may be downloaded from, one per line, such as raw.githubusercontent.com. Leave empty to allow the servers each list names. IKEA, SONOFF and LEDVANCE lists always use their own servers."
+ },
+ {
+  "text": "Set"
+ },
+ {
+  "text": "Set brightness"
+ },
+ {
+  "text": "Set brightness for {name}"
+ },
+ {
+  "text": "Set color temperature"
+ },
+ {
+  "text": "Set how often the device reports a property. Changes are confirmed by reading the settings back from the device. Existing bindings remain unchanged."
+ },
+ {
+  "text": "Set hue and saturation"
+ },
+ {
+  "text": "Set level"
+ },
+ {
+  "text": "Set level for {name}"
+ },
+ {
+  "text": "Set password and sign in"
+ },
+ {
+  "text": "Set the busy-channel threshold (CCA)"
+ },
+ {
+  "text": "Set up a Zigbee network"
+ },
+ {
+  "text": "Set up a network"
+ },
+ {
+  "text": "Set up new devices automatically"
+ },
+ {
+  "text": "Set up to be controlled directly by {controller}; not confirmed yet"
+ },
+ {
+  "text": "Set up to control {lights} directly; not confirmed yet"
+ },
+ {
+  "text": "Set up your Zigbee network"
+ },
+ {
+  "text": "Set up your gateway"
+ },
+ {
+  "text": "Set xy color"
+ },
+ {
+  "text": "Set {label} for {name}"
+ },
+ {
+  "text": "Set {property}"
+ },
+ {
+  "text": "Setting"
+ },
+ {
+  "text": "Setting brightness also updates on/off."
+ },
+ {
+  "text": "Setting up direct control…"
+ },
+ {
+  "text": "Settings"
+ },
+ {
+  "text": "Settings cannot be saved while zeesm runs without its configuration file service."
+ },
+ {
+  "text": "Settings form"
+ },
+ {
+  "text": "Settings need changes"
+ },
+ {
+  "text": "Settings of {part}"
+ },
+ {
+  "text": "Settings on other pages"
+ },
+ {
+  "text": "Settings ready to save"
+ },
+ {
+  "text": "Settings saved. They apply when a network on ZigbeeHostStack starts."
+ },
+ {
+  "text": "Settings this part of the device declares"
+ },
+ {
+  "text": "Settings {status}."
+ },
+ {
+  "text": "Setting…"
+ },
+ {
+  "text": "Setup code"
+ },
+ {
+  "text": "Setup progress"
+ },
+ {
+  "text": "Several products in the device index report model {model}, and none of them lists manufacturer {manufacturer}, so the exact product is not known. Standard Zigbee features still work."
+ },
+ {
+  "text": "Several products in the device index report model {model}, and this device did not report its manufacturer, so the exact product is not known. Standard Zigbee features still work."
+ },
+ {
+  "text": "Share with all"
+ },
+ {
+  "text": "Share with none"
+ },
+ {
+  "text": "Shared code"
+ },
+ {
+  "text": "Shared with other programs"
+ },
+ {
+  "text": "Sharing per Zigbee network"
+ },
+ {
+  "text": "Show"
+ },
+ {
+  "text": "Show all"
+ },
+ {
+  "text": "Show all brands instead of {brand}"
+ },
+ {
+  "text": "Show batteries of"
+ },
+ {
+  "text": "Show devices as offline when they stop responding."
+ },
+ {
+  "text": "Show devices of"
+ },
+ {
+  "text": "Show devices that are"
+ },
+ {
+  "text": "Show devices that left"
+ },
+ {
+  "text": "Show less"
+ },
+ {
+  "text": "Show more"
+ },
+ {
+  "text": "Show only {brand} devices"
+ },
+ {
+  "text": "Show removed devices of"
+ },
+ {
+  "text": "Show the last hour as a table"
+ },
+ {
+  "text": "Show them"
+ },
+ {
+  "text": "Showing {count} lines, following new lines.",
+  "one": "Showing {count} line, following new lines."
+ },
+ {
+  "text": "Showing {count} lines. Following is off.",
+  "one": "Showing {count} line. Following is off."
+ },
+ {
+  "text": "Showing {first}–{last} of {total}"
+ },
+ {
+  "text": "Shown after the next coordinator snapshot."
+ },
+ {
+  "text": "Sibling"
+ },
+ {
+  "text": "Sign in"
+ },
+ {
+  "text": "Sign in to your gateway"
+ },
+ {
+  "text": "Sign in with an API credential"
+ },
+ {
+  "text": "Sign in with the password"
+ },
+ {
+  "text": "Sign out"
+ },
+ {
+  "text": "Signal"
+ },
+ {
+  "text": "Signal and last contact"
+ },
+ {
+  "text": "Signal: {quality}"
+ },
+ {
+  "text": "Signing in…"
+ },
+ {
+  "text": "Size"
+ },
+ {
+  "text": "Skip to content"
+ },
+ {
+  "text": "Smaller text and spacing, so more fits on the screen."
+ },
+ {
+  "text": "Smoke"
+ },
+ {
+  "text": "Snapshot progress"
+ },
+ {
+  "text": "Snapshot {status}"
+ },
+ {
+  "text": "Software (XON/XOFF)"
+ },
+ {
+  "text": "Soil moisture"
+ },
+ {
+  "text": "Some Zigbee 4.0 devices cannot be restored completely"
+ },
+ {
+  "text": "Some Zigbee 4.0 devices cannot be restored completely; review them before the rest is restored."
+ },
+ {
+  "text": "Some devices only join with the code printed on them or on their box."
+ },
+ {
+  "text": "Some lines are missing here: the gateway discarded them before this page received them."
+ },
+ {
+  "text": "Some nodes did not respond"
+ },
+ {
+  "text": "Some older devices cannot use channel 26, and many send at lower power on it."
+ },
+ {
+  "text": "Some requested values observed"
+ },
+ {
+  "text": "Some steps did not finish. Finished steps are kept and the old device was not removed."
+ },
+ {
+  "text": "Some targets did not confirm this operation. Review the results below."
+ },
+ {
+  "text": "Soonest replacement"
+ },
+ {
+  "text": "Sort by"
+ },
+ {
+  "text": "Source: {source}"
+ },
+ {
+  "text": "Speed"
+ },
+ {
+  "text": "Speed for {name}"
+ },
+ {
+  "text": "Stable"
+ },
+ {
+  "text": "Stale"
+ },
+ {
+  "text": "Stale / network not freshly observed"
+ },
+ {
+  "text": "Standard"
+ },
+ {
+  "text": "Standard cluster {cluster} ({id})"
+ },
+ {
+  "text": "Standard clusters"
+ },
+ {
+  "text": "Standard devices with extra brand-specific settings or readings that zeesm also handles."
+ },
+ {
+  "text": "Standard, about {seconds} s"
+ },
+ {
+  "text": "Start"
+ },
+ {
+  "text": "Start a fresh network"
+ },
+ {
+  "text": "Start a fresh network?"
+ },
+ {
+  "text": "Start a new recording"
+ },
+ {
+  "text": "Start counting"
+ },
+ {
+  "text": "Start from scratch"
+ },
+ {
+  "text": "Start network"
+ },
+ {
+  "text": "Start recording"
+ },
+ {
+  "text": "Start recovered network"
+ },
+ {
+  "text": "Start the Zigbee network so the device’s firmware version can be read."
+ },
+ {
+  "text": "Start the network"
+ },
+ {
+  "text": "Start the network to change its key."
+ },
+ {
+  "text": "Start the network to try the main radio again."
+ },
+ {
+  "text": "Start this network once to verify its coordinator identity before exporting."
+ },
+ {
+  "text": "Start this network to use Touchlink."
+ },
+ {
+  "text": "Start this network whenever the gateway starts"
+ },
+ {
+  "text": "Start with daemon"
+ },
+ {
+  "text": "Started by its schedule; it must finish by {end}."
+ },
+ {
+  "text": "Starting"
+ },
+ {
+  "text": "Starting a fresh network…"
+ },
+ {
+  "text": "Starting the replacement…"
+ },
+ {
+  "text": "Starting…"
+ },
+ {
+  "text": "State differs from request"
+ },
+ {
+  "text": "State matches request"
+ },
+ {
+  "text": "State observed"
+ },
+ {
+  "text": "State read"
+ },
+ {
+  "text": "Status"
+ },
+ {
+  "text": "Stay on channel {channel}"
+ },
+ {
+  "text": "Step"
+ },
+ {
+  "text": "Step 1 of 3: choose lights"
+ },
+ {
+  "text": "Step 2 of 3: review"
+ },
+ {
+  "text": "Step 3 of 3: done"
+ },
+ {
+  "text": "Step 3 of 3: setting up"
+ },
+ {
+  "text": "Stop"
+ },
+ {
+  "text": "Stop controlling directly"
+ },
+ {
+  "text": "Stop counting and free the memory"
+ },
+ {
+  "text": "Stop direct control"
+ },
+ {
+  "text": "Stop network"
+ },
+ {
+  "text": "Stop network for backup"
+ },
+ {
+  "text": "Stop recording"
+ },
+ {
+  "text": "Stop scanning"
+ },
+ {
+  "text": "Stop the network before changing its radio. A network with devices can move to another Z-Stack, EmberZNet or ZigbeeHostStack radio: save, start the network, and review the move, which writes its last backup onto the new radio."
+ },
+ {
+  "text": "Stop this network before changing transmit power."
+ },
+ {
+  "text": "Stop this network before creating it."
+ },
+ {
+  "text": "Stop trying and wait for Start"
+ },
+ {
+  "text": "Stop {controller} from controlling {lights} directly? The lights keep working with zeesm and their own switches."
+ },
+ {
+  "text": "Stop {network} before removing it."
+ },
+ {
+  "text": "Stopped"
+ },
+ {
+  "text": "Stopped. The coordinator is back on channel {channel}."
+ },
+ {
+  "text": "Stopping"
+ },
+ {
+  "text": "Stopping direct control…"
+ },
+ {
+  "text": "Stopping {network} and saving its backup."
+ },
+ {
+  "text": "Store a scene"
+ },
+ {
+  "text": "Stronger text, borders and focus outlines for easier reading."
+ },
+ {
+  "text": "Style"
+ },
+ {
+  "text": "Submitting export…"
+ },
+ {
+  "text": "Subscription refused."
+ },
+ {
+  "text": "Suggested reporting"
+ },
+ {
+  "text": "Suggested steps"
+ },
+ {
+  "text": "Support"
+ },
+ {
+  "text": "Support evidence is recorded separately for each profile."
+ },
+ {
+  "text": "Support file"
+ },
+ {
+  "text": "Support in progress"
+ },
+ {
+  "text": "Supported"
+ },
+ {
+  "text": "Supported (Tuya)"
+ },
+ {
+  "text": "Supported devices"
+ },
+ {
+  "text": "Supported with brand features"
+ },
+ {
+  "text": "Switch"
+ },
+ {
+  "text": "Switch it with its own button"
+ },
+ {
+  "text": "Switch to a backup radio"
+ },
+ {
+  "text": "Switched off"
+ },
+ {
+  "text": "Switched on"
+ },
+ {
+  "text": "Switches, plugs and lights"
+ },
+ {
+  "text": "Switching a connector on or off takes effect right away; zeesm keeps running and your devices stay connected."
+ },
+ {
+  "text": "Switching off…"
+ },
+ {
+  "text": "Switching on…"
+ },
+ {
+  "text": "Switching to the backup radio"
+ },
+ {
+  "text": "Switching traffic statistics on needs permission to manage the network."
+ },
+ {
+  "text": "System libraries and other files"
+ },
+ {
+  "text": "TCP over IP"
+ },
+ {
+  "text": "TCP with TLS"
+ },
+ {
+  "text": "TLS fields reference files on the daemon host; no secret contents are entered here."
+ },
+ {
+  "text": "TLS server name"
+ },
+ {
+  "text": "Take the old device out of group {name}"
+ },
+ {
+  "text": "Take this radio from {other}"
+ },
+ {
+  "text": "Technical details"
+ },
+ {
+  "text": "Temperature"
+ },
+ {
+  "text": "Text console"
+ },
+ {
+  "text": "Text, up to {length} characters"
+ },
+ {
+  "text": "The Home Assistant setting did not move: changing it needs configuration permission."
+ },
+ {
+  "text": "The Hue lights with the serial numbers {serials} forget their network and return to factory settings."
+ },
+ {
+  "text": "The Zigbee 4.0 key table is full: all {size} keys are in use. New Zigbee 4.0 devices cannot get a key of their own."
+ },
+ {
+  "text": "The Zigbee 4.0 key table is nearly full: {used} of {size} keys are in use. New Zigbee 4.0 devices may not be able to join."
+ },
+ {
+  "text": "The Zigbee network is not ready, so the device cannot be reached right now."
+ },
+ {
+  "text": "The Zigbee2MQTT folder has no coordinator_backup.json, so its network can only be taken over from the radio Zigbee2MQTT used. Let Zigbee2MQTT write its coordinator backup, or use that radio."
+ },
+ {
+  "text": "The action ended as {status}."
+ },
+ {
+  "text": "The active and previous catalogs are protected. Older unused copies may be reclaimed when installing an update."
+ },
+ {
+  "text": "The adapter uses {chip} for another purpose, so it serves no Zigbee network."
+ },
+ {
+  "text": "The administrator signs in to this web UI with this password. If it is lost, run {command} on the gateway host to choose a new one."
+ },
+ {
+  "text": "The application that wrote this backup does not record the radio's current frame counters, so the network cannot continue safely from it."
+ },
+ {
+  "text": "The archive assigns device profiles this gateway's catalog does not have: {profiles}. Install a catalog with them first."
+ },
+ {
+  "text": "The archive holds {count} devices.",
+  "one": "The archive holds {count} device."
+ },
+ {
+  "text": "The backup could not be checked."
+ },
+ {
+  "text": "The backup does not say when it was written, so its frame counters cannot be raised safely. Take a new backup."
+ },
+ {
+  "text": "The backup is too old to continue from safely. Take a new backup."
+ },
+ {
+  "text": "The backup radio took over this network's address, so devices reconnect by themselves."
+ },
+ {
+  "text": "The backup radio uses its own address. If some devices stop reporting, pair them again."
+ },
+ {
+  "text": "The backup was written in the future by this gateway's clock. Check the clocks and take a new backup."
+ },
+ {
+  "text": "The browser has reached its unresolved command limit. Retry unchanged requests or review Operations before reloading."
+ },
+ {
+  "text": "The camera is not available. Enter the code instead."
+ },
+ {
+  "text": "The change is still being applied. Check Operations, then refresh this page."
+ },
+ {
+  "text": "The change was not applied."
+ },
+ {
+  "text": "The check did not finish."
+ },
+ {
+  "text": "The check ran out of time before this device was read."
+ },
+ {
+  "text": "The check uses what the gateway already knows and sends nothing to your devices. Offline counts start when the gateway starts."
+ },
+ {
+  "text": "The command did not complete ({status})."
+ },
+ {
+  "text": "The configuration file gives {network} a radio that cannot take its Zigbee network, so the network stays stopped and nothing is written to that radio."
+ },
+ {
+  "text": "The connection settings changed after this check."
+ },
+ {
+  "text": "The connection to the coordinator lost data {input} times and dropped {lost} times. Check its cable, power supply or network connection."
+ },
+ {
+  "text": "The connection was interrupted. Events during the interruption may be missing."
+ },
+ {
+  "text": "The coordinator at {address} is already added."
+ },
+ {
+  "text": "The coordinator firmware decides who may join and rejoin."
+ },
+ {
+  "text": "The coordinator had no room for commands {count} times. Sending one command to a group instead of many to single devices eases the load.",
+  "one": "The coordinator had no room for a command {count} time. Sending one command to a group instead of many to single devices eases the load."
+ },
+ {
+  "text": "The coordinator holds no network to use. Create the network first, or restore a backup."
+ },
+ {
+  "text": "The coordinator search failed. {error}"
+ },
+ {
+  "text": "The copy of {other} on this radio was erased first. Recover {other} on its new radio next."
+ },
+ {
+  "text": "The current channel {channel} is still among the quietest, so there is no need to move."
+ },
+ {
+  "text": "The device accepted the command."
+ },
+ {
+  "text": "The device accepted the new value."
+ },
+ {
+  "text": "The device answered its last interview, but its new description was not applied: {message}. Re-interview it to try again."
+ },
+ {
+  "text": "The device answered with an error."
+ },
+ {
+  "text": "The device answered, but it reports a different state than requested."
+ },
+ {
+  "text": "The device could not understand the request."
+ },
+ {
+  "text": "The device did not allow this request."
+ },
+ {
+  "text": "The device did not answer the interview. If it runs on batteries, press its button and try again. Details: {detail}"
+ },
+ {
+  "text": "The device did not answer. Battery devices may be asleep: wake the device and check again."
+ },
+ {
+  "text": "The device did not report its firmware version."
+ },
+ {
+  "text": "The device did not return this setting."
+ },
+ {
+  "text": "The device does not allow changing this setting."
+ },
+ {
+  "text": "The device does not have this setting."
+ },
+ {
+  "text": "The device does not support this command."
+ },
+ {
+  "text": "The device expected a different kind of value."
+ },
+ {
+  "text": "The device forgets its network and returns to factory settings. Pair it again afterwards. The coordinator leaves its channel for a few seconds."
+ },
+ {
+  "text": "The device has already accepted the image; the update can no longer be cancelled."
+ },
+ {
+  "text": "The device index could not be loaded: {message}"
+ },
+ {
+  "text": "The device is no longer in this inventory."
+ },
+ {
+  "text": "The device joined, but its interview did not finish, so it cannot be controlled yet. Re-interview it."
+ },
+ {
+  "text": "The device lost this binding. zeesm puts it back when the device answers."
+ },
+ {
+  "text": "The device may start behaving differently as soon as it receives this."
+ },
+ {
+  "text": "The device rejected one of the values."
+ },
+ {
+  "text": "The device rejected the value."
+ },
+ {
+  "text": "The device removed the reporting record when reporting was disabled."
+ },
+ {
+  "text": "The device replied with response {command}."
+ },
+ {
+  "text": "The device reported a failure."
+ },
+ {
+  "text": "The device seems to be offline. Wake it, for example by pressing a button, or requests may fail."
+ },
+ {
+  "text": "The devices it applies to are interpreted with it from now on, on every interface. Values they reported before are cleared until they report again."
+ },
+ {
+  "text": "The diagram shows {count} nodes. All observations remain available in the table.",
+  "one": "The diagram shows {count} node. All observations remain available in the table."
+ },
+ {
+  "text": "The discovery prefix must match the one set in Home Assistant's MQTT integration; changing it moves every announcement. With device removal allowed, anything that can publish to this connector's topics on the broker can remove devices, as with Zigbee2MQTT."
+ },
+ {
+  "text": "The download did not work."
+ },
+ {
+  "text": "The downloaded file is not the one that was released, and was thrown away."
+ },
+ {
+  "text": "The emulator accepts loopback TCP addresses only."
+ },
+ {
+  "text": "The file holds the device description, the recording and a draft profile. It leaves out network keys, addresses and lock codes, so you can attach it to a support request."
+ },
+ {
+  "text": "The firmware has not been checked yet."
+ },
+ {
+  "text": "The gateway did not confirm receipt. Retry unchanged values to check the same request. Review Operations before changing values or reloading."
+ },
+ {
+  "text": "The gateway exceeded its message budget."
+ },
+ {
+  "text": "The gateway interprets {name} with this profile from now on, on every interface. Values it reported before are cleared until it reports again. You can remove the profile under Supported devices → Profiles."
+ },
+ {
+  "text": "The gateway is updating the devices. This can take a few minutes; you can keep using zeesm."
+ },
+ {
+  "text": "The gateway itself holds this network, so it can move it to this radio with its keys, devices and coordinator address; devices stay paired. Nothing was changed yet."
+ },
+ {
+  "text": "The gateway keeps its newest 1,024 log lines in memory, up to 256 KiB; older lines are discarded. Values that look like secrets are hidden, and the first-start setup code is never shown here."
+ },
+ {
+  "text": "The gateway refused to follow its log."
+ },
+ {
+  "text": "The gateway repeats only the steps that did not finish; finished steps are kept."
+ },
+ {
+  "text": "The gateway stopped following its log."
+ },
+ {
+  "text": "The gateway’s device tables describe this device in part. Record it if some of its functions are missing."
+ },
+ {
+  "text": "The group {group}, made for this, is removed too."
+ },
+ {
+  "text": "The interview did not read the manufacturer and model, so the device may be unidentified or missing features. Re-interview it."
+ },
+ {
+  "text": "The interview is still pending. Check Operations for its final outcome."
+ },
+ {
+  "text": "The key was not changed ({status})."
+ },
+ {
+  "text": "The last backup was taken on another radio; review moving the network to this radio before it is restored."
+ },
+ {
+  "text": "The last backup was taken with other radio firmware; review the change before it is restored."
+ },
+ {
+  "text": "The last backup was taken with {from} ({from_firmware}). The radio attached now runs {to} ({to_firmware})."
+ },
+ {
+  "text": "The last interview set this device up again."
+ },
+ {
+  "text": "The last minute of changes, kept only while apps follow them; at most 8 MiB"
+ },
+ {
+  "text": "The last network map did not see {count} devices. They may have joined after the scan or have unreliable connections.",
+  "one": "The last network map did not see {count} device. It may have joined after the scan or have an unreliable connection."
+ },
+ {
+  "text": "The last network map scan"
+ },
+ {
+  "text": "The last recovery checkpoint belongs to another radio."
+ },
+ {
+  "text": "The last recovery checkpoint holds security settings this radio cannot take."
+ },
+ {
+  "text": "The last recovery checkpoint is out of date: the network ran after it was saved."
+ },
+ {
+  "text": "The last recovery checkpoint was taken with other radio firmware, which this radio cannot take."
+ },
+ {
+  "text": "The latest value of each property"
+ },
+ {
+  "text": "The level has not dropped measurably yet, or the readings span less than two weeks. The estimate appears once it falls."
+ },
+ {
+  "text": "The light has not reported its color yet."
+ },
+ {
+  "text": "The light was set to these values to store them, because this device does not accept scene values directly."
+ },
+ {
+  "text": "The list of releases did not pass zeesm's checks, so nothing from it is offered."
+ },
+ {
+  "text": "The listed firmware has no published checksum or size, so it cannot be verified."
+ },
+ {
+  "text": "The listed firmware is for specific hardware versions, and this device has not reported its hardware version."
+ },
+ {
+  "text": "The listed firmware is larger than the 32 MiB limit."
+ },
+ {
+  "text": "The listed firmware is offered from a server that is not allowed for this update source."
+ },
+ {
+  "text": "The listed firmware is only offered over an unencrypted connection."
+ },
+ {
+  "text": "The local network search could not run on this system."
+ },
+ {
+  "text": "The main connection for apps, scripts and this web page. It is always on because everything else depends on it."
+ },
+ {
+  "text": "The main radio answers again and no longer runs the network. You can move the network back."
+ },
+ {
+  "text": "The main radio answers again. zeesm stopped its older copy of the network; moving back replaces it."
+ },
+ {
+  "text": "The main radio has not answered since. As soon as it does, zeesm stops its copy of the network."
+ },
+ {
+  "text": "The main radio now holds a different Zigbee network, so moving back is unavailable."
+ },
+ {
+  "text": "The map scan did not finish ({status})."
+ },
+ {
+  "text": "The name this package has in the package list at the update address."
+ },
+ {
+  "text": "The network is stopped. Return to networks to start it and open pairing."
+ },
+ {
+  "text": "The network is stopped. Start it in the next step."
+ },
+ {
+  "text": "The network keeps its coordinator address {address}."
+ },
+ {
+  "text": "The network keeps its devices and settings when stopped. Its assigned coordinator is a separate physical radio."
+ },
+ {
+  "text": "The network key, frame counters and devices with their own link keys are written onto the radio and read back. Nothing was written yet."
+ },
+ {
+  "text": "The network map is old."
+ },
+ {
+  "text": "The network map was last scanned {time}."
+ },
+ {
+  "text": "The network moved onto the {driver} radio with its keys, counters and devices."
+ },
+ {
+  "text": "The network moved to the radio {radio}."
+ },
+ {
+  "text": "The network must be stopped. A checkpoint becomes stale when the radio starts transmitting again. Recovery checks the radio and checkpoint before writing; an occupied radio is only read back to resolve its existing restore."
+ },
+ {
+  "text": "The network remains stopped. Resolve the reported problem, then run recovery again to verify the saved restore."
+ },
+ {
+  "text": "The network switched to key {sequence}. {count} devices were sent the new key.",
+  "one": "The network switched to key {sequence}. {count} device was sent the new key."
+ },
+ {
+  "text": "The network was not removed ({status})."
+ },
+ {
+  "text": "The network’s tables are kept in this computer’s memory and on its disk instead of in the radio."
+ },
+ {
+  "text": "The new key was recorded but the switch was not confirmed before the deadline. The gateway finishes it by itself, also after a restart."
+ },
+ {
+  "text": "The new version could not be started on this machine."
+ },
+ {
+  "text": "The new version could not be written to this machine. Check the free space."
+ },
+ {
+  "text": "The new version does not accept this gateway's configuration."
+ },
+ {
+  "text": "The new version does not run on this machine."
+ },
+ {
+  "text": "The newest 1,024 lines; at most 256 KiB"
+ },
+ {
+  "text": "The old device could not be moved to Removed devices. Try again."
+ },
+ {
+  "text": "The old device did not answer, so it may still react to this group. Nothing else depends on it."
+ },
+ {
+  "text": "The old link could not be removed, so it is listed under Bindings as orphaned. You can remove it there later."
+ },
+ {
+  "text": "The old radio does not report its device tables, so the new radio learns routers as it hears them and devices that used the coordinator as their parent rejoin."
+ },
+ {
+  "text": "The older copy of the network on this radio was erased first."
+ },
+ {
+  "text": "The operation ended with status {status}."
+ },
+ {
+  "text": "The operation is still pending. Check Operations for its final outcome."
+ },
+ {
+  "text": "The operation is still pending. Check its status before requesting another update."
+ },
+ {
+  "text": "The operation is still unresolved. Check Operations after reconnecting to the gateway."
+ },
+ {
+  "text": "The operation remains pending. Check Operations before sending it again."
+ },
+ {
+  "text": "The other Zigbee network is erased from {coordinator}, and its devices will need to be paired again. This cannot be undone."
+ },
+ {
+  "text": "The other Zigbee network on this radio (PAN ID {pan}) was erased first."
+ },
+ {
+  "text": "The parts of the gateway data are shown to accounts with access to every network."
+ },
+ {
+  "text": "The password is incorrect."
+ },
+ {
+  "text": "The passwords do not match."
+ },
+ {
+  "text": "The profile is valid."
+ },
+ {
+  "text": "The profile view exceeds the browser data budget."
+ },
+ {
+  "text": "The profile was not installed."
+ },
+ {
+  "text": "The profile was not removed."
+ },
+ {
+  "text": "The radio answered, but zeesm could not read the Zigbee network on it."
+ },
+ {
+  "text": "The radio cannot take back their authentication token or frame counter synchronization, so these devices may need pairing again. Nothing was written yet."
+ },
+ {
+  "text": "The radio cannot take the network's coordinator address. An EmberZNet radio needs firmware with the rewritable address token."
+ },
+ {
+  "text": "The radio could not be checked."
+ },
+ {
+  "text": "The radio did not answer as Zigbee coordinator firmware. Check the driver and serial speed, or reflash it with Zigbee coordinator firmware."
+ },
+ {
+  "text": "The radio did not take the requested transmit power, so the network did not start."
+ },
+ {
+  "text": "The radio firmware of {networks} reports no threshold; its own default applies there."
+ },
+ {
+  "text": "The radio holds a different Zigbee network than the one saved for {network}, so zeesm did not start it and changed nothing on the radio."
+ },
+ {
+  "text": "The radio holds a different Zigbee network than the one saved for {network}, so zeesm does not use it and changes nothing on it."
+ },
+ {
+  "text": "The radio holds an older copy of this network from before it moved away. That copy is erased first, because its frame counters are behind the ones the network used since."
+ },
+ {
+  "text": "The radio holds another Zigbee network. Use a radio without a network, or create a network on this one to erase it first."
+ },
+ {
+  "text": "The radio holds no Zigbee network to use. Choose another way to start in step 3: create a new network, or restore a backup."
+ },
+ {
+  "text": "The radio holds no network."
+ },
+ {
+  "text": "The radio holds the Zigbee network {network}."
+ },
+ {
+  "text": "The radio holds {network} now. Starting it…"
+ },
+ {
+  "text": "The radio is connected, but loading the network's devices failed."
+ },
+ {
+  "text": "The radio moves when you save these settings."
+ },
+ {
+  "text": "The radio only sends and receives, like an antenna. The Zigbee network itself runs in zeesm on this computer. The radio needs OpenThread RCP firmware for this, which many Zigbee sticks can be flashed with."
+ },
+ {
+  "text": "The radio restarted and is resuming its network."
+ },
+ {
+  "text": "The radio returned no readings. Try the scan again."
+ },
+ {
+  "text": "The radio runs other firmware than this snapshot"
+ },
+ {
+  "text": "The radio sent more data than zeesm could check in time, so some reports may be missing."
+ },
+ {
+  "text": "The radio stopped responding, and switching to the backup radio failed."
+ },
+ {
+  "text": "The radio takes the network's coordinator address {address}, so devices keep their trust center."
+ },
+ {
+  "text": "The radio took the network's coordinator address."
+ },
+ {
+  "text": "The radio was not moved. {reason}"
+ },
+ {
+  "text": "The radio’s own firmware (for example EmberZNet or Z-Stack) runs the Zigbee network: it remembers the devices and their keys and finds the way to each one. zeesm tells the radio what to do."
+ },
+ {
+  "text": "The recording has ended."
+ },
+ {
+  "text": "The recording is full and has stopped. Download it, or start a new one with fewer steps."
+ },
+ {
+  "text": "The recovery checkpoint capture ended before it finished. Export a fresh backup before replacing the coordinator."
+ },
+ {
+  "text": "The release changed while it was being installed. Look again."
+ },
+ {
+  "text": "The removed device did not answer and may still hold this binding. zeesm no longer manages it."
+ },
+ {
+  "text": "The removed record will be listed as “{name}”."
+ },
+ {
+  "text": "The reset was sent on {count} channels."
+ },
+ {
+  "text": "The reset was sent to {ieee}. It did not answer afterwards; if it still works on its old network, bring it closer and try again."
+ },
+ {
+  "text": "The scan did not finish ({status}). Nothing was changed."
+ },
+ {
+  "text": "The scene values could not be stored on {device}. Try again, or store the scene again from Scenes."
+ },
+ {
+  "text": "The schedule was not removed."
+ },
+ {
+  "text": "The schedule was not saved."
+ },
+ {
+  "text": "The service will restart; reconnect at the configured address if access changes."
+ },
+ {
+  "text": "The setting was not saved."
+ },
+ {
+  "text": "The settings are still being saved. Check the coordinator again shortly."
+ },
+ {
+  "text": "The settings were not saved ({status})."
+ },
+ {
+  "text": "The settings were not saved."
+ },
+ {
+  "text": "The setup code is invalid or has expired."
+ },
+ {
+  "text": "The signal shown is for the last step to the gateway. A device that reaches the gateway through another device shows the strength of that final link."
+ },
+ {
+  "text": "The snapshot was taken with {from}. The radio now runs {to}."
+ },
+ {
+  "text": "The source coordinator is permanently retired and will not transmit again"
+ },
+ {
+  "text": "The source offers no languages."
+ },
+ {
+  "text": "The unfinished operation of this network could not be read: {error}"
+ },
+ {
+  "text": "The update source could not be reached."
+ },
+ {
+  "text": "The update source lists no firmware for this device."
+ },
+ {
+  "text": "The update source sent a list that could not be read."
+ },
+ {
+  "text": "The update source sent a list that is too large."
+ },
+ {
+  "text": "The update source’s firmware for this device type is not offered because devices failed after installing it."
+ },
+ {
+  "text": "The update starts in this window and must finish before it ends. The device restarts with the new firmware, so choose a time when it is not needed."
+ },
+ {
+  "text": "The usual zeesm look."
+ },
+ {
+  "text": "The window must end after it starts."
+ },
+ {
+  "text": "Then"
+ },
+ {
+  "text": "There are two ways to run a Zigbee network with zeesm. Most people use the usual way and never need this page."
+ },
+ {
+  "text": "There is no Zigbee network yet."
+ },
+ {
+  "text": "Thermostat"
+ },
+ {
+  "text": "These Zigbee 4.0 devices were not restored completely and may need pairing again:"
+ },
+ {
+  "text": "These apply to every network that runs on ZigbeeHostStack ({networks}), when it starts. Each radio’s connection, channel and transmit power are set in Networks."
+ },
+ {
+  "text": "These apply to every network that runs on ZigbeeHostStack, when it starts. Each radio’s connection, channel and transmit power are set in Networks."
+ },
+ {
+  "text": "These changes do not require a restart."
+ },
+ {
+  "text": "These changes require a controlled restart."
+ },
+ {
+  "text": "These devices also need features their brand defines; zeesm implements most of them."
+ },
+ {
+  "text": "These devices joined, but zeesm could not read what they are, so they cannot be controlled yet. Wake a battery device, for example by pressing its button, and choose Re-interview."
+ },
+ {
+  "text": "These devices left their network. zeesm keeps their name, groups and settings, so a device that joins again is back as it was, without pairing it as new."
+ },
+ {
+  "text": "These lights are already together in the group {group}; zeesm connects {controller} to it."
+ },
+ {
+  "text": "These lights share no color temperature range. Set it on each light instead."
+ },
+ {
+  "text": "These records prevent automatic rediscovery. Restore a record to keep its identity and settings, then re-interview the device before controlling it."
+ },
+ {
+  "text": "These settings belong to this network. The radio and its connection are set by a gateway administrator."
+ },
+ {
+  "text": "These settings have their own pages. Advanced (TOML) still shows every setting."
+ },
+ {
+  "text": "These stay on {network} without the old device:"
+ },
+ {
+  "text": "These values use the device rules from when the command was accepted. The catalog changed while it was running."
+ },
+ {
+  "text": "This QR code is not a pairing code."
+ },
+ {
+  "text": "This backup belongs to another network, so it cannot be restored into {network}."
+ },
+ {
+  "text": "This backup belongs to another network. zeesm can give {network} the backup's network identity on the same radio, then check the backup again."
+ },
+ {
+  "text": "This build of zeesm does not include MCP."
+ },
+ {
+  "text": "This build of zeesm does not include MQTT."
+ },
+ {
+  "text": "This build of zeesm does not include the ZHA connector."
+ },
+ {
+  "text": "This check has not yet been tested with real {driver} hardware."
+ },
+ {
+  "text": "This command takes no values."
+ },
+ {
+  "text": "This coordinator cannot report its network key, so the key was confirmed only by the radio accepting it. All other network settings were read back."
+ },
+ {
+  "text": "This coordinator does not report signal strength."
+ },
+ {
+  "text": "This coordinator holds another Zigbee network"
+ },
+ {
+  "text": "This copy of zeesm was not installed from a release, so it does not update itself. Install the new version the way this one was installed."
+ },
+ {
+  "text": "This covers only the devices you can access. Advice from the network map needs access to the whole network."
+ },
+ {
+  "text": "This covers only the devices you can access. Network-wide figures need access to the whole network."
+ },
+ {
+  "text": "This deletes {network} from zeesm: its devices, groups, bindings, scenes, settings, history and saved coordinator snapshots. This cannot be undone."
+ },
+ {
+  "text": "This device can no longer control lights directly."
+ },
+ {
+  "text": "This device cannot control lights directly."
+ },
+ {
+  "text": "This device does not support wireless firmware updates."
+ },
+ {
+  "text": "This device follows the gateway setting."
+ },
+ {
+  "text": "This device has its own settings."
+ },
+ {
+  "text": "This device has no extra standard settings to offer here. Its features use the controls on Overview."
+ },
+ {
+  "text": "This device is in more than 64 groups, links and scenes. Remove some of them first."
+ },
+ {
+  "text": "This device is interpreted by profile {profile}. Record it if some of its functions are missing."
+ },
+ {
+  "text": "This device is not in any groups, links or scenes."
+ },
+ {
+  "text": "This device is supported already. Device support is for devices that are not supported yet."
+ },
+ {
+  "text": "This device left the network on {date}. zeesm keeps its name, groups and settings in case it joins again."
+ },
+ {
+  "text": "This device sends its commands only to zeesm, even when it is bound to a light, so it cannot control lights directly."
+ },
+ {
+  "text": "This device uses a local profile installed on this gateway ({profile})."
+ },
+ {
+  "text": "This device will be renamed “{name}” and moved to Removed devices."
+ },
+ {
+  "text": "This downloads {size}. zeesm then restarts: your devices cannot be controlled through it for about a minute, and you may have to sign in again."
+ },
+ {
+  "text": "This gateway takes over the network from the backup. Never start Zigbee2MQTT or ZHA with this network again: two coordinators running one network make devices drop off."
+ },
+ {
+  "text": "This gateway's device catalog differs from the archive's; devices are interpreted with the installed catalog."
+ },
+ {
+  "text": "This gateway's device catalog is the one the archive was made with."
+ },
+ {
+  "text": "This group already has 32 devices. Take one out, then try again."
+ },
+ {
+  "text": "This invalidates its current token and browser sessions and cancels commands that have not been transmitted. Commands already sent may finish."
+ },
+ {
+  "text": "This is the radio of {name}."
+ },
+ {
+  "text": "This model is not in the device index. Standard Zigbee features still work."
+ },
+ {
+  "text": "This network"
+ },
+ {
+  "text": "This network dropped {count} verbose lines at its limit of 200 lines per second since the gateway started.",
+  "one": "This network dropped {count} verbose line at its limit of 200 lines per second since the gateway started."
+ },
+ {
+  "text": "This network has no free group number left."
+ },
+ {
+  "text": "This network has no mains-powered device to pair through yet. Open pairing on the whole network instead."
+ },
+ {
+  "text": "This network has not been created yet. Create it on its coordinator, or restore a backup. Start only takes over a network the coordinator already holds."
+ },
+ {
+  "text": "This network is not in the saved configuration."
+ },
+ {
+  "text": "This network uses the coordinator address {coordinator}. The radio attached now is {radio}."
+ },
+ {
+  "text": "This network uses the example network key from Zigbee2MQTT's documentation, which anyone can look up. Change the network key when the radio allows it, or pair the devices into a new network."
+ },
+ {
+  "text": "This page collected {count} minutes while it was open, reading the counters every 30 seconds. The gateway keeps no history: the chart starts again when the page reloads.",
+  "one": "This page collected {count} minute while it was open, reading the counters every 30 seconds. The gateway keeps no history: the chart starts again when the page reloads."
+ },
+ {
+  "text": "This page reads the counters every 30 seconds while it is open and shows the last hour here. The gateway keeps no history: the chart starts again when the page reloads."
+ },
+ {
+  "text": "This page. It cannot be switched off from here, so you cannot lock yourself out."
+ },
+ {
+  "text": "This profile does not apply to this device. Check its manufacturer and model."
+ },
+ {
+  "text": "This radio"
+ },
+ {
+  "text": "This radio already runs this network. It is only read, nothing is written to it."
+ },
+ {
+  "text": "This radio can measure channels only while a network is running on it. Channels 15, 20 and 25 are good defaults."
+ },
+ {
+  "text": "This radio does not match the network's saved coordinator. If you replaced the radio, the gateway can move the network to it and keep its devices paired."
+ },
+ {
+  "text": "This radio driver cannot create networks."
+ },
+ {
+  "text": "This radio driver cannot erase the network the radio holds."
+ },
+ {
+  "text": "This radio driver cannot restore a backup."
+ },
+ {
+  "text": "This radio has no network. Restore the last backup, or start a fresh network here."
+ },
+ {
+  "text": "This radio has no network. The backup is written onto it."
+ },
+ {
+  "text": "This radio holds an older copy of this network, from before the network moved to another radio, so zeesm does not start it. Move the network here from its last backup, which replaces the older copy."
+ },
+ {
+  "text": "This radio holds another Zigbee network"
+ },
+ {
+  "text": "This radio holds {other}"
+ },
+ {
+  "text": "This radio is used by {network}"
+ },
+ {
+  "text": "This radio runs OpenThread RCP firmware, which ZigbeeHostStack runs the Zigbee network on."
+ },
+ {
+  "text": "This radio runs Thread (OpenThread) firmware, not Zigbee coordinator firmware. Reflash it with Zigbee coordinator firmware for {driver} to use it here."
+ },
+ {
+  "text": "This radio runs Zigbee coordinator firmware for {detected}, not {driver}. Edit the coordinator and choose the {detected} driver."
+ },
+ {
+  "text": "This radio runs Zigbee coordinator firmware for {driver}."
+ },
+ {
+  "text": "This radio runs {driver} firmware that zeesm cannot use. Update it to current Zigbee coordinator firmware."
+ },
+ {
+  "text": "This radio type takes a snapshot only from the firmware it was taken with. Install {from} on the radio again, then recover."
+ },
+ {
+  "text": "This radio's driver cannot measure channel noise. Channels 15, 20 and 25 are good defaults."
+ },
+ {
+  "text": "This radio's driver or firmware cannot send Touchlink frames. Touchlink works with Silicon Labs (EmberZNet), Texas Instruments (Z-Stack), ESP32 (espzb) and ZigbeeHostStack coordinators."
+ },
+ {
+  "text": "This radio's firmware cannot take a backup. Z-Stack radios need Z-Stack 3.x.0, deCONZ radios firmware that reports its frame counter, and ESPZB radios firmware with backup and restore."
+ },
+ {
+  "text": "This release has no file for this machine, so it cannot be installed here."
+ },
+ {
+  "text": "This remote or switch can control lights by itself, so they keep working even if zeesm or Wi-Fi is down."
+ },
+ {
+  "text": "This setting is required."
+ },
+ {
+  "text": "This step is still pending. Check Operations for its outcome, then retry."
+ },
+ {
+  "text": "This stored profile no longer validates and matches no device: {error}"
+ },
+ {
+  "text": "This value is too long."
+ },
+ {
+  "text": "This view exceeds the browser inventory limit. Narrow the API query."
+ },
+ {
+  "text": "This view exceeds the browser snapshot budget."
+ },
+ {
+  "text": "This zeesm build does not include ZigbeeHostStack."
+ },
+ {
+  "text": "Thorough, about {seconds} s"
+ },
+ {
+  "text": "Thread stacks, spare heap space and program data"
+ },
+ {
+  "text": "Tiles"
+ },
+ {
+  "text": "Times the radio reported full receive buffers since the network started. It recovers on its own."
+ },
+ {
+  "text": "Tip"
+ },
+ {
+  "text": "To move this network, use Change channel on its card in the network list. Sleeping devices may need to rejoin after a move."
+ },
+ {
+  "text": "To turn it off, set enabled = false under [ui] in the configuration file. Afterwards, manage zeesm through the API or command line."
+ },
+ {
+  "text": "To turn on AI assistants, fill in the public address, the identity provider addresses and at least one user, then save."
+ },
+ {
+  "text": "Too many attempts. Wait a minute and try again."
+ },
+ {
+  "text": "Tools"
+ },
+ {
+  "text": "Total with shared code"
+ },
+ {
+  "text": "Touchlink"
+ },
+ {
+  "text": "Touchlink devices found"
+ },
+ {
+  "text": "Touchlink did not finish ({status})."
+ },
+ {
+  "text": "Touchlink finds lights and plugs nearby that are not part of this network, even when they belong to another one. While it runs, the coordinator leaves channel {channel} for about ten seconds; devices on this network may miss messages during that time."
+ },
+ {
+  "text": "Touchlink is not available right now."
+ },
+ {
+  "text": "Trace"
+ },
+ {
+  "text": "Track device availability"
+ },
+ {
+  "text": "Traffic"
+ },
+ {
+  "text": "Traffic statistics"
+ },
+ {
+  "text": "Traffic statistics are off for {network}. When on, the gateway counts the messages each device sends and the commands to devices that fail, so this page can point out chatty devices, repeated reports and delivery problems."
+ },
+ {
+  "text": "Transition (milliseconds)"
+ },
+ {
+  "text": "Transmit power"
+ },
+ {
+  "text": "Transmit-power management is unavailable for this driver."
+ },
+ {
+  "text": "Transport acknowledged"
+ },
+ {
+  "text": "Tries per setup step"
+ },
+ {
+  "text": "Trigger the sensor: open the contact, move in front of it or change what it measures"
+ },
+ {
+  "text": "Trust center"
+ },
+ {
+  "text": "Trust center link key"
+ },
+ {
+  "text": "Try again"
+ },
+ {
+  "text": "Try the replacement again?"
+ },
+ {
+  "text": "Turn group off"
+ },
+ {
+  "text": "Turn group on"
+ },
+ {
+  "text": "Turn off"
+ },
+ {
+  "text": "Turn off password sign-in"
+ },
+ {
+  "text": "Turn on"
+ },
+ {
+  "text": "Turn on open access"
+ },
+ {
+  "text": "Turn on password sign-in"
+ },
+ {
+  "text": "Turn {device} off"
+ },
+ {
+  "text": "Turn {device} on"
+ },
+ {
+  "text": "Turn {name} off"
+ },
+ {
+  "text": "Turn {name} on"
+ },
+ {
+  "text": "Turned off"
+ },
+ {
+  "text": "Turned off: radios cannot use ZigbeeHostStack, and it uses no memory or processing."
+ },
+ {
+  "text": "Turned on"
+ },
+ {
+  "text": "Turquoise"
+ },
+ {
+  "text": "Tuya datapoints"
+ },
+ {
+  "text": "Tuya devices that report through Tuya datapoints, which zeesm translates from its own table."
+ },
+ {
+  "text": "Type"
+ },
+ {
+  "text": "USB search is not available on this system."
+ },
+ {
+  "text": "USB serial device"
+ },
+ {
+  "text": "Unassigned"
+ },
+ {
+  "text": "Unauthenticated child"
+ },
+ {
+  "text": "Unavailable"
+ },
+ {
+  "text": "Unavailable radio"
+ },
+ {
+  "text": "Unavailable until attached"
+ },
+ {
+  "text": "Unchanged"
+ },
+ {
+  "text": "Unchanged reports"
+ },
+ {
+  "text": "Unfinished restore"
+ },
+ {
+  "text": "Unknown"
+ },
+ {
+  "text": "Unknown radio"
+ },
+ {
+  "text": "Unknown result."
+ },
+ {
+  "text": "Unknown role"
+ },
+ {
+  "text": "Unknown. Re-interview the device to read it."
+ },
+ {
+  "text": "Unnamed image"
+ },
+ {
+  "text": "Unpacking version {version}…"
+ },
+ {
+  "text": "Until"
+ },
+ {
+  "text": "Up to 32 lights can be controlled together."
+ },
+ {
+  "text": "Up to date (version {version})"
+ },
+ {
+  "text": "Up to {peak} a minute in the last hour"
+ },
+ {
+  "text": "Update"
+ },
+ {
+  "text": "Update address"
+ },
+ {
+  "text": "Update available ({size}). Installed version: {version}."
+ },
+ {
+  "text": "Update available: {from} → {to} ({size})"
+ },
+ {
+  "text": "Update cancelled. The device keeps its current firmware."
+ },
+ {
+  "text": "Update firmware"
+ },
+ {
+  "text": "Update in progress…"
+ },
+ {
+  "text": "Update last offered: {time}."
+ },
+ {
+  "text": "Update scheduled from {start} until {end}."
+ },
+ {
+  "text": "Update zeesm to version {version}?"
+ },
+ {
+  "text": "Update {status}"
+ },
+ {
+  "text": "Updated"
+ },
+ {
+  "text": "Updates"
+ },
+ {
+  "text": "Updating the group on its devices…"
+ },
+ {
+  "text": "Uploading archive…"
+ },
+ {
+  "text": "Uptime"
+ },
+ {
+  "text": "Use Home Assistant ZHA"
+ },
+ {
+  "text": "Use MCP"
+ },
+ {
+  "text": "Use MQTT"
+ },
+ {
+  "text": "Use a locally built catalog file instead of the built-in one. Leave empty for normal use."
+ },
+ {
+  "text": "Use a radio from another network?"
+ },
+ {
+  "text": "Use age X25519 public recipients. Leave blank to use the gateway's configured recipients. Never paste a private key here."
+ },
+ {
+  "text": "Use default ({value})"
+ },
+ {
+  "text": "Use its own timeout"
+ },
+ {
+  "text": "Use the API credential provisioned on your zeesm host. It is exchanged for a private browser session and is never saved in browser storage."
+ },
+ {
+  "text": "Use the backup's network"
+ },
+ {
+  "text": "Use the network already on this radio"
+ },
+ {
+  "text": "Use this coordinator"
+ },
+ {
+  "text": "Use this radio for {target}"
+ },
+ {
+  "text": "Use valid resource UUIDs, separated by spaces or commas."
+ },
+ {
+  "text": "Use {min} to {max} characters."
+ },
+ {
+  "text": "Use {name}"
+ },
+ {
+  "text": "Use ↑/↓, Home/End or Page Up/Down on a device name. Open a device for all controls."
+ },
+ {
+  "text": "Used by {network}"
+ },
+ {
+  "text": "Used by {radios}."
+ },
+ {
+  "text": "User ID from the identity provider"
+ },
+ {
+  "text": "User name (optional)"
+ },
+ {
+  "text": "User settings"
+ },
+ {
+  "text": "Uses the coordinator backup file of that application. Devices stay paired."
+ },
+ {
+  "text": "Usual way: the network lives in the radio"
+ },
+ {
+  "text": "Validate settings"
+ },
+ {
+  "text": "Value"
+ },
+ {
+  "text": "Valve"
+ },
+ {
+  "text": "Verbose logging until"
+ },
+ {
+  "text": "Verified"
+ },
+ {
+  "text": "Verify binding"
+ },
+ {
+  "text": "Verify membership"
+ },
+ {
+  "text": "Verify scene"
+ },
+ {
+  "text": "Version"
+ },
+ {
+  "text": "Version offered"
+ },
+ {
+  "text": "Version {version}"
+ },
+ {
+  "text": "Version {version} is available"
+ },
+ {
+  "text": "Version {version} is installed."
+ },
+ {
+  "text": "Version {version} was installed {when}."
+ },
+ {
+  "text": "Version {version} was not installed ({when}). Nothing changed."
+ },
+ {
+  "text": "Version {version} · {size} KiB"
+ },
+ {
+  "text": "Versions to offer"
+ },
+ {
+  "text": "Vibration"
+ },
+ {
+  "text": "View and control devices"
+ },
+ {
+  "text": "View devices"
+ },
+ {
+  "text": "View network map"
+ },
+ {
+  "text": "View source"
+ },
+ {
+  "text": "Views in {section}"
+ },
+ {
+  "text": "Views of {device}"
+ },
+ {
+  "text": "Wait for a regular report (about a minute)"
+ },
+ {
+  "text": "Wait until the network finishes starting or stopping, then scan."
+ },
+ {
+  "text": "Wait until the network is running, then try again."
+ },
+ {
+  "text": "Waiting"
+ },
+ {
+  "text": "Waiting for a report"
+ },
+ {
+  "text": "Waiting for activity…"
+ },
+ {
+  "text": "Waiting for device confirmation…"
+ },
+ {
+  "text": "Waiting for the current operation on {network} to finish."
+ },
+ {
+  "text": "Waiting for the device to confirm."
+ },
+ {
+  "text": "Waiting for the device to request the image"
+ },
+ {
+  "text": "Waiting for the device to restart with the new version"
+ },
+ {
+  "text": "Waiting for the outcome…"
+ },
+ {
+  "text": "Waiting for the radio"
+ },
+ {
+  "text": "Warm"
+ },
+ {
+  "text": "Warm white"
+ },
+ {
+  "text": "Warmth"
+ },
+ {
+  "text": "Warmth for {name}"
+ },
+ {
+  "text": "Warning"
+ },
+ {
+  "text": "Warnings and errors"
+ },
+ {
+  "text": "Water leak"
+ },
+ {
+  "text": "Ways to connect to zeesm"
+ },
+ {
+  "text": "Weak"
+ },
+ {
+  "text": "Web address of the package list that names the catalog updates. It ends with .json."
+ },
+ {
+  "text": "Web addresses of the public firmware lists that Check for updates looks in, one per line. Leave empty to turn update checks off."
+ },
+ {
+  "text": "Web interface"
+ },
+ {
+  "text": "What is new"
+ },
+ {
+  "text": "What to export"
+ },
+ {
+  "text": "What to show"
+ },
+ {
+  "text": "What zeesm needs to run; it changes little with the number of devices"
+ },
+ {
+  "text": "When the coordinator stops responding"
+ },
+ {
+  "text": "When the radio already runs your Zigbee network. Devices appear as they are heard."
+ },
+ {
+  "text": "When you create {target} on this radio, the network stored on the radio is erased. You are asked again before anything is erased."
+ },
+ {
+  "text": "When you save, {network} gives up this radio and stays stopped until it has a radio again."
+ },
+ {
+  "text": "When zeesm is stopped, the coordinator stops too. Routers keep passing messages among themselves."
+ },
+ {
+  "text": "When zeesm switches to the backup radio, that radio takes this network's address. On older Silicon Labs firmware the address can be written only once, so it then stays on the backup radio permanently."
+ },
+ {
+  "text": "Where zeesm gets updates to its device support catalog."
+ },
+ {
+  "text": "Whether radios may use ZigbeeHostStack, and its joining and radio settings."
+ },
+ {
+  "text": "Whether this page receives live updates from the zeesm service. Updates pause while the tab is hidden."
+ },
+ {
+  "text": "Which lights should {controller} control?"
+ },
+ {
+  "text": "While zeesm is open, it can tell you what your devices do. Notifications stay in this page and are not kept after it closes."
+ },
+ {
+  "text": "White"
+ },
+ {
+  "text": "Whole network: the coordinator and every router"
+ },
+ {
+  "text": "Whole number from {minimum} to {maximum}"
+ },
+ {
+  "text": "Wi-Fi {channel}"
+ },
+ {
+  "text": "Wire type"
+ },
+ {
+  "text": "With none chosen, every network notifies."
+ },
+ {
+  "text": "Without this, each device gets the key protected by its own link key, which is safer and takes longer on a large network."
+ },
+ {
+  "text": "Working…"
+ },
+ {
+  "text": "Works even if zeesm or Wi-Fi is down."
+ },
+ {
+  "text": "Works with most Zigbee coordinators. Nothing to change here."
+ },
+ {
+  "text": "Works without zeesm: controls {lights} directly"
+ },
+ {
+  "text": "Written by"
+ },
+ {
+  "text": "X coordinate"
+ },
+ {
+  "text": "XBee API framing"
+ },
+ {
+  "text": "XY color"
+ },
+ {
+  "text": "XY {color_x}, {color_y}"
+ },
+ {
+  "text": "Y coordinate"
+ },
+ {
+  "text": "Yellow"
+ },
+ {
+  "text": "Yes"
+ },
+ {
+  "text": "Yes or no"
+ },
+ {
+  "text": "Yes, stop controlling directly"
+ },
+ {
+  "text": "You can restore an exported backup file instead."
+ },
+ {
+  "text": "Your Zigbee network. Your control."
+ },
+ {
+  "text": "Your choice"
+ },
+ {
+  "text": "Your coordinator"
+ },
+ {
+  "text": "Your devices, their descriptions and settings"
+ },
+ {
+  "text": "Your own step"
+ },
+ {
+  "text": "Your session expired or its credential changed. Connect again to continue."
+ },
+ {
+  "text": "Your settings are not loaded, so this change applies to this page only."
+ },
+ {
+  "text": "Your settings could not be loaded: {reason}"
+ },
+ {
+  "text": "Your settings could not be saved: {reason}"
+ },
+ {
+  "text": "ZHA devices in this network"
+ },
+ {
+  "text": "ZHA remote gateway"
+ },
+ {
+  "text": "Zigbee 3.0"
+ },
+ {
+  "text": "Zigbee 3.0 (Zigbee PRO 2015)"
+ },
+ {
+  "text": "Zigbee 3.0 (Zigbee PRO 2017)"
+ },
+ {
+  "text": "Zigbee 3.0, Zigbee 4.0"
+ },
+ {
+  "text": "Zigbee 4.0 (Zigbee PRO 2023)"
+ },
+ {
+  "text": "Zigbee 4.0 key table"
+ },
+ {
+  "text": "Zigbee 4.0 key table: {used} of {size} in use."
+ },
+ {
+  "text": "Zigbee PRO revision {revision}"
+ },
+ {
+  "text": "Zigbee PRO, before Zigbee 3.0"
+ },
+ {
+  "text": "Zigbee channel"
+ },
+ {
+  "text": "Zigbee group ID"
+ },
+ {
+  "text": "Zigbee group ID (optional)"
+ },
+ {
+  "text": "Zigbee model: {models}"
+ },
+ {
+  "text": "Zigbee network"
+ },
+ {
+  "text": "Zigbee network {network} is running on this radio with ZigbeeHostStack."
+ },
+ {
+  "text": "Zigbee network {network} is running on this radio, so its coordinator firmware works with {driver}."
+ },
+ {
+  "text": "Zigbee network {network} is starting on this radio. Check again once it is running or stopped."
+ },
+ {
+  "text": "Zigbee network: {name}"
+ },
+ {
+  "text": "Zigbee networks"
+ },
+ {
+  "text": "Zigbee networks and coordinators"
+ },
+ {
+  "text": "Zigbee networks, coordinators and their radios."
+ },
+ {
+  "text": "Zigbee system manager"
+ },
+ {
+  "text": "Zigbee version"
+ },
+ {
+  "text": "Zigbee2MQTT archives are at most 32 MiB."
+ },
+ {
+  "text": "Zigbee2MQTT data folder on this gateway"
+ },
+ {
+  "text": "Zigbee2MQTT or ZHA no longer runs this network, and will not run it again"
+ },
+ {
+  "text": "Zigbee2MQTT published under the MQTT topic {topic}. MQTT clients keep working when this network uses it as its MQTT topic prefix (Configuration → Connectors)."
+ },
+ {
+  "text": "Zigbee2MQTT style"
+ },
+ {
+  "text": "ZigbeeHostStack"
+ },
+ {
+  "text": "ZigbeeHostStack is off. Saving this coordinator turns it on; it runs only for radios that use it."
+ },
+ {
+  "text": "ZigbeeHostStack settings"
+ },
+ {
+  "text": "ZigbeeHostStack: the network lives in zeesm"
+ },
+ {
+  "text": "a rough time until the battery reaches 10%, from the trend of its own daily readings since the battery was last changed. A slow device at 20% may last a year, a fast one only weeks."
+ },
+ {
+  "text": "age1… (one public recipient per line)"
+ },
+ {
+  "text": "already assigned"
+ },
+ {
+  "text": "an estimate needs at least 7 daily readings over two weeks, and the level must have dropped. A new battery that stays at 100% has no estimate yet; this is normal."
+ },
+ {
+  "text": "and {count} more",
+  "one": "and {count} more"
+ },
+ {
+  "text": "attribute {attribute} of cluster {cluster}"
+ },
+ {
+  "text": "available"
+ },
+ {
+  "text": "backup radio"
+ },
+ {
+  "text": "battery level"
+ },
+ {
+  "text": "became {event}"
+ },
+ {
+  "text": "binding from {source} to {destination}"
+ },
+ {
+  "text": "can be assigned (a catalog profile matches it)"
+ },
+ {
+  "text": "cancelled"
+ },
+ {
+  "text": "color"
+ },
+ {
+  "text": "confirmed"
+ },
+ {
+  "text": "could not be read"
+ },
+ {
+  "text": "current"
+ },
+ {
+  "text": "datapoint {dp}"
+ },
+ {
+  "text": "days"
+ },
+ {
+  "text": "degraded"
+ },
+ {
+  "text": "did not finish"
+ },
+ {
+  "text": "dimming"
+ },
+ {
+  "text": "disconnected"
+ },
+ {
+  "text": "exceptional"
+ },
+ {
+  "text": "expired"
+ },
+ {
+  "text": "failed"
+ },
+ {
+  "text": "fair"
+ },
+ {
+  "text": "good"
+ },
+ {
+  "text": "group {name}"
+ },
+ {
+  "text": "hours"
+ },
+ {
+  "text": "installed"
+ },
+ {
+  "text": "installed {time} by {principal}"
+ },
+ {
+  "text": "larger than the 32 MiB limit"
+ },
+ {
+  "text": "left on a removed device"
+ },
+ {
+  "text": "living-room-display"
+ },
+ {
+  "text": "local"
+ },
+ {
+  "text": "lost on the device"
+ },
+ {
+  "text": "measured value"
+ },
+ {
+  "text": "minutes"
+ },
+ {
+  "text": "not a Zigbee OTA image"
+ },
+ {
+  "text": "not transmitted"
+ },
+ {
+  "text": "not understood yet"
+ },
+ {
+  "text": "now"
+ },
+ {
+  "text": "of {count} devices online",
+  "one": "of {count} device online"
+ },
+ {
+  "text": "of {count} networks running",
+  "one": "of {count} network running"
+ },
+ {
+  "text": "offline"
+ },
+ {
+  "text": "on and off"
+ },
+ {
+  "text": "online"
+ },
+ {
+  "text": "orphaned"
+ },
+ {
+  "text": "partial"
+ },
+ {
+  "text": "pending"
+ },
+ {
+  "text": "power"
+ },
+ {
+  "text": "put back"
+ },
+ {
+  "text": "putting back"
+ },
+ {
+  "text": "queued"
+ },
+ {
+  "text": "ready"
+ },
+ {
+  "text": "recovering"
+ },
+ {
+  "text": "removed"
+ },
+ {
+  "text": "removing"
+ },
+ {
+  "text": "requested only"
+ },
+ {
+  "text": "running"
+ },
+ {
+  "text": "running on channel {channel}"
+ },
+ {
+  "text": "scene {name}"
+ },
+ {
+  "text": "seconds"
+ },
+ {
+  "text": "since {time}, because the main radio stopped responding."
+ },
+ {
+  "text": "stale"
+ },
+ {
+  "text": "starting"
+ },
+ {
+  "text": "stopped"
+ },
+ {
+  "text": "succeeded"
+ },
+ {
+  "text": "switched off above"
+ },
+ {
+  "text": "the battery is at 10% or less, or at 20% or less with no trend yet to estimate from."
+ },
+ {
+  "text": "the coordinator"
+ },
+ {
+  "text": "the device has not reported its battery level since it joined."
+ },
+ {
+  "text": "the other device"
+ },
+ {
+  "text": "the same image as another file"
+ },
+ {
+  "text": "this network"
+ },
+ {
+  "text": "through the group {group}"
+ },
+ {
+  "text": "unavailable"
+ },
+ {
+  "text": "unconfirmed"
+ },
+ {
+  "text": "understood as {properties}"
+ },
+ {
+  "text": "unknown"
+ },
+ {
+  "text": "unknown reason"
+ },
+ {
+  "text": "unverified"
+ },
+ {
+  "text": "used automatically"
+ },
+ {
+  "text": "used by {network}"
+ },
+ {
+  "text": "voltage"
+ },
+ {
+  "text": "weak"
+ },
+ {
+  "text": "withheld"
+ },
+ {
+  "text": "zeesm cannot reach the radio."
+ },
+ {
+  "text": "zeesm checks them by itself when the device joins again or a check finds something missing, and puts back what the device lost."
+ },
+ {
+  "text": "zeesm connects {controller} straight to the light."
+ },
+ {
+  "text": "zeesm could not compare the radio with the network it saved, because reading its own records failed."
+ },
+ {
+  "text": "zeesm could not look for a new version. Check the gateway's internet connection."
+ },
+ {
+  "text": "zeesm does not look for new versions by itself. Nothing is downloaded or installed until you say so."
+ },
+ {
+  "text": "zeesm erases the Zigbee network the radio holds now (PAN ID {pan}, extended PAN ID {extended}) and writes the last backup of {network} onto the radio, then starts {network}. No backup of the erased network is kept, and its devices lose their coordinator. The devices of {network} stay paired."
+ },
+ {
+  "text": "zeesm erases the Zigbee network the radio holds now (PAN ID {pan}, extended PAN ID {extended}) and writes the last backup of {network} onto the radio. No backup of the erased network is kept, and its devices lose their coordinator. The devices of {network} stay paired, and the network stays stopped until you start it."
+ },
+ {
+  "text": "zeesm erases the older copy of this network on the radio and writes its last recovery checkpoint there. Devices stay paired, and the network stays stopped until you start it."
+ },
+ {
+  "text": "zeesm has not answered since the update. Check it on the machine it runs on."
+ },
+ {
+  "text": "zeesm is up to date."
+ },
+ {
+  "text": "zeesm keeps the first battery reading each device sends per day and never asks devices for one. A rise of 20 points or more counts as a new battery and starts the history again."
+ },
+ {
+  "text": "zeesm looks for a new version of itself once a day and when this page is opened. Nothing is downloaded or installed until you say so."
+ },
+ {
+  "text": "zeesm program code"
+ },
+ {
+  "text": "zeesm puts these lights in a new group, {group}, and connects {controller} to it."
+ },
+ {
+  "text": "zeesm reads the radio back and finishes the restore it started, from the same backup. Devices stay paired, and the network stays stopped until you start it."
+ },
+ {
+  "text": "zeesm reads these devices through standard Zigbee clusters only, as any Zigbee gateway would."
+ },
+ {
+  "text": "zeesm reconnects by itself."
+ },
+ {
+  "text": "zeesm runs in a container. It finds network coordinators only when the container uses the host network, and USB coordinators only when they are passed to the container."
+ },
+ {
+  "text": "zeesm runs the whole network, so it improves with zeesm updates, not radio firmware updates."
+ },
+ {
+  "text": "zeesm sends individual commands and must be online. Select one color mode per light. Brightness and color preserve its on/off setting."
+ },
+ {
+  "text": "zeesm stops the network briefly, saves its current state, replaces the older copy on the main radio with it, starts the network there and erases the backup radio so it is ready again. This cannot be undone."
+ },
+ {
+  "text": "zeesm tries again by itself."
+ },
+ {
+  "text": "zeesm was started with updates turned off, so it does not look for new versions."
+ },
+ {
+  "text": "zeesm writes the last recovery checkpoint of this network onto the radio. Devices stay paired, and the network stays stopped until you start it."
+ },
+ {
+  "text": "zeesm’s own data about your networks and devices, part of memory in use. It grows with devices and activity; recent changes, log lines and the database cache have fixed limits."
+ },
+ {
+  "text": "{attention}, {tips}"
+ },
+ {
+  "text": "{average}% average"
+ },
+ {
+  "text": "{battery} battery devices rely on {count} plugged-in devices that pass signals on. Another smart plug or bulb would make the network sturdier.",
+  "one": "{battery} battery devices rely on {count} plugged-in device that passes signals on. Another smart plug or bulb would make the network sturdier."
+ },
+ {
+  "text": "{capability} controls for {name}"
+ },
+ {
+  "text": "{channel} (current)"
+ },
+ {
+  "text": "{chip} runs OpenThread RCP firmware, so ZigbeeHostStack runs the Zigbee network on it."
+ },
+ {
+  "text": "{chip} runs OpenThread RCP firmware, which this build cannot run a Zigbee network on. Flash Zigbee coordinator firmware onto it."
+ },
+ {
+  "text": "{chip} runs OpenThread RCP firmware. Choose ZigbeeHostStack as its driver to run a Zigbee network on it; saving turns ZigbeeHostStack on."
+ },
+ {
+  "text": "{chip} runs Zigbee router firmware, so it cannot be a coordinator. Flash Zigbee coordinator firmware onto it to run a network on it."
+ },
+ {
+  "text": "{chip} runs a Thread border router on the adapter, so it serves no Zigbee network. Switch it to Zigbee coordinator firmware to use it here."
+ },
+ {
+  "text": "{cluster} {attribute}: every {minimum} to {maximum} seconds, on a change of {change} (raw units)"
+ },
+ {
+  "text": "{color}, {hue}°"
+ },
+ {
+  "text": "{command} for {name}"
+ },
+ {
+  "text": "{component} of {name}"
+ },
+ {
+  "text": "{connected} of {sessions} Zigbee networks connected"
+ },
+ {
+  "text": "{controller} did not answer. It is probably asleep: press any button on it, then select Retry."
+ },
+ {
+  "text": "{controller} sleeps to save its battery. Press any button on it just before you select Start, so it is awake."
+ },
+ {
+  "text": "{controller} will control {lights} directly."
+ },
+ {
+  "text": "{control} for {device}"
+ },
+ {
+  "text": "{control} transition for {device}"
+ },
+ {
+  "text": "{coordinator} is used by {network}, which is running. If you use it for {target}:"
+ },
+ {
+  "text": "{coordinator} is used by {network}, which is stopped. If you use it for {target}:"
+ },
+ {
+  "text": "{coordinator} was used for another Zigbee network. To use it for {network}, the settings of that other network will be erased from the coordinator. Devices paired to the other network will need to be paired again. This cannot be undone."
+ },
+ {
+  "text": "{coordinator} · backup for {network}"
+ },
+ {
+  "text": "{coordinator} · kept by saved network {network}"
+ },
+ {
+  "text": "{coordinator} · not in use"
+ },
+ {
+  "text": "{coordinator} · used by {network} (running)"
+ },
+ {
+  "text": "{coordinator} · used by {network} (stopped)"
+ },
+ {
+  "text": "{count} Green Power devices must be paired again.",
+  "one": "{count} Green Power device must be paired again."
+ },
+ {
+  "text": "{count} Home Assistant names contain control characters or are too long; their devices keep their names here.",
+  "one": "{count} Home Assistant name contains control characters or is too long; its device keeps its name here."
+ },
+ {
+  "text": "{count} ZHA devices are not in this network.",
+  "one": "{count} ZHA device is not in this network."
+ },
+ {
+  "text": "{count} Zigbee 4.0 devices may need to pair again.",
+  "one": "{count} Zigbee 4.0 device may need to pair again."
+ },
+ {
+  "text": "{count} Zigbee networks",
+  "one": "{count} Zigbee network"
+ },
+ {
+  "text": "{count} active operations",
+  "one": "{count} active operation"
+ },
+ {
+  "text": "{count} apps connected",
+  "one": "{count} app connected"
+ },
+ {
+  "text": "{count} battery devices have not reported for a long time. Their batteries may be empty, or they may be out of range.",
+  "one": "{count} battery device has not reported for a long time. Its battery may be empty, or it may be out of range."
+ },
+ {
+  "text": "{count} battery devices talk to the gateway directly, because no plugged-in device passes signals on. A smart plug or bulb in between would make the network sturdier.",
+  "one": "{count} battery device talks to the gateway directly, because no plugged-in device passes signals on. A smart plug or bulb in between would make the network sturdier."
+ },
+ {
+  "text": "{count} battery-powered devices",
+  "one": "{count} battery-powered device"
+ },
+ {
+  "text": "{count} bytes",
+  "one": "{count} byte"
+ },
+ {
+  "text": "{count} coordinators",
+  "one": "{count} coordinator"
+ },
+ {
+  "text": "{count} daily readings so far; an estimate needs at least {needed} over two weeks.",
+  "one": "{count} daily reading so far; an estimate needs at least {needed} over two weeks."
+ },
+ {
+  "text": "{count} days",
+  "one": "{count} day"
+ },
+ {
+  "text": "{count} device names",
+  "one": "{count} device name"
+ },
+ {
+  "text": "{count} devices",
+  "one": "{count} device"
+ },
+ {
+  "text": "{count} devices are in areas the records do not name. Include core.area_registry to keep them.",
+  "one": "{count} device is in an area the records do not name. Include core.area_registry to keep it."
+ },
+ {
+  "text": "{count} devices are up to date.",
+  "one": "{count} device is up to date."
+ },
+ {
+  "text": "{count} devices ask the gateway for the time unusually often.",
+  "one": "{count} device asks the gateway for the time unusually often."
+ },
+ {
+  "text": "{count} devices connect through {router}. Keep it plugged in.",
+  "one": "{count} device connects through {router}. Keep it plugged in."
+ },
+ {
+  "text": "{count} devices could not be identified and wait in Interview failed.",
+  "one": "{count} device could not be identified and waits in Interview failed."
+ },
+ {
+  "text": "{count} devices couldn’t be checked: {reason}",
+  "one": "{count} device couldn’t be checked: {reason}"
+ },
+ {
+  "text": "{count} devices count as routers or end devices by their parent until they are heard again.",
+  "one": "{count} device counts as a router or end device by its parent until it is heard again."
+ },
+ {
+  "text": "{count} devices did not acknowledge or answer commands several times. They may be out of range, asleep or switched off.",
+  "one": "{count} device did not acknowledge or answer commands several times. It may be out of range, asleep or switched off."
+ },
+ {
+  "text": "{count} devices have a weak signal. Move them closer to the gateway or add a plugged-in device in between.",
+  "one": "{count} device has a weak signal. Move it closer to the gateway or add a plugged-in device in between."
+ },
+ {
+  "text": "{count} devices have no completed interview in Zigbee2MQTT and are interviewed again.",
+  "one": "{count} device has no completed interview in Zigbee2MQTT and is interviewed again."
+ },
+ {
+  "text": "{count} devices have scheduled updates.",
+  "one": "{count} device has a scheduled update."
+ },
+ {
+  "text": "{count} devices have updates available.",
+  "one": "{count} device has an update available."
+ },
+ {
+  "text": "{count} devices keep reporting values that did not change. A larger reportable change lets them stay quiet until something changes.",
+  "one": "{count} device keeps reporting values that did not change. A larger reportable change lets it stay quiet until something changes."
+ },
+ {
+  "text": "{count} devices keep the names they have here.",
+  "one": "{count} device keeps the name it has here."
+ },
+ {
+  "text": "{count} devices keep their areas",
+  "one": "{count} device keeps its area"
+ },
+ {
+  "text": "{count} devices keep their entities",
+  "one": "{count} device keeps its entities"
+ },
+ {
+  "text": "{count} devices keep their keys and get their network address when they are next heard.",
+  "one": "{count} device keeps its keys and gets its network address when it is next heard."
+ },
+ {
+  "text": "{count} devices report far more often than they need to, filling the radio channel. Make them report less often, or only on a larger change.",
+  "one": "{count} device reports far more often than it needs to, filling the radio channel. Make it report less often, or only on a larger change."
+ },
+ {
+  "text": "{count} devices return to automatic matching and lose the values this profile described.",
+  "one": "{count} device returns to automatic matching and loses the values this profile described."
+ },
+ {
+  "text": "{count} devices take their Home Assistant names",
+  "one": "{count} device takes its Home Assistant name"
+ },
+ {
+  "text": "{count} devices that used the coordinator as their parent rejoin by themselves when they next wake up.",
+  "one": "{count} device that used the coordinator as its parent rejoins by itself when it next wakes up."
+ },
+ {
+  "text": "{count} devices use it",
+  "one": "{count} device uses it"
+ },
+ {
+  "text": "{count} devices went offline several times since the gateway started. They may be at the edge of range or losing power.",
+  "one": "{count} device went offline several times since the gateway started. It may be at the edge of range or losing power."
+ },
+ {
+  "text": "{count} devices with their own link key keep working with the network key; a later trust-center rejoin may need pairing again.",
+  "one": "{count} device with its own link key keeps working with the network key; a later trust-center rejoin may need pairing again."
+ },
+ {
+  "text": "{count} devices without an estimate are not shown.",
+  "one": "{count} device without an estimate is not shown."
+ },
+ {
+  "text": "{count} directional neighbor observations",
+  "one": "{count} directional neighbor observation"
+ },
+ {
+  "text": "{count} entities are beyond the 128 kept for each device.",
+  "one": "{count} entity is beyond the 128 kept for each device."
+ },
+ {
+  "text": "{count} entities have no counterpart that this gateway publishes.",
+  "one": "{count} entity has no counterpart that this gateway publishes."
+ },
+ {
+  "text": "{count} entities have voice assistant aliases, which Home Assistant does not take over MQTT. Add them again in Home Assistant.",
+  "one": "{count} entity has voice assistant aliases, which Home Assistant does not take over MQTT. Add them again in Home Assistant."
+ },
+ {
+  "text": "{count} entity IDs",
+  "one": "{count} entity ID"
+ },
+ {
+  "text": "{count} failures",
+  "one": "{count} failure"
+ },
+ {
+  "text": "{count} files in {folder} are not offered: {reason}",
+  "one": "{count} file in {folder} is not offered: {reason}"
+ },
+ {
+  "text": "{count} group members belong to devices without an interview; add them to their groups once the devices are interviewed.",
+  "one": "{count} group member belongs to a device without an interview; add it to its group once the device is interviewed."
+ },
+ {
+  "text": "{count} groups",
+  "one": "{count} group"
+ },
+ {
+  "text": "{count} hours",
+  "one": "{count} hour"
+ },
+ {
+  "text": "{count} matching devices",
+  "one": "{count} matching device"
+ },
+ {
+  "text": "{count} member removals need confirmation. Save members again to retry cleanup.",
+  "one": "{count} member removal needs confirmation. Save members again to retry cleanup."
+ },
+ {
+  "text": "{count} members",
+  "one": "{count} member"
+ },
+ {
+  "text": "{count} minutes",
+  "one": "{count} minute"
+ },
+ {
+  "text": "{count} more devices answered than can be listed."
+ },
+ {
+  "text": "{count} more lights",
+  "one": "{count} more light"
+ },
+ {
+  "text": "{count} more updates",
+  "one": "{count} more update"
+ },
+ {
+  "text": "{count} names contain control characters or are too long; their devices keep their model names.",
+  "one": "{count} name contains control characters or is too long; its device keeps its model name."
+ },
+ {
+  "text": "{count} new notifications",
+  "one": "{count} new notification"
+ },
+ {
+  "text": "{count} nodes",
+  "one": "{count} node"
+ },
+ {
+  "text": "{count} operations pending",
+  "one": "{count} operation pending"
+ },
+ {
+  "text": "{count} plugged-in devices are offline. Check that they have power and are within range.",
+  "one": "{count} plugged-in device is offline. Check that it has power and is within range."
+ },
+ {
+  "text": "{count} radios",
+  "one": "{count} radio"
+ },
+ {
+  "text": "{count} raw units",
+  "one": "{count} raw unit"
+ },
+ {
+  "text": "{count} records",
+  "one": "{count} record"
+ },
+ {
+  "text": "{count} removed devices kept their membership because they did not answer. They no longer take part in this group.",
+  "one": "{count} removed device kept its membership because it did not answer. It no longer takes part in this group."
+ },
+ {
+  "text": "{count} removed devices kept this scene because they did not answer.",
+  "one": "{count} removed device kept this scene because it did not answer."
+ },
+ {
+  "text": "{count} reporting configurations",
+  "one": "{count} reporting configuration"
+ },
+ {
+  "text": "{count} requests",
+  "one": "{count} request"
+ },
+ {
+  "text": "{count} seconds",
+  "one": "{count} second"
+ },
+ {
+  "text": "{count} settings are not supported by the device.",
+  "one": "{count} setting is not supported by the device."
+ },
+ {
+  "text": "{count} sleeping devices did not collect commands held for them in time.",
+  "one": "{count} sleeping device did not collect a command held for it in time."
+ },
+ {
+  "text": "{count} things need attention",
+  "one": "{count} thing needs attention"
+ },
+ {
+  "text": "{count} tips",
+  "one": "{count} tip"
+ },
+ {
+  "text": "{count} verbose network lines were dropped by the per-network limit since the gateway started.",
+  "one": "{count} verbose network line was dropped by the per-network limit since the gateway started."
+ },
+ {
+  "text": "{count}, last at {time}"
+ },
+ {
+  "text": "{count}m"
+ },
+ {
+  "text": "{days} d {hours} h"
+ },
+ {
+  "text": "{described} of {devices}"
+ },
+ {
+  "text": "{devices} registered devices / {device_limit} capacity · {running} networks running · {operations} accepted operations"
+ },
+ {
+  "text": "{device} has taken over from the removed {old}."
+ },
+ {
+  "text": "{device} has taken over from {old}. The old device is listed under Removed devices."
+ },
+ {
+  "text": "{device} is on another network ({network}), so only the name and settings move. These stay on {old_network} without this device:"
+ },
+ {
+  "text": "{device} takes over as reviewed, and {old} is renamed and moved to Removed devices. This cannot be undone."
+ },
+ {
+  "text": "{device} takes over as reviewed. This cannot be undone."
+ },
+ {
+  "text": "{device} takes over these:"
+ },
+ {
+  "text": "{device} will be named “{name}”."
+ },
+ {
+  "text": "{device}: from {start} until {end}"
+ },
+ {
+  "text": "{device}: update available ({size}), installed version {version}"
+ },
+ {
+  "text": "{device}: {from} → {to} ({size})"
+ },
+ {
+  "text": "{done} of {total}"
+ },
+ {
+  "text": "{driver} (not in this build)"
+ },
+ {
+  "text": "{driver} (off)"
+ },
+ {
+  "text": "{failures} failed deliveries made the network search for routes. Estimate: {min} to {max} broadcast frames across {routers} routers, about {airtime} of airtime. Remove devices that are gone for good, and bring the others back into range."
+ },
+ {
+  "text": "{function}: {state}"
+ },
+ {
+  "text": "{hours} h {minutes} min"
+ },
+ {
+  "text": "{ieee} is factory new now. Open a pairing window to add it to this network."
+ },
+ {
+  "text": "{ieee} should blink or beep for about 10 seconds."
+ },
+ {
+  "text": "{in_use} in use of {configured}"
+ },
+ {
+  "text": "{label} for {name}"
+ },
+ {
+  "text": "{language} installed."
+ },
+ {
+  "text": "{language} removed."
+ },
+ {
+  "text": "{level} until {time}"
+ },
+ {
+  "text": "{light}: confirmed"
+ },
+ {
+  "text": "{light}: did not confirm"
+ },
+ {
+  "text": "{light}: {state}"
+ },
+ {
+  "text": "{matched} of {devices}"
+ },
+ {
+  "text": "{message} Refresh the list before retrying. If a new secret was issued but its response was lost, rotate that credential to recover access."
+ },
+ {
+  "text": "{minutes} min"
+ },
+ {
+  "text": "{model} has {count} radios. Each one can run its own Zigbee network."
+ },
+ {
+  "text": "{model} · on {network}"
+ },
+ {
+  "text": "{model} · {state}"
+ },
+ {
+  "text": "{names} use the same address {address}. If they are radios of one device, combine them into one coordinator. Running networks keep running."
+ },
+ {
+  "text": "{name} (router in the last network map)"
+ },
+ {
+  "text": "{name} is running"
+ },
+ {
+  "text": "{name} radio"
+ },
+ {
+  "text": "{name}: already added"
+ },
+ {
+  "text": "{name}: timestamped neighbor observations"
+ },
+ {
+  "text": "{name}: {value}"
+ },
+ {
+  "text": "{name}: {value} (differs from request)"
+ },
+ {
+  "text": "{networks} run on ZigbeeHostStack. Stop them in Networks to change these settings; they apply when they start again.",
+  "one": "{networks} runs on ZigbeeHostStack. Stop it in Networks to change these settings; they apply when it starts again."
+ },
+ {
+  "text": "{network} cannot be backed up with this driver, so its network cannot be restored to a radio later."
+ },
+ {
+  "text": "{network} gives up this radio. It keeps its devices and settings, but it cannot start until it has a radio again."
+ },
+ {
+  "text": "{network} has no devices and holds no Zigbee network yet, so nothing is lost: zeesm removes it and adds the backup's network with the same name on the same radio. Nothing is written to the radio."
+ },
+ {
+  "text": "{network} is not running, so its devices cannot be checked. Start the network first."
+ },
+ {
+  "text": "{network} is running."
+ },
+ {
+  "text": "{network} is stopped and kept on disk. This page shows the device as stored; live values, signal and device tools need the network loaded. Changing a setting loads it too."
+ },
+ {
+  "text": "{network} is stopped first. Its backup is saved as it stops."
+ },
+ {
+  "text": "{network} is stopped. Open the device to see its last values."
+ },
+ {
+  "text": "{network} uses {radio}."
+ },
+ {
+  "text": "{network} · {state}"
+ },
+ {
+  "text": "{online} online of {total}"
+ },
+ {
+  "text": "{other} is a network of this gateway. Under Backups, {network} can take this radio from it, and {other} keeps its last backup."
+ },
+ {
+  "text": "{other} is stopped and no longer uses this radio. Its copy here can be erased: {other} keeps its devices and its last backup, and goes onto its new radio by its own recovery."
+ },
+ {
+  "text": "{other} keeps its devices and its last backup and goes onto its new radio by its own recovery. A copy of {network} on the radio it used before is erased too. Nothing was written yet."
+ },
+ {
+  "text": "{part} (endpoint {endpoint})"
+ },
+ {
+  "text": "{part} {number}"
+ },
+ {
+  "text": "{percent}% of the counter range is used; the network key must change before it runs out."
+ },
+ {
+  "text": "{profile} (unavailable)"
+ },
+ {
+  "text": "{property} reading for {name}"
+ },
+ {
+  "text": "{radio} (runs {network})"
+ },
+ {
+  "text": "{radio} answered with {firmware}, a version zeesm cannot run. Update its firmware."
+ },
+ {
+  "text": "{radio} answered with {firmware}, so its driver is {driver}."
+ },
+ {
+  "text": "{radio} answered with {firmware}, which needs the {driver} driver. This build does not include it."
+ },
+ {
+  "text": "{radio} could not be reached, so its driver was not changed."
+ },
+ {
+  "text": "{radio} gave no answer zeesm recognizes, so its driver was not changed."
+ },
+ {
+  "text": "{radio} is in use by another program, so its driver was not changed."
+ },
+ {
+  "text": "{radio} runs OpenThread RCP firmware ({firmware}), so its driver is ZigbeeHostStack."
+ },
+ {
+  "text": "{radio}: OpenThread RCP firmware {firmware} for ZigbeeHostStack, checked {date}."
+ },
+ {
+  "text": "{radio}: OpenThread RCP firmware, which this build cannot run a Zigbee network on."
+ },
+ {
+  "text": "{radio}: Zigbee coordinator firmware {firmware}, checked {date}."
+ },
+ {
+  "text": "{radio}: could not be reached."
+ },
+ {
+  "text": "{radio}: in use by another program."
+ },
+ {
+  "text": "{radio}: it answered with text ({text}), as firmware with a command line does, such as router firmware. That is not a coordinator interface."
+ },
+ {
+  "text": "{radio}: its bootloader answered ({text}), so no Zigbee firmware is running. Restart the adapter; if the bootloader answers again, flash coordinator firmware onto it."
+ },
+ {
+  "text": "{radio}: its firmware was not read. {error}"
+ },
+ {
+  "text": "{radio}: no Zigbee coordinator firmware answered in {count} tries ({protocols} at {lowest} to {highest} baud, each with every flow control it can use), and its text console stayed silent. It may be another kind of device, or a Zigbee radio whose firmware does not use its serial port, such as most router firmware."
+ },
+ {
+  "text": "{radio}: no Zigbee coordinator firmware answered in {count} tries ({protocols} at {lowest} to {highest} baud, each with every flow control it can use), and its text console stayed silent. It may run firmware that does not use its serial port, such as most router firmware."
+ },
+ {
+  "text": "{radio}: no Zigbee coordinator firmware answered. It may run other firmware, such as router firmware, or use another serial speed."
+ },
+ {
+  "text": "{radio}: not checked yet."
+ },
+ {
+  "text": "{radio}: not verified when checked {date}."
+ },
+ {
+  "text": "{radio}: reading its firmware."
+ },
+ {
+  "text": "{radio}: reading its firmware…"
+ },
+ {
+  "text": "{radio}: {firmware} needs the {driver} driver, which this build does not include."
+ },
+ {
+  "text": "{radio}: {firmware}, a version zeesm cannot run. Update its firmware."
+ },
+ {
+  "text": "{radio}: {use}"
+ },
+ {
+  "text": "{rate} a minute, up to {peak} a second, {share}% of all messages"
+ },
+ {
+  "text": "{records} of {limit} records kept."
+ },
+ {
+  "text": "{repeats} unchanged of {messages} ({percent}%)"
+ },
+ {
+  "text": "{routers} routers · {end_devices} end devices · {unknown} not seen in the map"
+ },
+ {
+  "text": "{rssi} dBm"
+ },
+ {
+  "text": "{running} of {count} Zigbee networks running",
+  "one": "{running} of {count} Zigbee network running"
+ },
+ {
+  "text": "{running} running of {configured}"
+ },
+ {
+  "text": "{size} KB"
+ },
+ {
+  "text": "{size} KiB · Available until {time}"
+ },
+ {
+  "text": "{size} MB"
+ },
+ {
+  "text": "{source} observes {target} · LQI {lqi}"
+ },
+ {
+  "text": "{status}: {count}"
+ },
+ {
+  "text": "{status}: {message}"
+ },
+ {
+  "text": "{title}: {count} in the minutes collected, up to {peak} a minute.",
+  "one": "{title}: {count} in the minutes collected, up to {peak} a minute."
+ },
+ {
+  "text": "{total} devices from {vendors} vendors are known. Support levels come from device definitions and what this gateway implements; they are not physical test results."
+ },
+ {
+  "text": "{used} of {size} in use"
+ },
+ {
+  "text": "{used} of {total} radios in use"
+ },
+ {
+  "text": "{value} GiB"
+ },
+ {
+  "text": "{value} KiB"
+ },
+ {
+  "text": "{value} MiB"
+ },
+ {
+  "text": "{value} dBm"
+ },
+ {
+  "text": "{value} mired"
+ },
+ {
+  "text": "{value} with shared code"
+ },
+ {
+  "text": "{value}%"
+ },
+ {
+  "text": "{white} · {kelvin} K"
+ },
+ {
+  "text": "← All devices"
+ }
+]

@@ -1,0 +1,24 @@
+schema_version = 1
+id = "standard.level_commands"
+version = "1.1.0"
+runtime_api = 1
+vendor = "Zigbee standard"
+model = "Level remote endpoint"
+description = "Standard Level Control client commands as distinct events; physical compatibility unverified."
+mappings = []
+[[matches]]
+endpoint = 1
+input_clusters = []
+output_clusters = [8]
+[[components]]
+key = "level_actions"
+capabilities = ["zeesm.button@1"]
+[[events]]
+component = "level_actions"
+primitive = "zcl.level_commands"
+endpoint = 1
+actions = ["brightness_move_to_level", "brightness_move_up", "brightness_move_down", "brightness_step_up", "brightness_step_down", "brightness_stop"]
+[[setup]]
+kind = "bind"
+component = "level_actions"
+cluster = 8

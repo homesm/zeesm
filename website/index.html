@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>zeesm: Zigbee that fits on a small board</title>
+<meta name="description" content="zeesm is a lightweight Zigbee gateway with its own web app. It runs several Zigbee networks at once, keeps a backup coordinator ready and talks to AI assistants.">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add("js")</script>
+<script src="script.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="index.html" aria-label="zeesm home">z<span>ee</span>sm</a>
+  <nav class="site-nav" aria-label="Site">
+    <a href="index.html" aria-current="page">Home</a>
+    <a href="features.html">Features</a>
+    <a href="how-it-works.html">How it works</a>
+  </nav>
+</div></header>
+
+<main id="main">
+<section class="hero">
+  <svg class="mesh" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+    <path class="link" id="m0" d="M610 320 L420 120"/>
+    <path class="link" id="m1" d="M610 320 L150 300"/>
+    <path class="link" id="m2" d="M610 320 L300 420"/>
+    <path class="link" id="m3" d="M610 320 L640 50"/>
+    <path class="link" id="m4" d="M610 320 L610 570"/>
+    <path class="link" id="m5" d="M610 320 L1060 250"/>
+    <path class="link" id="m6" d="M80 90 L420 120"/>
+    <path class="link" id="m7" d="M250 40 L420 120"/>
+    <path class="link" id="m8" d="M150 300 L60 520"/>
+    <path class="link" id="m9" d="M300 420 L330 560"/>
+    <path class="link" id="m10" d="M640 50 L900 70"/>
+    <path class="link" id="m11" d="M900 70 L1130 60"/>
+    <path class="link" id="m12" d="M1060 250 L1150 450"/>
+    <path class="link" id="m13" d="M1060 250 L900 560"/>
+    <path class="link" id="m14" d="M610 570 L900 560"/>
+    <circle class="node" cx="80" cy="90" r="7"/>
+    <circle class="node" cx="250" cy="40" r="7"/>
+    <circle class="node" cx="420" cy="120" r="7"/>
+    <circle class="node" cx="150" cy="300" r="7"/>
+    <circle class="node" cx="60" cy="520" r="7"/>
+    <circle class="node" cx="330" cy="560" r="7"/>
+    <circle class="node" cx="640" cy="50" r="7"/>
+    <circle class="node" cx="900" cy="70" r="7"/>
+    <circle class="node" cx="1130" cy="60" r="7"/>
+    <circle class="node" cx="1060" cy="250" r="7"/>
+    <circle class="node" cx="1150" cy="450" r="7"/>
+    <circle class="node" cx="900" cy="560" r="7"/>
+    <circle class="node" cx="610" cy="570" r="7"/>
+    <circle class="node" cx="300" cy="420" r="7"/>
+    <circle class="ring" cx="610" cy="320" r="12"/>
+    <circle class="hub" cx="610" cy="320" r="10"/>
+    <circle class="pulse" r="4"><animateMotion dur="2.6s" begin="0.00s" repeatCount="indefinite"><mpath href="#m0"/></animateMotion></circle>
+    <circle class="pulse" r="4"><animateMotion dur="3.3s" begin="0.45s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#m1"/></animateMotion></circle>
+    <circle class="pulse" r="4"><animateMotion dur="4.7s" begin="1.35s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#m3"/></animateMotion></circle>
+    <circle class="pulse" r="4"><animateMotion dur="2.6s" begin="1.80s" repeatCount="indefinite"><mpath href="#m4"/></animateMotion></circle>
+    <circle class="pulse" r="4"><animateMotion dur="4.0s" begin="2.70s" repeatCount="indefinite"><mpath href="#m6"/></animateMotion></circle>
+    <circle class="pulse" r="4"><animateMotion dur="4.7s" begin="0.15s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#m7"/></animateMotion></circle>
+    <circle class="pulse" r="4"><animateMotion dur="3.3s" begin="1.05s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#m9"/></animateMotion></circle>
+    <circle class="pulse" r="4"><animateMotion dur="4.0s" begin="1.50s" repeatCount="indefinite"><mpath href="#m10"/></animateMotion></circle>
+    <circle class="pulse" r="4"><animateMotion dur="2.6s" begin="2.40s" repeatCount="indefinite"><mpath href="#m12"/></animateMotion></circle>
+    <circle class="pulse" r="4"><animateMotion dur="3.3s" begin="2.85s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#m13"/></animateMotion></circle>
+  </svg>
+  <div class="wrap">
+  <div>
+    <p class="eyebrow">Zigbee system manager</p>
+    <h1>Zigbee that fits on a <span class="highlight">small board</span>.</h1>
+    <p class="lead">zeesm runs your Zigbee lights, sensors, plugs and switches from one small program. It was made to run Zigbee on lightweight boards, so it needs under 40&nbsp;MB of memory for 200 devices, no extra servers and no cloud account. It comes with its own web app.</p>
+    <div class="buttons">
+      <a class="button primary" href="features.html">See all features</a>
+      <a class="button" href="how-it-works.html">How it works</a>
+    </div>
+  </div>
+  <figure class="shot hero-shot">
+    <div class="frame"><picture><source srcset="img/dark-networks.png" media="(prefers-color-scheme: dark)"><img src="img/networks.png" width="1366" height="900" alt="The zeesm Networks screen with two Zigbee networks, Garden and Kitchen, both running."></picture></div>
+    <figcaption>Two Zigbee networks running side by side on one SMLIGHT SLZB-Ultima3. A real gateway, a real screenshot.</figcaption>
+  </figure>
+</div></section>
+
+<section class="tight"><div class="wrap">
+  <div class="stats">
+    <div class="stat"><b>Under <span class="num" data-count="40">40</span> MB</b><span>of memory with 200 devices</span></div>
+    <div class="stat"><b>Several networks</b><span>in one app, each on its own coordinator</span></div>
+    <div class="stat"><b>No extra servers</b><span>no MQTT broker, Node.js or Python to install</span></div>
+  </div>
+  <p class="note" style="margin-top:14px">Memory measured with simulated devices on a PC, one run per size: 32.5&nbsp;MiB with 50 devices, 36.6&nbsp;MiB with 200 and 59.1&nbsp;MiB with 1,000. Our live gateway with two networks shows 30&nbsp;MiB. <a href="how-it-works.html#memory">How we measured</a></p>
+</div></section>
+
+<section class="alt"><div class="wrap">
+  <div class="section-head">
+    <p class="eyebrow">Highlights</p>
+    <h2>Made for real homes, big and small</h2>
+    <p class="lead">A few of the things we're proudest of.</p>
+  </div>
+  <div class="grid two">
+    <article class="card">
+      <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="5" cy="6" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="12" r="2.5"/><path d="M7.5 6h4l5 5M7.5 18h4l5-5"/></svg></div>
+      <h3>Several networks, one app</h3>
+      <p>Run a separate Zigbee network for each floor, building or radio, all from one zeesm. Each network has its own coordinator and can be started, stopped and backed up on its own.</p>
+      <a class="more" href="features.html#networks">More about networks</a>
+    </article>
+    <article class="card">
+      <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="8" height="7" rx="1.5"/><rect x="13" y="13" width="8" height="7" rx="1.5"/><path d="M7 11v4h6M17 13V9h-6"/></svg></div>
+      <h3>A backup coordinator that steps in</h3>
+      <p>Keep a spare coordinator plugged in. If the main one stops answering, zeesm moves the network onto the spare from its latest snapshot and keeps going. When the main one is back, you move the network back.</p>
+      <a class="more" href="features.html#backup-coordinator">More about the backup coordinator</a>
+    </article>
+    <article class="card">
+      <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M9 10h.01M12 10h.01M15 10h.01"/></svg></div>
+      <h3>Built in for AI assistants</h3>
+      <p>zeesm speaks MCP, the common way AI assistants use other software. Your assistant can see your devices and, if you allow it, switch them. It can make risky changes only with access you give it separately, and zeesm marks them so your assistant can ask you first.</p>
+      <a class="more" href="features.html#mcp">More about AI assistants</a>
+    </article>
+    <article class="card">
+      <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V14M8 20V9M12 20v-4M16 20V6M20 20v-9"/></svg></div>
+      <h3>Channel analyzer</h3>
+      <p>See how busy each Zigbee channel is around your coordinator, next to the Wi-Fi channels that overlap it, and get a suggestion for the quietest one.</p>
+      <a class="more" href="features.html#channel-analyzer">More about the analyzer</a>
+    </article>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="section-head">
+    <p class="eyebrow">Ready for what comes next</p>
+    <h2>New Zigbee, new radios</h2>
+  </div>
+  <div class="grid three">
+    <article class="card">
+      <span class="tag soft">Zigbee 4.0</span>
+      <h3>The newest Zigbee</h3>
+      <p>zeesm shows which networks and devices use Zigbee 4.0, answers the check-ins Zigbee 4.0 devices expect and keeps their own keys in mind when it makes backups.</p>
+      <a class="more" href="features.html#zigbee-4">More about Zigbee 4.0</a>
+    </article>
+    <article class="card">
+      <span class="tag soft">ZigbeeHostStack</span>
+      <h3>Zigbee inside zeesm</h3>
+      <p>zeesm's own Zigbee stack, written from scratch in Rust. It runs the network inside zeesm, so the radio only needs simple radio firmware.</p>
+      <a class="more" href="features.html#host-stack">More about ZigbeeHostStack</a>
+    </article>
+    <article class="card">
+      <span class="tag soft">ESP32</span>
+      <h3>ESP32 coordinators</h3>
+      <p>zeesm has its own driver for ESP32 coordinators that run the espzb firmware, built on Espressif's own Zigbee SDK, over USB, serial or the network.</p>
+      <a class="more" href="features.html#esp32">More about ESP32</a>
+    </article>
+  </div>
+</div></section>
+
+<section class="alt"><div class="wrap">
+  <div class="section-head">
+    <p class="eyebrow">Everything else</p>
+    <h2>All you expect from a Zigbee gateway</h2>
+  </div>
+  <div class="grid four">
+    <div class="card"><h3>4,505 known devices</h3><p>A built-in list of device models from 464 brands, each with its support level.</p></div>
+    <div class="card"><h3>Easy pairing</h3><p>Pair on the whole network, through one chosen router, or with a device's install code.</p></div>
+    <div class="card"><h3>Rooms and scenes</h3><p>Groups, scenes and a color and warmth picker for your lights.</p></div>
+    <div class="card"><h3>Works without the hub</h3><p>Link a remote straight to its lights so they keep working even if the gateway is off.</p></div>
+    <div class="card"><h3>Firmware updates</h3><p>Check devices for new firmware and install it over the air.</p></div>
+    <div class="card"><h3>Backups</h3><p>Coordinator snapshots, encrypted backup files and recovery onto a blank coordinator.</p></div>
+    <div class="card"><h3>Health check</h3><p>Network map, signal strength and a checkup that tells you what needs attention.</p></div>
+    <div class="card"><h3>Finds your coordinator</h3><p>Scan your network and USB ports, pick a coordinator and the settings are filled in.</p></div>
+    <div class="card"><h3>Connects to anything</h3><p>Web app, API, MQTT in the Zigbee2MQTT style and Home Assistant discovery.</p></div>
+    <div class="card"><h3>Safe by default</h3><p>Password sign-in, separate keys for each app with only the access it needs.</p></div>
+    <div class="card"><h3>Eight languages</h3><p>English, German, French, Dutch, Italian, Spanish, Portuguese and Chinese. Light and dark.</p></div>
+    <div class="card"><h3>Linux and Windows</h3><p>Builds for PCs and ARM boards, Debian packages, containers and a Windows program.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="section-head">
+    <p class="eyebrow">A quick tour</p>
+    <h2>See it running</h2>
+    <p class="lead">Every screenshot on this site comes from our own zeesm gateway, running two real Zigbee networks.</p>
+  </div>
+  <div class="gallery">
+    <figure><div class="frame"><img src="img/devices.png" width="1366" height="720" alt="The Devices screen showing an Aqara vibration sensor online." loading="lazy"></div><figcaption>Your devices, with live status.</figcaption></figure>
+    <figure><div class="frame"><img src="img/coordinators.png" width="1366" height="1310" alt="The Coordinators screen showing two verified radios of an SLZB-Ultima3." loading="lazy"></div><figcaption>One coordinator, two radios, both checked.</figcaption></figure>
+    <figure><div class="frame plain fit"><img src="img/diagnostics-memory.png" width="1094" height="660" alt="Diagnostics: 30 MiB memory in use, two networks running." loading="lazy"></div><figcaption>30&nbsp;MiB of memory with two networks.</figcaption></figure>
+    <figure><div class="frame plain fit"><img src="img/channel-scan.png" width="882" height="440" alt="A channel scan: noise bars for Zigbee channels 11 to 26 over Wi-Fi channels 1, 6 and 11, with channel 17 marked best." loading="lazy"></div><figcaption>A real channel scan: 17 was quietest.</figcaption></figure>
+    <figure><div class="frame"><img src="img/dark-networks.png" width="1366" height="860" alt="The Networks screen in dark mode." loading="lazy"></div><figcaption>Dark mode follows your device.</figcaption></figure>
+    <figure><div class="frame phone"><img src="img/phone-devices.png" width="780" height="1688" alt="zeesm on a phone screen." loading="lazy"></div><figcaption>Works on your phone too.</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="tight"><div class="wrap">
+  <div class="callout">
+    <div><h2>See every feature in detail</h2><p>What each one does, with screenshots and simple diagrams.</p></div>
+    <a class="button primary" href="features.html">All features</a>
+  </div>
+</div></section>
+</main>
+
+<footer class="site-footer"><div class="wrap">
+  <div><a class="brand" href="index.html">z<span>ee</span>sm</a><p>Zigbee system manager. Open source under the Apache-2.0 license.</p></div>
+  <div><p>Screenshots: zeesm 0.1.0 on our gateway with an SMLIGHT SLZB-Ultima3, 7 October 2026. Network and radio addresses are hidden.</p></div>
+</div></footer>
+</body>
+</html>

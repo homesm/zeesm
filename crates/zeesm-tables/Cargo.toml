@@ -1,0 +1,15 @@
+[package]
+name = "zeesm-tables"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+license = "Apache-2.0"
+description = "Generated static device and cluster tables for zeesm"
+publish = false
+
+[dependencies]
+# Table strings serialize as plain strings.
+serde = { version = "1", default-features = false }
+
+[lints.rust]
+unsafe_code = "forbid"

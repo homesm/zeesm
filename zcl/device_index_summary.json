@@ -1,0 +1,45 @@
+{
+ "source": {
+  "repository": "https://github.com/Koenkk/zigbee-herdsman-converters",
+  "commit": "fff5ded58ab9ac32551193ef2918e7456ee26129",
+  "license": "MIT",
+  "copyright": "Copyright (c) 2018 Koen Kanters"
+ },
+ "note": "Support levels are derived from definitions and what zeesm implements; they are not physical test results.",
+ "counts": {
+  "datapoints": 506,
+  "partial": 417,
+  "manufacturer": 774,
+  "standard": 2781,
+  "unsupported": 31
+ },
+ "vendors": 464,
+ "features": [
+  "light",
+  "switch",
+  "power",
+  "temperature",
+  "humidity",
+  "pressure",
+  "illuminance",
+  "occupancy",
+  "presence",
+  "contact",
+  "water_leak",
+  "smoke",
+  "gas",
+  "co2",
+  "air_quality",
+  "vibration",
+  "button",
+  "cover",
+  "thermostat",
+  "lock",
+  "alarm",
+  "fan",
+  "battery",
+  "soil_moisture",
+  "valve"
+ ],
+ "devices": 4509
+}

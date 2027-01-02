@@ -1,0 +1,217 @@
+{
+ "address": {
+  "avoid": [
+   "(?<![\\p{L}_])(?:[Jj]e|[Jj]ij|[Jj]ou|[Jj]ouw)(?![\\p{L}_])"
+  ],
+  "use": "u (formal)"
+ },
+ "exceptions": [
+  {
+   "reason": "Here “backup” names the backup radio that takes over the network, not a backup copy.",
+   "term": "backup",
+   "text": "{coordinator} · backup for {network}"
+  }
+ ],
+ "locale": "nl",
+ "same_as_english": [
+  "Adapter",
+  "Alarm",
+  "Broker",
+  "Build {commit}",
+  "Camera",
+  "Chip",
+  "Cluster",
+  "Cluster {cluster} → {destination}",
+  "Code",
+  "Compact",
+  "Database {value}",
+  "Debug",
+  "Driver",
+  "Endpoint",
+  "Export {status}",
+  "Firmware",
+  "Gas",
+  "Gateway",
+  "Gateway / {section}",
+  "Image",
+  "Info",
+  "Native API",
+  "Offline",
+  "Online",
+  "Radio",
+  "Radio {name}",
+  "Radio {number}",
+  "Router",
+  "Scan {status}",
+  "Status",
+  "TCP over IP",
+  "Tip",
+  "Trace",
+  "Turquoise",
+  "Type",
+  "Update {status}",
+  "Updates",
+  "Warm",
+  "offline",
+  "online",
+  "{count} bytes",
+  "{count} radios",
+  "{count} tips",
+  "{minutes} min",
+  "{part} (endpoint {endpoint})"
+ ],
+ "schema_version": 1,
+ "terms": {
+  "Zigbee network": {
+   "avoid": [],
+   "match": "Zigbee-netwerk",
+   "use": "Zigbee-netwerk"
+  },
+  "backup": {
+   "avoid": [
+    "(?<![\\p{L}_])backups?(?![\\p{L}_])"
+   ],
+   "match": "back-up",
+   "use": "back-up"
+  },
+  "backup radio": {
+   "avoid": [],
+   "match": "reserveradio",
+   "use": "reserveradio"
+  },
+  "binding": {
+   "avoid": [],
+   "match": "binding",
+   "use": "binding"
+  },
+  "channel": {
+   "avoid": [],
+   "match": "kana(?:a)?l",
+   "use": "kanaal"
+  },
+  "connector": {
+   "avoid": [],
+   "match": "connector",
+   "use": "connector"
+  },
+  "coordinator": {
+   "avoid": [
+    "(?<![\\p{L}_])coordinator(?![\\p{L}_])"
+   ],
+   "match": "coördinator",
+   "use": "coördinator"
+  },
+  "credential": {
+   "avoid": [
+    "referentie",
+    "toegangssleutel"
+   ],
+   "match": "toegangsbewij",
+   "use": "toegangsbewijs"
+  },
+  "device": {
+   "avoid": [
+    "toestel"
+   ],
+   "match": "appara",
+   "use": "apparaat"
+  },
+  "encrypted": {
+   "avoid": [],
+   "match": "versleutel",
+   "use": "versleuteld"
+  },
+  "end device": {
+   "avoid": [],
+   "match": "eindappara",
+   "use": "eindapparaat"
+  },
+  "firmware": {
+   "avoid": [],
+   "match": "firmware",
+   "use": "firmware"
+  },
+  "gateway": {
+   "avoid": [],
+   "match": "gateway",
+   "use": "gateway"
+  },
+  "group": {
+   "avoid": [],
+   "match": "groep",
+   "use": "groep"
+  },
+  "install code": {
+   "avoid": [],
+   "match": "installatiecode",
+   "use": "installatiecode"
+  },
+  "interview": {
+   "avoid": [
+    "ondervra"
+   ],
+   "match": "[iï]nterview",
+   "use": "interview"
+  },
+  "network": {
+   "avoid": [],
+   "match": "netwerk",
+   "use": "netwerk"
+  },
+  "network key": {
+   "avoid": [],
+   "match": "netwerksleutel",
+   "use": "netwerksleutel"
+  },
+  "operation": {
+   "avoid": [],
+   "match": "bewerking",
+   "use": "bewerking"
+  },
+  "pairing": {
+   "avoid": [
+    "(?<![\\p{L}_])paren(?![\\p{L}_])"
+   ],
+   "match": "koppel",
+   "use": "koppelen"
+  },
+  "profile": {
+   "avoid": [],
+   "match": "profiel",
+   "use": "profiel"
+  },
+  "radio": {
+   "avoid": [],
+   "match": "radio",
+   "use": "radio"
+  },
+  "router": {
+   "avoid": [],
+   "match": "router",
+   "use": "router"
+  },
+  "scene": {
+   "avoid": [],
+   "match": "scène",
+   "use": "scène"
+  },
+  "setting": {
+   "avoid": [],
+   "match": "instelling",
+   "use": "instelling"
+  },
+  "snapshot": {
+   "avoid": [
+    "(?<![\\p{L}_])snapshots?(?![\\p{L}_])",
+    "-snapshot"
+   ],
+   "match": "momentopname",
+   "use": "momentopname"
+  },
+  "topic": {
+   "avoid": [],
+   "match": "topic",
+   "use": "topic"
+  }
+ }
+}

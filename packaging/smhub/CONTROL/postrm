@@ -1,0 +1,10 @@
+#!/bin/sh
+# Networks, credentials and settings in /opt/zeesm/data and /opt/zeesm/etc are kept.
+
+. /usr/lib/smhub/service-helpers.sh
+
+PKG_NAME="zeesm"
+
+pkg_service_remove "${PKG_NAME}" "$1"
+
+exit 0

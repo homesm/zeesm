@@ -1,0 +1,37 @@
+schema_version = 1
+id = "standard.color_temperature"
+version = "1.2.0"
+runtime_api = 1
+vendor = "Zigbee standard"
+model = "Color temperature endpoint"
+description = "Color temperature requires interviewed support and consistent physical limits. Physical compatibility unverified."
+[[matches]]
+endpoint = 1
+input_clusters = [768]
+[[matches.attributes]]
+cluster = 768
+attribute = 16394
+data_type = 25
+mask = 16
+equals = 16
+[[components]]
+key = "color_temperature"
+capabilities = ["zeesm.color_temperature@1"]
+[[mappings]]
+component = "color_temperature"
+capability = "zeesm.color_temperature@1"
+primitive = "zcl.color_temperature"
+endpoint = 1
+cluster = 768
+attribute = 7
+[[setup]]
+kind = "bind"
+component = "color_temperature"
+cluster = 768
+[[setup]]
+kind = "report"
+component = "color_temperature"
+property = "color_temperature_mired"
+minimum_interval_s = 10
+maximum_interval_s = 3600
+change_raw = 1

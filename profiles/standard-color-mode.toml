@@ -1,0 +1,20 @@
+schema_version = 1
+id = "standard.color_mode"
+version = "1.0.0"
+runtime_api = 1
+vendor = "Zigbee standard"
+model = "Color mode endpoint"
+description = "Read-only active color representation. Physical compatibility unverified."
+[[matches]]
+endpoint = 1
+input_clusters = [768]
+[[components]]
+key = "color_mode"
+capabilities = ["zeesm.color_mode@1"]
+[[mappings]]
+component = "color_mode"
+capability = "zeesm.color_mode@1"
+primitive = "zcl.color_mode"
+endpoint = 1
+cluster = 768
+attribute = 8

@@ -1,0 +1,216 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:zeesm:profile:1",
+  "title": "zeesm source profile",
+  "description": "Implemented source fields. Semantic validation additionally checks byte lengths, primitive contracts, references and uniqueness by identity. Unsupported product fields are rejected until implemented.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "id", "version", "runtime_api", "vendor", "model", "matches", "components", "mappings"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "runtime_api": {"const": 1},
+    "id": {"$ref": "#/$defs/key"},
+    "version": {"$ref": "#/$defs/key"},
+    "vendor": {"$ref": "#/$defs/text"},
+    "model": {"$ref": "#/$defs/text"},
+    "description": {"type": "string", "maxLength": 4096},
+    "matches": {"type": "array", "minItems": 1, "maxItems": 64, "items": {"$ref": "#/$defs/matcher"}},
+    "components": {"type": "array", "maxItems": 32, "items": {"$ref": "#/$defs/component"}},
+    "mappings": {"type": "array", "maxItems": 256, "items": {"$ref": "#/$defs/mapping"}},
+    "migration": {"type": "array", "maxItems": 8, "items": {"$ref": "#/$defs/migration"}},
+    "events": {"type":"array","maxItems":64,"items":{"$ref":"#/$defs/eventMapping"}},
+    "setup": {"type":"array","maxItems":32,"items":{"$ref":"#/$defs/setupStep"}},
+    "datapoints": {"type":"array","maxItems":64,"items":{"$ref":"#/$defs/datapoint"}},
+    "attributes": {"type":"array","maxItems":64,"items":{"$ref":"#/$defs/attribute"}},
+    "compose": {"type":"boolean"},
+    "same_as": {"type":"object","additionalProperties":false,"required":["manufacturer","model"],
+      "properties":{"manufacturer":{"type":"string","minLength":1,"maxLength":512},"model":{"type":"string","minLength":1,"maxLength":512}}}
+  },
+  "$defs": {
+    "setupStep": {
+      "oneOf": [
+        {"type":"object","additionalProperties":false,"required":["kind","component","cluster"],
+         "properties":{"kind":{"const":"bind"},"component":{"$ref":"#/$defs/key"},"cluster":{"type":"integer","minimum":0,"maximum":65535}}},
+        {"type":"object","additionalProperties":false,"required":["kind","component","property","minimum_interval_s","maximum_interval_s"],
+         "properties":{"kind":{"const":"report"},"component":{"$ref":"#/$defs/key"},"property":{"$ref":"#/$defs/key"},
+           "minimum_interval_s":{"type":"integer","minimum":0,"maximum":65535},"maximum_interval_s":{"type":"integer","minimum":1,"maximum":65535},
+           "change_raw":{"type":"integer","minimum":0,"maximum":4294967295}}},
+        {"type":"object","additionalProperties":false,"required":["kind","component","attributes"],
+         "properties":{"kind":{"const":"read"},"component":{"$ref":"#/$defs/key"},"attributes":{"type":"array","minItems":1,"maxItems":32,"items":{"$ref":"#/$defs/key"}}}},
+        {"type":"object","additionalProperties":false,"required":["kind","component","attribute"],
+         "properties":{"kind":{"const":"write"},"component":{"$ref":"#/$defs/key"},"attribute":{"$ref":"#/$defs/key"},
+           "value":{"$ref":"#/$defs/setupValue"},"coordinator_ieee":{"type":"boolean"}}},
+        {"type":"object","additionalProperties":false,"required":["kind","component","command"],
+         "properties":{"kind":{"const":"command"},"component":{"$ref":"#/$defs/key"},"command":{"$ref":"#/$defs/key"},
+           "arguments":{"type":"object","maxProperties":16,"additionalProperties":{"$ref":"#/$defs/setupValue"}}}},
+        {"type":"object","additionalProperties":false,"required":["kind","component","seconds"],
+         "properties":{"kind":{"const":"wait"},"component":{"$ref":"#/$defs/key"},"seconds":{"type":"integer","minimum":1,"maximum":600}}},
+        {"type":"object","additionalProperties":false,"required":["kind","component","action"],
+         "properties":{"kind":{"const":"action"},"component":{"$ref":"#/$defs/key"},"action":{"type":"string","minLength":1,"maxLength":64}}}
+      ]
+    },
+    "setupValue": {
+      "oneOf": [
+        {"type":"boolean"},
+        {"type":"integer","minimum":-9223372036854775808,"maximum":9223372036854775807},
+        {"type":"string","maxLength":254}
+      ]
+    },
+    "eventMapping": {
+      "type":"object","additionalProperties":false,
+      "required":["component","primitive","endpoint","actions"],
+      "properties":{
+        "component":{"$ref":"#/$defs/key"},
+        "primitive":{"enum":["zcl.on_off_commands","zcl.level_commands","zcl.color_commands"]},
+        "endpoint":{"$ref":"#/$defs/endpoint"},
+        "actions":{"type":"array","minItems":1,"maxItems":13,"uniqueItems":true,"items":{"enum":["off","on","toggle","brightness_move_to_level","brightness_move_up","brightness_move_down","brightness_step_up","brightness_step_down","brightness_stop","color_temperature_move","color_temperature_move_up","color_temperature_move_down","color_temperature_move_stop","color_temperature_step_up","color_temperature_step_down","stop_move_step","move_to_hue_and_saturation","color_hue_step_up","color_hue_step_down","color_saturation_step_up","color_saturation_step_down","move_to_color"]}}
+      }
+    },
+    "migration": {
+      "type": "object", "additionalProperties": false,
+      "required": ["from_profile", "from_versions", "aliases"],
+      "properties": {
+        "from_profile": {"$ref": "#/$defs/key"},
+        "from_versions": {"type": "array", "minItems": 1, "maxItems": 32, "uniqueItems": true, "items": {"$ref": "#/$defs/key"}},
+        "aliases": {"type": "array", "minItems": 1, "maxItems": 32, "items": {
+          "type": "object", "additionalProperties": false, "required": ["from", "to"],
+          "properties": {"from": {"$ref": "#/$defs/key"}, "to": {"$ref": "#/$defs/key"}}
+        }}
+      }
+    },
+    "propertyKey": {"type": "string", "pattern": "^[a-z][a-z0-9_]{0,63}$"},
+    "unit": {"type": "string", "minLength": 1, "maxLength": 16},
+    "named": {"type": "array", "minItems": 1, "maxItems": 32, "items": {
+      "type": "object", "additionalProperties": false, "required": ["name", "value"],
+      "properties": {"name": {"$ref": "#/$defs/propertyKey"}, "value": {"type": "integer", "minimum": 0, "maximum": 65535}}
+    }},
+    "datapoint": {
+      "type": "object", "additionalProperties": false,
+      "required": ["component", "endpoint", "dp", "property", "type", "access"],
+      "dependentRequired": {"numerator": ["denominator"], "denominator": ["numerator"]},
+      "properties": {
+        "component": {"$ref": "#/$defs/key"},
+        "endpoint": {"$ref": "#/$defs/endpoint"},
+        "dp": {"type": "integer", "minimum": 1, "maximum": 255},
+        "property": {"$ref": "#/$defs/propertyKey"},
+        "type": {"enum": ["bool", "value", "enum", "bitmap", "string", "raw"]},
+        "access": {"enum": ["read", "read_write", "write"]},
+        "numerator": {"type": "integer", "minimum": -1000000, "maximum": 1000000, "not": {"const": 0}},
+        "denominator": {"type": "integer", "minimum": 1, "maximum": 1000000},
+        "minimum": {"type": "integer", "minimum": -2147483648, "maximum": 4294967295},
+        "maximum": {"type": "integer", "minimum": -2147483648, "maximum": 4294967295},
+        "unit": {"$ref": "#/$defs/unit"},
+        "values": {"$ref": "#/$defs/named"}
+      }
+    },
+    "attribute": {
+      "type": "object", "additionalProperties": false,
+      "required": ["component", "endpoint", "cluster", "attribute", "data_type", "property", "access"],
+      "dependentRequired": {"numerator": ["denominator"], "denominator": ["numerator"]},
+      "properties": {
+        "component": {"$ref": "#/$defs/key"},
+        "endpoint": {"$ref": "#/$defs/endpoint"},
+        "cluster": {"$ref": "#/$defs/u16"},
+        "attribute": {"$ref": "#/$defs/u16"},
+        "manufacturer_code": {"$ref": "#/$defs/u16"},
+        "data_type": {"enum": [16, 24, 25, 26, 27, 32, 33, 34, 35, 40, 41, 42, 43, 48, 49, 57, 66]},
+        "property": {"$ref": "#/$defs/propertyKey"},
+        "access": {"enum": ["read", "read_write"]},
+        "numerator": {"type": "integer", "minimum": -1000000, "maximum": 1000000, "not": {"const": 0}},
+        "denominator": {"type": "integer", "minimum": 1, "maximum": 1000000},
+        "minimum": {"type": "integer", "minimum": -2147483648, "maximum": 4294967295},
+        "maximum": {"type": "integer", "minimum": -2147483648, "maximum": 4294967295},
+        "unit": {"$ref": "#/$defs/unit"},
+        "values": {"$ref": "#/$defs/named"}
+      }
+    },
+    "text": {"type": "string", "maxLength": 512},
+    "key": {"type": "string", "minLength": 1, "maxLength": 512},
+    "u8": {"type": "integer", "minimum": 0, "maximum": 255},
+    "u16": {"type": "integer", "minimum": 0, "maximum": 65535},
+    "u32": {"type": "integer", "minimum": 0, "maximum": 4294967295},
+    "i64": {"type": "integer", "minimum": -9223372036854775808, "maximum": 9223372036854775807},
+    "endpoint": {"type": "integer", "minimum": 1, "maximum": 240},
+    "deviceVersion": {"type": "integer", "minimum": 0, "maximum": 15},
+    "clusters": {"type": "array", "maxItems": 64, "uniqueItems": true, "items": {"$ref": "#/$defs/u16"}},
+    "tuple": {"type": "array", "minItems": 1, "maxItems": 4, "items": {"$ref": "#/$defs/u32"}},
+    "firmwareRange": {
+      "type": "object", "additionalProperties": false,
+      "required": ["parser", "minimum", "maximum"],
+      "properties": {
+        "parser": {"const": "dotted_u32"},
+        "minimum": {"$ref": "#/$defs/tuple"},
+        "maximum": {"$ref": "#/$defs/tuple"}
+      }
+    },
+    "fingerprint": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "profile_id", "device_id", "input_clusters", "output_clusters"],
+      "properties": {
+        "id": {"$ref": "#/$defs/endpoint"},
+        "profile_id": {"$ref": "#/$defs/u16"},
+        "device_id": {"$ref": "#/$defs/u16"},
+        "device_version": {"$ref": "#/$defs/deviceVersion"},
+        "input_clusters": {"$ref": "#/$defs/clusters"},
+        "output_clusters": {"$ref": "#/$defs/clusters"}
+      }
+    },
+    "predicate": {
+      "type": "object", "additionalProperties": false,
+      "required": ["cluster", "attribute", "data_type", "mask", "equals"],
+      "properties": {
+        "cluster": {"$ref": "#/$defs/u16"},
+        "attribute": {"$ref": "#/$defs/u16"},
+        "data_type": {"enum": [24, 25, 26, 27, 32, 33, 34, 35, 48, 49]},
+        "mask": {"type": "integer", "minimum": 1, "maximum": 4294967295},
+        "equals": {"$ref": "#/$defs/u32"}
+      }
+    },
+    "matcher": {
+      "type": "object", "additionalProperties": false,
+      "required": ["endpoint", "input_clusters"],
+      "not": {"required": ["firmware", "firmware_range"]},
+      "anyOf": [
+        {"properties":{"input_clusters":{"minItems":1}}},
+        {"required":["output_clusters"],"properties":{"output_clusters":{"minItems":1}}}
+      ],
+      "properties": {
+        "manufacturer": {"$ref": "#/$defs/text"},
+        "model": {"$ref": "#/$defs/text"},
+        "endpoint": {"$ref": "#/$defs/endpoint"},
+        "input_clusters": {"$ref": "#/$defs/clusters"},
+        "output_clusters": {"$ref": "#/$defs/clusters"},
+        "profile_id": {"$ref": "#/$defs/u16"},
+        "device_id": {"$ref": "#/$defs/u16"},
+        "device_version": {"$ref": "#/$defs/deviceVersion"},
+        "firmware": {"$ref": "#/$defs/text"},
+        "firmware_range": {"$ref": "#/$defs/firmwareRange"},
+        "endpoints": {"type": "array", "maxItems": 32, "items": {"$ref": "#/$defs/fingerprint"}},
+        "attributes": {"type": "array", "maxItems": 32, "items": {"$ref": "#/$defs/predicate"}}
+      }
+    },
+    "component": {
+      "type": "object", "additionalProperties": false,
+      "required": ["key", "capabilities"],
+      "properties": {
+        "key": {"$ref": "#/$defs/key"},
+        "capabilities": {"type": "array", "minItems": 1, "maxItems": 32, "uniqueItems": true, "items": {"$ref": "#/$defs/key"}}
+      }
+    },
+    "mapping": {
+      "type": "object", "additionalProperties": false,
+      "required": ["component", "capability", "primitive", "endpoint", "cluster", "attribute"],
+      "dependentRequired": {"numerator": ["denominator"], "denominator": ["numerator"]},
+      "properties": {
+        "component": {"$ref": "#/$defs/key"},
+        "capability": {"$ref": "#/$defs/key"},
+        "primitive": {"$ref": "#/$defs/key"},
+        "endpoint": {"$ref": "#/$defs/endpoint"},
+        "cluster": {"$ref": "#/$defs/u16"},
+        "attribute": {"$ref": "#/$defs/u16"},
+        "numerator": {"$ref": "#/$defs/i64"},
+        "denominator": {"$ref": "#/$defs/i64", "not": {"const": 0}}
+      }
+    }
+  }
+}

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" role="img" aria-labelledby="title desc">
+<title id="title">Several Zigbee networks in one zeesm</title>
+<desc id="desc">One zeesm connects to three coordinators. Each coordinator runs its own Zigbee network on its own channel with its own devices: the ground floor on channel 15, the first floor on channel 20 and the garage on channel 25.</desc>
+<style>
+.box{fill:#faf2ea;stroke:#c8b3a2;stroke-width:1.5}
+.strong{fill:#fde9dc;stroke:#b54a1a;stroke-width:2}
+.zone{fill:none;stroke:#c8b3a2;stroke-width:1.5;stroke-dasharray:6 6}
+.flow{stroke:#b54a1a;stroke-width:2.5;fill:none}
+.radio{stroke:#c8b3a2;stroke-width:1.5;fill:none;stroke-dasharray:4 5}
+.dev{fill:#ffffff;stroke:#b54a1a;stroke-width:2}
+.accent{fill:#b54a1a}
+text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.t{fill:#2e231d;font-size:15px}
+.s{fill:#5e4f45;font-size:13px}
+.n{fill:#2e231d;font-size:16px;font-weight:700}
+.big{fill:#b54a1a;font-size:24px;font-weight:800;letter-spacing:-1px}
+@media (prefers-color-scheme:dark){
+.box{fill:#2f251f;stroke:#6e5b4e}.strong{fill:#43271a;stroke:#ff9b66}.zone,.radio{stroke:#6e5b4e}
+.flow{stroke:#ff9b66}.dev{fill:#261e19;stroke:#ff9b66}.accent{fill:#ff9b66}
+.t,.n{fill:#f6ece3}.s{fill:#d6c5b8}.big{fill:#ff9b66}}
+</style>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="accent"/></marker></defs>
+
+<rect class="strong" x="380" y="20" width="200" height="64" rx="14"/>
+<text class="big" x="480" y="60" text-anchor="middle">zeesm</text>
+<path class="flow" d="M420 84 L170 150" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+<path class="flow" d="M480 84 L480 150" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+<path class="flow" d="M540 84 L790 150" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+
+<g>
+<rect class="box" x="70" y="152" width="200" height="56" rx="10"/><text class="t" x="170" y="176" text-anchor="middle">TI coordinator</text><text class="s" x="170" y="196" text-anchor="middle">channel 15</text>
+<rect class="zone" x="40" y="222" width="260" height="170" rx="22"/>
+
+<path class="radio" d="M170 208 L100 300 M170 208 L170 330 M170 208 L240 300 M100 300 L170 330"/>
+<circle class="dev" cx="100" cy="300" r="12"/><circle class="dev" cx="170" cy="330" r="12"/><circle class="dev" cx="240" cy="300" r="12"/>
+<text class="n" x="170" y="374" text-anchor="middle">Ground floor</text>
+</g>
+<g>
+<rect class="box" x="380" y="152" width="200" height="56" rx="10"/><text class="t" x="480" y="176" text-anchor="middle">Silicon Labs coordinator</text><text class="s" x="480" y="196" text-anchor="middle">channel 20</text>
+<rect class="zone" x="350" y="222" width="260" height="170" rx="22"/>
+
+<path class="radio" d="M480 208 L410 300 M480 208 L480 330 M480 208 L550 300 M480 330 L550 300"/>
+<circle class="dev" cx="410" cy="300" r="12"/><circle class="dev" cx="480" cy="330" r="12"/><circle class="dev" cx="550" cy="300" r="12"/>
+<text class="n" x="480" y="374" text-anchor="middle">First floor</text>
+</g>
+<g>
+<rect class="box" x="690" y="152" width="200" height="56" rx="10"/><text class="t" x="790" y="176" text-anchor="middle">ESP32 coordinator</text><text class="s" x="790" y="196" text-anchor="middle">channel 25</text>
+<rect class="zone" x="660" y="222" width="260" height="170" rx="22"/>
+
+<path class="radio" d="M790 208 L730 310 M790 208 L850 310"/>
+<circle class="dev" cx="730" cy="310" r="12"/><circle class="dev" cx="850" cy="310" r="12"/>
+<text class="n" x="790" y="374" text-anchor="middle">Garage</text>
+</g>
+</svg>

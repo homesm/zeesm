@@ -1,0 +1,30 @@
+schema_version = 1
+id = "standard.occupancy"
+version = "1.1.0"
+runtime_api = 1
+vendor = "Zigbee standard"
+model = "Occupancy endpoint"
+description = "Standard occupancy mapping. Emulator tested; physical compatibility unverified."
+[[matches]]
+endpoint = 1
+input_clusters = [1030]
+[[components]]
+key = "occupancy"
+capabilities = ["zeesm.occupancy@1"]
+[[mappings]]
+component = "occupancy"
+capability = "zeesm.occupancy@1"
+primitive = "zcl.occupancy"
+endpoint = 1
+cluster = 1030
+attribute = 0
+[[setup]]
+kind = "bind"
+component = "occupancy"
+cluster = 1030
+[[setup]]
+kind = "report"
+component = "occupancy"
+property = "occupancy"
+minimum_interval_s = 0
+maximum_interval_s = 3600

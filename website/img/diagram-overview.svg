@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" role="img" aria-labelledby="title desc">
+<title id="title">How zeesm fits in your home</title>
+<desc id="desc">Zigbee devices talk by radio to one or more coordinators. The coordinators connect to zeesm over USB, serial or the home network. zeesm serves the web app, Home Assistant, MQTT tools, AI assistants and scripts.</desc>
+<style>
+.box{fill:#faf2ea;stroke:#c8b3a2;stroke-width:1.5}
+.strong{fill:#fde9dc;stroke:#b54a1a;stroke-width:2}
+.inner{fill:#ffffff;stroke:#c8b3a2;stroke-width:1.2}
+.line{stroke:#c8b3a2;stroke-width:2;fill:none}
+.radio{stroke:#c8b3a2;stroke-width:2;fill:none;stroke-dasharray:5 6}
+.flow{stroke:#b54a1a;stroke-width:2.5;fill:none}
+.accent{fill:#b54a1a}
+text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.t{fill:#2e231d;font-size:15px}
+.s{fill:#5e4f45;font-size:13px}
+.h{fill:#5e4f45;font-size:13px;font-weight:700;letter-spacing:1.5px}
+.big{fill:#b54a1a;font-size:26px;font-weight:800;letter-spacing:-1px}
+@media (prefers-color-scheme:dark){
+.box{fill:#2f251f;stroke:#6e5b4e}.strong{fill:#43271a;stroke:#ff9b66}.inner{fill:#261e19;stroke:#6e5b4e}
+.line,.radio{stroke:#6e5b4e}.flow{stroke:#ff9b66}.accent{fill:#ff9b66}
+.t{fill:#f6ece3}.s,.h{fill:#d6c5b8}.big{fill:#ff9b66}}
+</style>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="accent"/></marker></defs>
+
+<text class="h" x="95" y="40" text-anchor="middle">YOUR DEVICES</text>
+<rect class="box" x="20" y="70" width="150" height="48" rx="10"/><text class="t" x="95" y="99" text-anchor="middle">Lights</text>
+<rect class="box" x="20" y="140" width="150" height="48" rx="10"/><text class="t" x="95" y="169" text-anchor="middle">Sensors</text>
+<rect class="box" x="20" y="210" width="150" height="48" rx="10"/><text class="t" x="95" y="239" text-anchor="middle">Plugs</text>
+<rect class="box" x="20" y="280" width="150" height="48" rx="10"/><text class="t" x="95" y="309" text-anchor="middle">Remotes</text>
+
+<text class="h" x="330" y="40" text-anchor="middle">COORDINATORS</text>
+<rect class="box" x="240" y="82" width="180" height="62" rx="10"/><text class="t" x="330" y="108" text-anchor="middle">USB stick</text><text class="s" x="330" y="128" text-anchor="middle">one network</text>
+<rect class="box" x="240" y="168" width="180" height="62" rx="10"/><text class="t" x="330" y="194" text-anchor="middle">Network coordinator</text><text class="s" x="330" y="214" text-anchor="middle">two radios, two networks</text>
+<rect class="box" x="240" y="254" width="180" height="62" rx="10"/><text class="t" x="330" y="280" text-anchor="middle">ESP32 board</text><text class="s" x="330" y="300" text-anchor="middle">one network</text>
+
+<path class="radio" d="M170 94 L240 113"/><path class="radio" d="M170 164 L240 199"/><path class="radio" d="M170 234 L240 199"/><path class="radio" d="M170 304 L240 285"/>
+
+<rect class="strong" x="480" y="60" width="220" height="290" rx="16"/>
+<text class="big" x="590" y="100" text-anchor="middle">zeesm</text>
+<rect class="inner" x="500" y="122" width="180" height="46" rx="8"/><text class="t" x="590" y="150" text-anchor="middle">Zigbee networks</text>
+<rect class="inner" x="500" y="180" width="180" height="46" rx="8"/><text class="t" x="590" y="208" text-anchor="middle">Device knowledge</text>
+<rect class="inner" x="500" y="238" width="180" height="46" rx="8"/><text class="t" x="590" y="266" text-anchor="middle">Backups and safety</text>
+<text class="s" x="590" y="322" text-anchor="middle">one small program</text>
+
+<path class="flow" d="M420 113 L478 150" marker-end="url(#arrow)"/><path class="flow" d="M420 199 L478 205" marker-end="url(#arrow)"/><path class="flow" d="M420 285 L478 262" marker-end="url(#arrow)"/>
+
+<text class="h" x="857" y="40" text-anchor="middle">YOUR APPS</text>
+<rect class="box" x="770" y="60" width="175" height="46" rx="10"/><text class="t" x="857" y="88" text-anchor="middle">Web app</text>
+<rect class="box" x="770" y="118" width="175" height="46" rx="10"/><text class="t" x="857" y="146" text-anchor="middle">Home Assistant</text>
+<rect class="box" x="770" y="176" width="175" height="46" rx="10"/><text class="t" x="857" y="204" text-anchor="middle">MQTT tools</text>
+<rect class="box" x="770" y="234" width="175" height="46" rx="10"/><text class="t" x="857" y="262" text-anchor="middle">AI assistants</text>
+<rect class="box" x="770" y="292" width="175" height="46" rx="10"/><text class="t" x="857" y="320" text-anchor="middle">Your scripts</text>
+<path class="line" d="M700 150 L768 83"/><path class="line" d="M700 170 L768 141"/><path class="line" d="M700 205 L768 199"/><path class="line" d="M700 240 L768 257"/><path class="line" d="M700 262 L768 315"/>
+
+<path class="radio" d="M40 400 L90 400"/><text class="s" x="100" y="405">Zigbee radio</text>
+<path class="flow" d="M250 400 L300 400" marker-end="url(#arrow)"/><text class="s" x="312" y="405">USB, serial or your home network</text>
+<path class="line" d="M590 400 L640 400"/><text class="s" x="652" y="405">web app, API, MQTT, MCP or ZHA connector</text>
+</svg>

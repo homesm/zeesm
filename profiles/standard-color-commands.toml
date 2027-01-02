@@ -1,0 +1,24 @@
+schema_version = 1
+id = "standard.color_commands"
+version = "1.0.0"
+runtime_api = 1
+vendor = "Zigbee standard"
+model = "Color remote endpoint"
+description = "Standard Color Control client commands as distinct events; physical compatibility unverified."
+mappings = []
+[[matches]]
+endpoint = 1
+input_clusters = []
+output_clusters = [768]
+[[components]]
+key = "color_actions"
+capabilities = ["zeesm.button@1"]
+[[events]]
+component = "color_actions"
+primitive = "zcl.color_commands"
+endpoint = 1
+actions = ["color_temperature_move", "color_temperature_move_up", "color_temperature_move_down", "color_temperature_move_stop", "color_temperature_step_up", "color_temperature_step_down", "stop_move_step", "move_to_hue_and_saturation", "color_hue_step_up", "color_hue_step_down", "color_saturation_step_up", "color_saturation_step_down", "move_to_color"]
+[[setup]]
+kind = "bind"
+component = "color_actions"
+cluster = 768

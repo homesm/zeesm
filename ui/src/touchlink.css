@@ -1,0 +1,12 @@
+/* Touchlink: loaded with the Touchlink view only. Colors come from the appearance variables in tokens.css. */
+.touchlink{display:grid;gap:14px;max-width:880px}
+.touchlink .toolbar{flex-wrap:wrap;gap:12px;margin:0;justify-content:flex-start}
+.touchlink label{display:grid;gap:6px;font-size:13px}
+.touchlink select,.touchlink input{font:inherit;max-width:100%}
+.touchlink-devices{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+.touchlink-device{border:var(--border-width) solid var(--border);border-radius:var(--radius-md);background:var(--surface-raised);padding:14px;min-width:0}
+.panel li.touchlink-device{margin:0}
+.touchlink-heading{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;overflow-wrap:anywhere}
+.touchlink-device dl{grid-template-columns:110px 1fr;gap:8px;margin:12px 0}
+.touchlink-hue summary{cursor:pointer;font-weight:600}
+.touchlink-hue>label{margin-top:10px}

@@ -1,0 +1,19 @@
+[package]
+name = "zigbee-host-stack"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+license = "Apache-2.0"
+description = "ZigbeeHostStack: an I/O-independent Zigbee coordinator and Trust Center stack for 802.15.4 radio co-processors"
+publish = false
+
+[dependencies]
+aes = "0.8"
+ccm = { version = "0.5", default-features = false }
+# Zigbee 4.0 dynamic link key negotiation (SPEKE over Curve25519, SHA-256 and HMAC-SHA-256).
+hmac = "0.13"
+sha2 = "0.11"
+x25519-dalek = { version = "3", default-features = false }
+
+[lints.rust]
+unsafe_code = "forbid"

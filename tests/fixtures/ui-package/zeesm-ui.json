@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "api_major": 1,
+  "package_version": "0.1.0-test",
+  "entry": "index.html",
+  "files": [
+    {
+      "path": "index.html",
+      "size": 127,
+      "sha256": "0bb6c0bb3b80c66c2df641500558cd54ac36b83fde667ea41e7de4d056b78557"
+    },
+    {
+      "path": "index.html.gz",
+      "size": 125,
+      "sha256": "18ccf89d21c205644a945eecde3214e503ef3c3f879a701e108f78b0dc7e4bc3"
+    },
+    {
+      "path": "index.html.br",
+      "size": 89,
+      "sha256": "c005786af66cce42c51453e2a9bd287f85e71b0a78074c4c2971bd64ee786467"
+    },
+    {
+      "path": "assets/app-12345678.js",
+      "size": 52,
+      "sha256": "f51c389e37be600e8a8e0a9ee647b1e97560f69140b611169768511cf76b8638"
+    },
+    {
+      "path": "assets/app-12345678.js.gz",
+      "size": 62,
+      "sha256": "565860dbc31a3f065c736f1e6c0ed90bbf5d50c1de2068a18046b79933ecd428"
+    },
+    {
+      "path": "assets/app-12345678.js.br",
+      "size": 54,
+      "sha256": "5342fc81a814310d7f1467f1c683c8b937e3f279715c0ce7b97b3cd495880838"
+    }
+  ]
+}

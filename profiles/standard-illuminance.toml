@@ -1,0 +1,31 @@
+schema_version = 1
+id = "standard.illuminance"
+version = "1.1.0"
+runtime_api = 1
+vendor = "Zigbee standard"
+model = "Illuminance endpoint"
+description = "Standard illuminance mapping. Emulator tested; physical compatibility unverified."
+[[matches]]
+endpoint = 1
+input_clusters = [1024]
+[[components]]
+key = "illuminance"
+capabilities = ["zeesm.illuminance@1"]
+[[mappings]]
+component = "illuminance"
+capability = "zeesm.illuminance@1"
+primitive = "zcl.illuminance"
+endpoint = 1
+cluster = 1024
+attribute = 0
+[[setup]]
+kind = "bind"
+component = "illuminance"
+cluster = 1024
+[[setup]]
+kind = "report"
+component = "illuminance"
+property = "illuminance"
+minimum_interval_s = 10
+maximum_interval_s = 3600
+change_raw = 500

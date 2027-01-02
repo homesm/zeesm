@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 260" role="img" aria-labelledby="title desc">
+<title id="title">An ESP32 coordinator with zeesm</title>
+<desc id="desc">Zigbee devices talk by radio to an ESP32 board running the espzb firmware, which is built on Espressif's Zigbee SDK. The board connects to zeesm over USB, serial or the network, and zeesm's own driver for it gives it the same device support as any other coordinator.</desc>
+<style>
+.box{fill:#faf2ea;stroke:#c8b3a2;stroke-width:1.5}
+.strong{fill:#fde9dc;stroke:#b54a1a;stroke-width:2}
+.chip{fill:#2e231d}
+.pin{stroke:#2e231d;stroke-width:3}
+.flow{stroke:#b54a1a;stroke-width:2.5;fill:none}
+.radio{stroke:#c8b3a2;stroke-width:2;fill:none;stroke-dasharray:5 6}
+.dev{fill:#ffffff;stroke:#b54a1a;stroke-width:2}
+.accent{fill:#b54a1a}
+text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.t{fill:#2e231d;font-size:15px}
+.s{fill:#5e4f45;font-size:13px}
+.c{fill:#ffffff;font-size:13px;font-weight:700}
+.big{fill:#b54a1a;font-size:24px;font-weight:800;letter-spacing:-1px}
+@media (prefers-color-scheme:dark){
+.box{fill:#2f251f;stroke:#6e5b4e}.strong{fill:#43271a;stroke:#ff9b66}.chip{fill:#f6ece3}.pin{stroke:#f6ece3}
+.flow{stroke:#ff9b66}.radio{stroke:#6e5b4e}.dev{fill:#261e19;stroke:#ff9b66}.accent{fill:#ff9b66}
+.t{fill:#f6ece3}.s{fill:#d6c5b8}.c{fill:#1c1612}.big{fill:#ff9b66}}
+</style>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="accent"/></marker></defs>
+
+<circle class="dev" cx="70" cy="80" r="14"/><circle class="dev" cx="50" cy="150" r="14"/><circle class="dev" cx="95" cy="205" r="14"/>
+<text class="s" x="70" y="245" text-anchor="middle">Zigbee devices</text>
+<path class="radio" d="M86 84 L270 120 M66 150 L270 130 M110 200 L270 140"/>
+
+<rect class="box" x="272" y="60" width="250" height="150" rx="14"/>
+<rect class="chip" x="302" y="92" width="60" height="60" rx="6"/>
+<path class="pin" d="M310 86v-8M322 86v-8M334 86v-8M346 86v-8M310 158v8M322 158v8M334 158v8M346 158v8"/>
+<text class="c" x="332" y="127" text-anchor="middle">ESP32</text>
+<text class="t" x="378" y="104">ESP32 board</text>
+<text class="s" x="378" y="126">espzb firmware</text>
+<text class="s" x="378" y="146">on Espressif's</text>
+<text class="s" x="378" y="166">Zigbee SDK</text>
+
+<path class="flow" d="M524 135 L690 135" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+<text class="s" x="607" y="120" text-anchor="middle">USB, serial or</text>
+<text class="s" x="607" y="160" text-anchor="middle">network (TCP, TLS)</text>
+
+<rect class="strong" x="692" y="80" width="240" height="110" rx="14"/>
+<text class="big" x="812" y="122" text-anchor="middle">zeesm</text>
+<text class="s" x="812" y="148" text-anchor="middle">its own ESP32 driver,</text>
+<text class="s" x="812" y="168" text-anchor="middle">same device support</text>
+</svg>

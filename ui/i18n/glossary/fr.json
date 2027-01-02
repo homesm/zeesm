@@ -1,0 +1,230 @@
+{
+ "address": {
+  "avoid": [
+   "(?<![\\p{L}_])(?:[Tt]u|[Tt]oi|[Tt]on|[Tt]es)(?![\\p{L}_])"
+  ],
+  "use": "vous (formal)"
+ },
+ "exceptions": [
+  {
+   "reason": "Here “backup” names the backup radio that takes over the network, not a backup copy.",
+   "term": "backup",
+   "text": "{coordinator} · backup for {network}"
+  },
+  {
+   "reason": "An operating-system serial device (périphérique série), not a Zigbee device.",
+   "term": "device",
+   "text": "Serial device path"
+  },
+  {
+   "reason": "An operating-system serial device (périphérique série), not a Zigbee device.",
+   "term": "device",
+   "text": "USB serial device"
+  }
+ ],
+ "locale": "fr",
+ "same_as_english": [
+  "Action",
+  "Application",
+  "Batteries",
+  "Broker",
+  "Build {commit}",
+  "Cluster",
+  "Cluster {cluster} → {destination}",
+  "Code",
+  "Compact",
+  "Configuration",
+  "Diagnostic",
+  "Diagnostics",
+  "Export {status}",
+  "Firmware",
+  "Image",
+  "Important",
+  "Info",
+  "Maintenance",
+  "Mode",
+  "Normal",
+  "Notifications",
+  "Orange",
+  "Page {page} / {pages}",
+  "Parent",
+  "Port",
+  "Radio",
+  "Radio {name}",
+  "Radio {number}",
+  "Radios",
+  "Reporting",
+  "Saturation",
+  "Saturation (%)",
+  "Signal",
+  "Stable",
+  "Standard",
+  "Style",
+  "Thermostat",
+  "Trace",
+  "Turquoise",
+  "Type",
+  "Version",
+  "Version {version}",
+  "Version {version} · {size} KiB",
+  "Vibration",
+  "Wi-Fi {channel}",
+  "local",
+  "minutes",
+  "{count} minutes",
+  "{count} radios",
+  "{hours} h {minutes} min",
+  "{minutes} min"
+ ],
+ "schema_version": 1,
+ "terms": {
+  "Zigbee network": {
+   "avoid": [],
+   "match": "réseaux? Zigbee",
+   "use": "réseau Zigbee"
+  },
+  "backup": {
+   "avoid": [],
+   "match": "sauvegard",
+   "use": "sauvegarde"
+  },
+  "backup radio": {
+   "avoid": [],
+   "match": "secours",
+   "use": "radio de secours"
+  },
+  "binding": {
+   "avoid": [],
+   "match": "liaison",
+   "use": "liaison"
+  },
+  "channel": {
+   "avoid": [],
+   "match": "canal|canaux",
+   "use": "canal"
+  },
+  "connector": {
+   "avoid": [],
+   "match": "connecteur",
+   "use": "connecteur"
+  },
+  "coordinator": {
+   "avoid": [],
+   "match": "coordinateur",
+   "use": "coordinateur"
+  },
+  "credential": {
+   "avoid": [],
+   "match": "identifiant",
+   "use": "identifiant"
+  },
+  "device": {
+   "avoid": [
+    "dispositif"
+   ],
+   "match": "appareil",
+   "use": "appareil"
+  },
+  "encrypted": {
+   "avoid": [
+    "(?<![\\p{L}_])crypt"
+   ],
+   "match": "chiffr",
+   "use": "chiffré"
+  },
+  "end device": {
+   "avoid": [],
+   "match": "terminal|terminaux",
+   "use": "appareil terminal"
+  },
+  "firmware": {
+   "avoid": [
+    "micrologiciel"
+   ],
+   "match": "firmware",
+   "use": "firmware"
+  },
+  "gateway": {
+   "avoid": [],
+   "match": "passerelle",
+   "use": "passerelle"
+  },
+  "group": {
+   "avoid": [],
+   "match": "groupe",
+   "use": "groupe"
+  },
+  "install code": {
+   "avoid": [],
+   "match": "codes? d['’]installation",
+   "use": "code d'installation"
+  },
+  "interview": {
+   "avoid": [],
+   "match": "interrog",
+   "use": "interroger"
+  },
+  "network": {
+   "avoid": [],
+   "match": "réseau",
+   "use": "réseau"
+  },
+  "network key": {
+   "avoid": [],
+   "match": "clés? (?:du |de )?réseau",
+   "use": "clé réseau"
+  },
+  "operation": {
+   "avoid": [],
+   "match": "opération",
+   "use": "opération"
+  },
+  "pairing": {
+   "avoid": [
+    "jumel",
+    "(?<![\\p{L}_])associ"
+   ],
+   "match": "appair",
+   "use": "appairer"
+  },
+  "profile": {
+   "avoid": [],
+   "match": "profil",
+   "use": "profil"
+  },
+  "radio": {
+   "avoid": [],
+   "match": "radio",
+   "use": "radio"
+  },
+  "router": {
+   "avoid": [],
+   "match": "routeur",
+   "use": "routeur"
+  },
+  "scene": {
+   "avoid": [],
+   "match": "scène",
+   "use": "scène"
+  },
+  "setting": {
+   "avoid": [
+    "réglage"
+   ],
+   "match": "paramètre|paramétr",
+   "use": "paramètre"
+  },
+  "snapshot": {
+   "avoid": [],
+   "match": "instantané",
+   "use": "instantané"
+  },
+  "topic": {
+   "avoid": [
+    "(?<![\\p{L}_])topics?(?![\\p{L}_])"
+   ],
+   "match": "sujet",
+   "use": "sujet"
+  }
+ }
+}

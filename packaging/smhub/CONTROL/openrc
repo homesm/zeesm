@@ -1,0 +1,37 @@
+#!/sbin/openrc-run
+# OpenRC service for the zeesm Zigbee system manager on SMHUB.
+
+description="zeesm Zigbee system manager"
+
+supervisor="supervise-daemon"
+# The log is a file the hub's web interface shows, so no terminal colours.
+supervise_daemon_args="--env NO_COLOR=1"
+command="/opt/zeesm/bin/zeesm"
+command_args="serve --config /opt/zeesm/etc/zeesm.toml"
+command_user="smlight:smlight"
+pidfile="/var/run/zeesm.pid"
+output_log="/var/log/zeesm.log"
+error_log="/var/log/zeesm.log"
+umask="0077"
+# Shutdown writes recovery checkpoints and may take 45 seconds.
+retry="TERM/60/KILL/5"
+
+depend() {
+	need localmount net
+	use mosquitto
+	after api-ready
+	provide zeesm
+}
+
+start_pre() {
+	checkpath -d --mode 0750 --owner smlight:smlight /run/zeesm
+	checkpath -d --mode 0700 --owner smlight:smlight /opt/zeesm/data
+	checkpath -f --mode 0644 --owner smlight:smlight /var/log/zeesm.log
+
+	if [ ! -f /opt/zeesm/etc/zeesm.toml ]; then
+		eerror "Configuration file /opt/zeesm/etc/zeesm.toml does not exist"
+		return 1
+	fi
+
+	return 0
+}

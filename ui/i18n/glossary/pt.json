@@ -1,0 +1,186 @@
+{
+ "address": {
+  "avoid": [
+   "(?<![\\p{L}_])(?:[Tt]u|[Tt]eu|[Tt]ua|[Tt]eus|[Tt]uas|[Vv]ocê|[Vv]ocês)(?![\\p{L}_])"
+  ],
+  "use": "implicit third person (no tu or você)"
+ },
+ "exceptions": [
+  {
+   "reason": "Here “backup” names the backup radio that takes over the network, not a backup copy.",
+   "term": "backup",
+   "text": "{coordinator} · backup for {network}"
+  }
+ ],
+ "locale": "pt",
+ "same_as_english": [
+  "Beta",
+  "Broker",
+  "Chip",
+  "Cluster",
+  "Cluster {cluster} → {destination}",
+  "Driver",
+  "Driver: {driver}",
+  "Endpoint",
+  "Firmware",
+  "Gateway",
+  "Gateway / {section}",
+  "Normal",
+  "Offline",
+  "Online",
+  "Router",
+  "Wi-Fi {channel}",
+  "local",
+  "offline",
+  "online",
+  "{count} bytes",
+  "{hours} h {minutes} min",
+  "{minutes} min",
+  "{part} (endpoint {endpoint})"
+ ],
+ "schema_version": 1,
+ "terms": {
+  "Zigbee network": {
+   "avoid": [],
+   "match": "redes? Zigbee",
+   "use": "rede Zigbee"
+  },
+  "backup": {
+   "avoid": [],
+   "match": "cópias? de segurança",
+   "use": "cópia de segurança"
+  },
+  "backup radio": {
+   "avoid": [],
+   "match": "reserva",
+   "use": "rádio de reserva"
+  },
+  "binding": {
+   "avoid": [],
+   "match": "associaç",
+   "use": "associação"
+  },
+  "channel": {
+   "avoid": [],
+   "match": "canal|canais",
+   "use": "canal"
+  },
+  "connector": {
+   "avoid": [],
+   "match": "conector",
+   "use": "conector"
+  },
+  "coordinator": {
+   "avoid": [],
+   "match": "coordenador",
+   "use": "coordenador"
+  },
+  "credential": {
+   "avoid": [],
+   "match": "credencia",
+   "use": "credencial"
+  },
+  "device": {
+   "avoid": [],
+   "match": "dispositivo",
+   "use": "dispositivo"
+  },
+  "encrypted": {
+   "avoid": [
+    "cifrad"
+   ],
+   "match": "encripta",
+   "use": "encriptado"
+  },
+  "end device": {
+   "avoid": [],
+   "match": "finais|final",
+   "use": "dispositivo final"
+  },
+  "firmware": {
+   "avoid": [],
+   "match": "firmware",
+   "use": "firmware"
+  },
+  "gateway": {
+   "avoid": [],
+   "match": "gateway",
+   "use": "gateway"
+  },
+  "group": {
+   "avoid": [],
+   "match": "grupo",
+   "use": "grupo"
+  },
+  "install code": {
+   "avoid": [],
+   "match": "códigos? de instalação",
+   "use": "código de instalação"
+  },
+  "interview": {
+   "avoid": [],
+   "match": "entrevist",
+   "use": "entrevista"
+  },
+  "network": {
+   "avoid": [],
+   "match": "(?<![\\p{L}_])redes?(?![\\p{L}_])",
+   "use": "rede"
+  },
+  "network key": {
+   "avoid": [],
+   "match": "chaves? de rede",
+   "use": "chave de rede"
+  },
+  "operation": {
+   "avoid": [],
+   "match": "operaç",
+   "use": "operação"
+  },
+  "pairing": {
+   "avoid": [
+    "parear",
+    "pareamento"
+   ],
+   "match": "emparelh",
+   "use": "emparelhar"
+  },
+  "profile": {
+   "avoid": [],
+   "match": "perfi[ls]",
+   "use": "perfil"
+  },
+  "radio": {
+   "avoid": [],
+   "match": "rádio",
+   "use": "rádio"
+  },
+  "router": {
+   "avoid": [],
+   "match": "router",
+   "use": "router"
+  },
+  "scene": {
+   "avoid": [],
+   "match": "cena",
+   "use": "cena"
+  },
+  "setting": {
+   "avoid": [],
+   "match": "definiç",
+   "use": "definição"
+  },
+  "snapshot": {
+   "avoid": [
+    "(?<![\\p{L}_])snapshots?(?![\\p{L}_])"
+   ],
+   "match": "instantâne",
+   "use": "instantâneo"
+  },
+  "topic": {
+   "avoid": [],
+   "match": "tópico",
+   "use": "tópico"
+  }
+ }
+}

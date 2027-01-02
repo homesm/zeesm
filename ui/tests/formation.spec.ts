@@ -1,0 +1,35 @@
+import {test,expect} from '@playwright/test';
+import {spawn,type ChildProcess} from 'node:child_process';
+import {mkdtemp,writeFile,mkdir,access,rm} from 'node:fs/promises';
+import {join,resolve} from 'node:path';
+import {tmpdir} from 'node:os';
+import {randomBytes} from 'node:crypto';
+import {stopChildren} from './processes';
+const network='e54edb54-3735-40da-9c67-a83e2e138041',url='http://127.0.0.1:18844';
+const token=randomBytes(32).toString('hex');let dir='';const children:ChildProcess[]=[];
+test.beforeAll(async()=>{
+  if(!process.env.ESPZB_REFERENCE)throw Error('ESPZB_REFERENCE is required for the independent NCP simulator');
+  dir=await mkdtemp(join(tmpdir(),'zeesm-creation-ui-'));await mkdir(join(dir,'ncp'));await writeFile(join(dir,'token'),token,{mode:0o600});
+  children.push(spawn(process.env.ESPZB_NODE||process.execPath,['../tests/fixtures/espzb-server.mjs','19144','19145',join(dir,'ready'),join(dir,'ncp'),'blank'],{stdio:'inherit'}));
+  await expect.poll(async()=>{try{await access(join(dir,'ready'));return true}catch{return false}}).toBe(true);
+  await writeFile(join(dir,'config.toml'),`data_dir=${JSON.stringify(join(dir,'data'))}\n[api]\nunix_socket=""\nlisten="127.0.0.1:18844"\ntoken_file=${JSON.stringify(join(dir,'token'))}\n[ui]\nenabled=true\nassets_dir=${JSON.stringify(resolve('dist'))}\n[[networks]]\nid="${network}"\nname="Living room network"\nbackend="espzb"\ntransport="tcp:127.0.0.1:19144"\nmode="attach"\nautostart=false\n`);
+  children.push(spawn('../target/debug/zeesm',['serve','--config',join(dir,'config.toml')],{stdio:'inherit'}));
+  await expect.poll(async()=>{try{return(await(await fetch(`${url}/api/v1/networks/${network}`,{headers:{Authorization:'Bearer '+token}})).json()).state}catch{return ''}}).toBe('stopped');
+});
+test.afterAll(async()=>{await stopChildren(children);if(dir)await rm(dir,{recursive:true,force:true})});
+test('create a Zigbee network, verify progress, start it and pair simulated devices',async({page})=>{
+  const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));await page.setViewportSize({width:1440,height:1100});
+  await page.goto(url);await page.getByRole('button', {name: 'Sign in with an API credential'}).click(); await page.getByLabel('API credential',{exact:true}).fill(token);await page.getByRole('button',{name:'Connect',exact:true}).click();
+  await page.getByRole('button',{name:'Networks',exact:true}).click();await page.getByRole('button',{name:'Create network',exact:true}).click();
+  const screen=page.getByRole('region',{name:'Network creation',exact:true});await screen.getByRole('combobox',{name:'Zigbee channel',exact:true}).selectOption('20');
+  await screen.getByRole('button',{name:'Review creation',exact:true}).click();
+  const review=page.getByRole('alertdialog',{name:'Create Living room network?',exact:true});
+  await expect(review).toContainText('Living room network · Channel 20 · PAN generated automatically');await page.screenshot({path:'test-results/network-creation-review.png',fullPage:true});
+  await review.getByRole('button',{name:'Create on blank coordinator',exact:true}).click();
+  await expect(screen.getByRole('article',{name:'Creation operation'}).getByRole('status')).toContainText('running');await page.screenshot({path:'test-results/network-creation-progress.png',fullPage:true});
+  await expect(screen.getByRole('heading',{name:'Network created',exact:true})).toBeVisible();await page.screenshot({path:'test-results/network-creation-ready.png',fullPage:true});
+  await page.reload();await page.getByRole('button',{name:'Networks',exact:true}).click();
+  const card=page.getByRole('article',{name:'Living room network',exact:true});await card.getByRole('button',{name:'Start network',exact:true}).click();await expect(card.locator('.badge')).toHaveText('Running');
+  await card.getByRole('button',{name:'Open pairing for 1 minute',exact:true}).click();await page.getByRole('button',{name:'Devices',exact:true}).click();
+  await expect(page.getByRole('button',{name:/Turn .* on/,exact:false})).toBeVisible();await page.screenshot({path:'test-results/network-creation-paired.png',fullPage:true});expect(errors).toEqual([]);
+});

@@ -1,0 +1,10 @@
+#!/bin/sh
+# Stops the service before removal or upgrade.
+
+. /usr/lib/smhub/service-helpers.sh
+
+PKG_NAME="zeesm"
+
+pkg_service_stop "${PKG_NAME}"
+
+exit 0

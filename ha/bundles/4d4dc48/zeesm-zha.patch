@@ -1,0 +1,1242 @@
+--- a/homeassistant/components/zha/__init__.py
++++ b/homeassistant/components/zha/__init__.py
+@@ -144,6 +144,9 @@
+ 
+     Will automatically load components to support devices found on the network.
+     """
++    if "zeesm_remote" in config_entry.data:
++        from .remote.adapter import async_setup_remote
++        return await async_setup_remote(hass, config_entry)
+ 
+     # Try to perform an in-place migration if we detect that the device path can be made
+     # unique
+@@ -289,6 +292,9 @@
+ 
+ async def async_unload_entry(hass: HomeAssistant, config_entry: ConfigEntry) -> bool:
+     """Unload ZHA config entry."""
++    if "zeesm_remote" in config_entry.data:
++        from .remote.adapter import async_unload_remote
++        return await async_unload_remote(hass, config_entry)
+     if not await hass.config_entries.async_unload_platforms(config_entry, PLATFORMS):
+         return False
+ 
+@@ -310,6 +316,8 @@
+ 
+ async def async_migrate_entry(hass: HomeAssistant, config_entry: ConfigEntry) -> bool:
+     """Migrate old entry."""
++    if "zeesm_remote" in config_entry.data:
++        return True
+     _LOGGER.debug(
+         "Migrating from version %s.%s",
+         config_entry.version,
+--- a/homeassistant/components/zha/config_flow.py
++++ b/homeassistant/components/zha/config_flow.py
+@@ -784,6 +784,9 @@
+         config_entry: ConfigEntry,
+     ) -> OptionsFlow:
+         """Create the options flow."""
++        if "zeesm_remote" in config_entry.data:
++            from .remote.flow import RemoteOptionsFlow
++            return RemoteOptionsFlow(config_entry)
+         return ZhaOptionsFlowHandler(config_entry)
+ 
+     @override
+@@ -791,7 +794,11 @@
+         self, user_input: dict[str, Any] | None = None
+     ) -> ConfigFlowResult:
+         """Handle a ZHA config flow start."""
+-        return await self.async_step_choose_serial_port(user_input)
++        return self.async_show_menu(step_id="user", menu_options=["choose_serial_port", "zeesm"])
++
++    async def async_step_zeesm(self, user_input=None):
++        from .remote.flow import async_step_zeesm
++        return await async_step_zeesm(self, user_input)
+ 
+     async def async_step_confirm(
+         self, user_input: dict[str, Any] | None = None
+--- /dev/null
++++ b/homeassistant/components/zha/remote/__init__.py
+@@ -0,0 +1,5 @@
++"""zeesm remote gateway for the versioned Home Assistant ZHA patch bundle."""
++
++from .client import Gateway, RemoteError
++
++__all__ = ["Gateway", "RemoteError"]
+--- /dev/null
++++ b/homeassistant/components/zha/remote/adapter.py
+@@ -0,0 +1,128 @@
++"""Bindings to the pinned HA integration; imported only by patched HA."""
++
++import asyncio
++import aiohttp
++from collections import defaultdict
++from contextlib import suppress
++from types import SimpleNamespace
++
++from zigpy.types import EUI64
++
++from homeassistant.const import EVENT_HOMEASSISTANT_STOP, Platform
++from homeassistant.exceptions import ConfigEntryNotReady, HomeAssistantError
++from homeassistant.helpers.aiohttp_client import async_get_clientsession
++from homeassistant.helpers import device_registry as dr
++from homeassistant.helpers.dispatcher import async_dispatcher_send
++
++from ..helpers import EntityData, EntityReference, SIGNAL_ADD_ENTITIES, SIGNAL_REMOVE_ENTITY, get_zha_data
++from .client import Gateway, RemoteError
++
++PLATFORMS = (Platform.SWITCH, Platform.SENSOR, Platform.BINARY_SENSOR, Platform.NUMBER)
++
++
++class HAGateway(Gateway):
++    async def execute(self, *args, **kwargs):
++        try:
++            return await super().execute(*args, **kwargs)
++        except RemoteError as error:
++            raise HomeAssistantError(f"zeesm: {error.code}; operation={error.operation_id or 'not received'}") from error
++
++
++class DeviceProxy:
++    def __init__(self, gateway_proxy, remote):
++        self.gateway_proxy = gateway_proxy
++        self.remote = remote
++        self.device = SimpleNamespace(ieee=EUI64.convert(remote.ieee))
++
++    @property
++    def device_info(self):
++        return self.remote.device_info
++
++
++class GatewayProxy:
++    def __init__(self, hass, config_entry, gateway):
++        self.hass, self.config_entry, self.gateway = hass, config_entry, gateway
++        self.device_proxies = {}
++        self.ha_entity_refs = defaultdict(list)
++        self.task = None
++        self._unsub = gateway.subscribe(self._event)
++        self._loaded = False
++
++    def register_entity_reference(self, ha_entity_id, entity_data, remove_future):
++        self.ha_entity_refs[entity_data.device_proxy.device.ieee].append(EntityReference(ha_entity_id, entity_data, remove_future))
++
++    def remove_entity_reference(self, entity):
++        ieee = entity.entity_data.device_proxy.device.ieee
++        self.ha_entity_refs[ieee] = [ref for ref in self.ha_entity_refs[ieee] if ref.ha_entity_id != entity.entity_id]
++
++    def _add(self, entity):
++        device = self.gateway.devices[entity.resource_id]
++        ieee = EUI64.convert(device.ieee)
++        proxy = self.device_proxies.get(ieee)
++        if proxy is None:
++            proxy = self.device_proxies[ieee] = DeviceProxy(self, device)
++        else:
++            proxy.remote = device
++        info = proxy.device_info
++        dr.async_get(self.hass).async_get_or_create(config_entry_id=self.config_entry.entry_id,
++            connections={(dr.CONNECTION_ZIGBEE, device.ieee)}, identifiers={("zha", device.ieee)},
++            name=info["name"], manufacturer=info["manufacturer"], model=info["model"])
++        get_zha_data(self.hass).platforms[Platform(entity.PLATFORM)].append(EntityData(entity=entity, device_proxy=proxy))
++        if self._loaded:
++            async_dispatcher_send(self.hass, SIGNAL_ADD_ENTITIES)
++
++    def _event(self, kind, value):
++        if kind == "entity_added":
++            self._add(value)
++        elif kind == "entity_removed":
++            async_dispatcher_send(self.hass, f"{SIGNAL_REMOVE_ENTITY}_{value.PLATFORM}_{value.state.unique_id}")
++        elif kind == "device_event":
++            self.hass.bus.async_fire("zha_event", {"zeesm_event": value})
++
++    async def shutdown(self, *_):
++        self._unsub()
++        await self.gateway.close()
++        if self.task:
++            self.task.cancel()
++            with suppress(asyncio.CancelledError):
++                await self.task
++
++
++async def async_setup_remote(hass, config_entry):
++    from .. import websocket_api
++    remote = {**config_entry.data["zeesm_remote"], **config_entry.options.get("zeesm_remote", {})}
++    gateway = HAGateway(async_get_clientsession(hass), remote["url"], remote["token"],
++        networks=[remote["network_id"]], identity_map=remote.get("identity_map", {}))
++    try:
++        await gateway.connect()
++    except (RemoteError, aiohttp.ClientError, OSError, ValueError, TimeoutError) as error:
++        await gateway.close()
++        raise ConfigEntryNotReady("zeesm remote gateway could not be synchronized") from error
++    data = get_zha_data(hass)
++    data.config_entry = config_entry
++    proxy = data.gateway_proxy = GatewayProxy(hass, config_entry, gateway)
++    config_entry.async_on_unload(proxy.shutdown)
++    config_entry.async_on_unload(hass.bus.async_listen_once(EVENT_HOMEASSISTANT_STOP, proxy.shutdown))
++    async def reload_entry(hass, entry):
++        await hass.config_entries.async_reload(entry.entry_id)
++    config_entry.async_on_unload(config_entry.add_update_listener(reload_entry))
++    for entity in gateway.entities.values():
++        proxy._add(entity)
++    websocket_api.async_load_api(hass)
++    await hass.config_entries.async_forward_entry_setups(config_entry, PLATFORMS)
++    proxy._loaded = True
++    async_dispatcher_send(hass, SIGNAL_ADD_ENTITIES)
++    proxy.task = config_entry.async_create_background_task(hass, gateway.run(), "zeesm-zha-remote")
++    return True
++
++
++async def async_unload_remote(hass, config_entry):
++    data = get_zha_data(hass)
++    if not await hass.config_entries.async_unload_platforms(config_entry, PLATFORMS):
++        return False
++    if data.gateway_proxy:
++        await data.gateway_proxy.shutdown()
++    data.gateway_proxy = data.config_entry = None
++    for platform in PLATFORMS:
++        data.platforms.pop(platform, None)
++    return True
+--- /dev/null
++++ b/homeassistant/components/zha/remote/client.py
+@@ -0,0 +1,385 @@
++"""Authenticated RPC, atomic snapshots and reconnect without actuation replay."""
++
++import asyncio
++from collections import OrderedDict
++from contextlib import suppress
++from datetime import datetime, timedelta, timezone
++import ipaddress
++import json
++import random
++from uuid import UUID, uuid4
++
++import aiohttp
++from yarl import URL
++
++from .model import Device, Entity
++
++
++class RemoteError(Exception):
++    def __init__(self, code: str, message: str, operation_id: str | None = None):
++        super().__init__(message)
++        self.code = code
++        self.operation_id = operation_id
++
++
++def endpoint(value: str) -> URL:
++    url = URL(value)
++    if url.scheme not in ("ws", "wss") or not url.host or url.user or url.password or url.query or url.fragment:
++        raise ValueError("explicit ws/wss endpoint without credentials or query required")
++    if url.path != "/api/v1/zha/ws":
++        raise ValueError("ZHA endpoint path must be /api/v1/zha/ws")
++    if url.scheme == "ws":
++        try:
++            local = ipaddress.ip_address(url.host).is_loopback
++        except ValueError:
++            local = url.host == "localhost"
++        if not local:
++            raise ValueError("remote connections require wss with certificate verification")
++    return url
++
++
++def decode(text):
++    def reject(_):
++        raise ValueError("non-finite JSON number")
++    value = json.loads(text, parse_constant=reject)
++    if not isinstance(value, dict) or value.get("jsonrpc") != "2.0":
++        raise ValueError("invalid RPC envelope")
++    return value
++
++
++class Gateway:
++    """Use HA's shared ClientSession. No radio, database or background polling."""
++
++    def __init__(self, session: aiohttp.ClientSession, url: str, token: str, *,
++                 networks=(), identity_map=None):
++        self.session, self.url = session, endpoint(url)
++        self._token = token
++        self.filter = {"networks": [str(UUID(n)) for n in networks]}
++        self.identity_map = dict(identity_map or {})
++        if len(self.identity_map) > 32768 or len(set(self.identity_map.values())) != len(self.identity_map):
++            raise ValueError("identity map is oversized or has duplicate unique IDs")
++        if any(not isinstance(v, str) or not 1 <= len(v) <= 256 for v in self.identity_map.values()):
++            raise ValueError("invalid registry unique ID")
++        self.resources, self.networks, self.observations = {}, {}, {}
++        self.groups, self.bindings, self.scenes = {}, {}, {}
++        self.devices, self.entities = {}, {}
++        self.cursor = None
++        self.connected = False
++        self._ws = self._reader = self._consumer = None
++        self._events = asyncio.Queue(maxsize=8)
++        self._pending, self._waiters = {}, {}
++        self._operations = OrderedDict()
++        self._listeners = []
++        self._staging = None
++        self._ready = asyncio.Event()
++        self._closed = False
++        self._device_limit = 1000
++        self._by_path = {}
++        self._commands = 0
++
++    def subscribe(self, callback):
++        if len(self._listeners) >= 64:
++            raise ValueError("gateway listener budget exhausted")
++        self._listeners.append(callback)
++        return lambda: self._listeners.remove(callback) if callback in self._listeners else None
++
++    def _emit(self, kind, value):
++        for callback in tuple(self._listeners):
++            callback(kind, value)
++
++    async def rpc(self, method, params, timeout=5):
++        if self._ws is None or self._ws.closed:
++            raise RemoteError("disconnected", "remote gateway is unavailable")
++        if len(self._pending) >= 32:
++            raise RemoteError("resource_limit", "32 in-flight RPC requests allowed")
++        request_id = str(uuid4())
++        body = json.dumps({"jsonrpc": "2.0", "id": request_id, "method": method, "params": params}, allow_nan=False)
++        if len(body.encode()) > 262144:
++            raise ValueError("RPC message budget exceeded")
++        future = asyncio.get_running_loop().create_future()
++        self._pending[request_id] = future
++        try:
++            async with asyncio.timeout(timeout):
++                await self._ws.send_str(body)
++                return await future
++        except TimeoutError as exc:
++            raise RemoteError("unknown", "RPC timed out; an admitted command is not replayed") from exc
++        finally:
++            self._pending.pop(request_id, None)
++
++    async def _read(self):
++        try:
++            async for message in self._ws:
++                if message.type != aiohttp.WSMsgType.TEXT:
++                    raise RemoteError("disconnected", "remote gateway connection ended")
++                value = decode(message.data)
++                if "id" in value:
++                    future = self._pending.get(value["id"])
++                    if future and not future.done():
++                        if "error" in value:
++                            error = value["error"]
++                            future.set_exception(RemoteError(error.get("data", {}).get("code", "rpc_error"), error["message"]))
++                        else:
++                            future.set_result(value["result"])
++                else:
++                    # Yield to the consumer even when many frames arrived in one read.
++                    # This remains bounded and disconnects a persistently slow consumer.
++                    await asyncio.wait_for(self._events.put(value), timeout=2)
++        finally:
++            for future in tuple(self._pending.values()):
++                if not future.done():
++                    future.set_exception(RemoteError("unknown", "connection lost; command outcome may be uncertain"))
++            if self._events.full():
++                while not self._events.empty():
++                    self._events.get_nowait()
++            self._events.put_nowait(None)
++
++    async def connect(self):
++        if self._ws is not None:
++            raise RuntimeError("gateway already connected")
++        self._ready.clear()
++        self._staging = None
++        self._events = asyncio.Queue(maxsize=8)
++        try:
++            self._ws = await self.session.ws_connect(self.url, protocols=("zeesm.zha.v1",),
++                headers={"Authorization": f"Bearer {self._token}"}, max_msg_size=262144,
++                heartbeat=30, autoclose=True, autoping=True)
++            if self._ws.protocol != "zeesm.zha.v1":
++                raise RemoteError("incompatible_version", "ZHA WebSocket subprotocol missing")
++            self._reader = asyncio.create_task(self._read())
++            hello = await self.rpc("zha.hello", {"rpc_major": 1, "entity_schema": 1})
++            if hello["rpc_major"] != 1 or hello["entity_schema"] != 1:
++                raise RemoteError("incompatible_version", "unsupported ZHA RPC/entity schema")
++            self._device_limit = min(1000, int(hello["server"]["limits"]["devices"]))
++            self._consumer = asyncio.create_task(self._consume())
++            params = {"filter": self.filter}
++            if self.cursor is not None:
++                params["after"] = self.cursor
++            await self.rpc("zha.subscribe", params)
++            ready = asyncio.create_task(self._ready.wait())
++            try:
++                done, _ = await asyncio.wait((ready, self._consumer), timeout=12, return_when=asyncio.FIRST_COMPLETED)
++                if self._consumer in done:
++                    await self._consumer
++                if not ready.done():
++                    raise RemoteError("snapshot_timeout", "gateway synchronization exceeded its budget")
++            finally:
++                ready.cancel()
++                with suppress(asyncio.CancelledError):
++                    await ready
++        except BaseException:
++            await self.disconnect()
++            raise
++
++    async def run(self):
++        delay = 1.0
++        while not self._closed:
++            try:
++                if self._ws is None:
++                    await self.connect()
++                delay = 1.0
++                await self._consumer
++            except (aiohttp.ClientError, OSError, TimeoutError, RemoteError, ValueError, KeyError, TypeError):
++                pass
++            finally:
++                await self.disconnect()
++            if not self._closed:
++                await asyncio.sleep(random.uniform(delay / 2, delay))
++                delay = min(30.0, delay * 2)
++
++    async def disconnect(self):
++        self.connected = False
++        for entity in self.entities.values():
++            entity.update(self.resources.get(entity.resource_id), self.observations.get(entity.descriptor["state_path"]), False)
++        self._emit("availability", False)
++        for task in (self._consumer, self._reader):
++            if task:
++                task.cancel()
++        for task in (self._consumer, self._reader):
++            if task:
++                with suppress(asyncio.CancelledError, Exception):
++                    await task
++        if self._ws:
++            await self._ws.close()
++        self._ws = self._reader = self._consumer = None
++        self._staging = None
++        for future in self._waiters.values():
++            if not future.done():
++                future.set_exception(RemoteError("unknown", "gateway disconnected after command admission"))
++        self._operations.clear()
++
++    async def close(self):
++        self._closed = True
++        await self.disconnect()
++
++    def _bound(self, data):
++        if len(data["resources"]) > self._device_limit or len(data["state"]) > 131072:
++            raise ValueError("remote inventory exceeds local budget")
++        if any(len(data[k]) > n for k, n in (("networks", 4), ("groups", 4096), ("bindings", 8192), ("scenes", 4096))):
++            raise ValueError("remote management inventory exceeds local budget")
++
++    def _reconcile(self):
++        desired = {}
++        for rid, resource in self.resources.items():
++            device = self.devices.get(rid)
++            if device is None:
++                device = self.devices[rid] = Device(resource)
++            device.resource = resource
++            for descriptor in resource["zha"]["entities"]:
++                if not resource["zha"]["exposed"]:
++                    continue
++                eid = descriptor["id"]
++                if eid in desired:
++                    raise ValueError("duplicate entity identity")
++                key = f"{rid}/{descriptor['role']}"
++                entity = self.entities.get(eid)
++                if entity is None:
++                    entity = Entity(self, resource, descriptor, self.identity_map.get(key, descriptor["unique_id"]))
++                    desired[eid] = entity
++                    self._emit("entity_added", entity)
++                else:
++                    if entity.PLATFORM != descriptor["domain"] or entity.descriptor["state_path"] != descriptor["state_path"]:
++                        raise ValueError("entity identity changed incompatibly")
++                    entity.descriptor = descriptor
++                    desired[eid] = entity
++                entity.update(resource, self.observations.get(descriptor["state_path"]), self.connected)
++                if len(desired) > 32768:
++                    raise ValueError("entity budget exceeded")
++        for eid, entity in self.entities.items():
++            if eid not in desired:
++                entity.update(None, None, False)
++                self._emit("entity_removed", entity)
++        self.entities = desired
++        self._by_path = {e.descriptor["state_path"]: e for e in desired.values()}
++        self.devices = {rid: d for rid, d in self.devices.items() if rid in self.resources}
++
++    def _advance(self, at):
++        UUID(at["epoch"])
++        if not isinstance(at["seq"], str) or not at["seq"].isdigit() or len(at["seq"]) > 20:
++            raise ValueError("invalid event cursor")
++        if self.cursor and (at["epoch"] != self.cursor["epoch"] or int(at["seq"]) < int(self.cursor["seq"])):
++            raise ValueError("event cursor is out of order")
++        self.cursor = at
++
++    async def _consume(self):
++        try:
++            await self._consume_messages()
++        finally:
++            self.connected = False
++            for entity in self.entities.values():
++                entity.update(None, None, False)
++            for future in self._waiters.values():
++                if not future.done():
++                    future.set_exception(RemoteError("unknown", "event stream lost after command admission"))
++
++    async def _consume_messages(self):
++        while (message := await self._events.get()) is not None:
++            method, params = message["method"], message["params"]
++            if method == "zha.gap":
++                self.cursor = None
++                self._staging = None
++                self.connected = False
++                self._reconcile()
++            elif method == "zha.snapshot.begin":
++                self._staging = {k: {} for k in ("networks", "resources", "state", "groups", "bindings", "scenes")}
++                self._snapshot_at = params["at"]
++            elif method == "zha.snapshot.page":
++                if self._staging is None or params["data"]["at"] != self._snapshot_at:
++                    raise ValueError("snapshot barrier mismatch")
++                for collection, values in self._staging.items():
++                    page = params["data"][collection]
++                    if collection == "state":
++                        values.update(page)
++                    else:
++                        for item in page:
++                            if item["id"] in values:
++                                raise ValueError("duplicate snapshot identity")
++                            values[item["id"]] = item
++                self._bound(self._staging)
++            elif method == "zha.snapshot.end":
++                if self._staging is None or params["at"] != self._snapshot_at:
++                    raise ValueError("snapshot end mismatch")
++                self.cursor = None
++                self._advance(params["at"])
++                self.resources, self.networks, self.observations = (self._staging[k] for k in ("resources", "networks", "state"))
++                self.groups, self.bindings, self.scenes = (self._staging[k] for k in ("groups", "bindings", "scenes"))
++                self._staging = None
++                self.connected = True
++                self._reconcile()
++            elif method == "zha.change":
++                change = params["change"]
++                self._advance(change["cursor"])
++                kind, data = change["kind"], change["data"]
++                if kind == "resource.upsert":
++                    self.resources[data["id"]] = data
++                    valid = {c["id"] for r in self.resources.values() for c in r["components"]}
++                    self.observations = {p: v for p, v in self.observations.items() if p.split("/", 1)[0] in valid}
++                    self._reconcile()
++                elif kind == "resource.removed":
++                    self.resources.pop(change["target"]["id"], None)
++                    self._reconcile()
++                elif kind == "state":
++                    for item in data["changes"]:
++                        self.observations[item["path"]] = item["observation"]
++                        if entity := self._by_path.get(item["path"]):
++                            entity.update(self.resources.get(entity.resource_id), self.observations[entity.descriptor["state_path"]], self.connected)
++                elif kind == "network":
++                    self.networks[data["id"]] = data
++                elif kind in ("group.upsert", "binding.upsert", "scene.upsert"):
++                    getattr(self, {"group": "groups", "binding": "bindings", "scene": "scenes"}[kind.split(".")[0]])[data["id"]] = data
++                elif kind in ("group.removed", "binding.removed", "scene.removed"):
++                    getattr(self, {"group": "groups", "binding": "bindings", "scene": "scenes"}[kind.split(".")[0]]).pop(change["target"]["id"], None)
++                elif kind == "operation":
++                    oid = data["operation_id"]
++                    self._operations[oid] = data
++                    while len(self._operations) > 128:
++                        self._operations.popitem(last=False)
++                    if data["status"] not in ("queued", "running") and (waiter := self._waiters.get(oid)) and not waiter.done():
++                        waiter.set_result(data)
++                elif kind == "event":
++                    self._emit("device_event", change)
++                self._bound({"resources": self.resources, "networks": self.networks, "state": self.observations, "groups": self.groups, "bindings": self.bindings, "scenes": self.scenes})
++            elif method == "zha.checkpoint":
++                self._advance(params["at"])
++                was_connected = self.connected
++                self.connected = True
++                if not was_connected:
++                    self._reconcile()
++                self._ready.set()
++            else:
++                raise ValueError("unknown ZHA notification")
++        raise RemoteError("disconnected", "ZHA stream closed")
++
++    async def command(self, component: str, action: str, arguments: dict, *, timeout_ms=30000):
++        return await self.execute({"kind":"component","id":component}, action, arguments, timeout_ms=timeout_ms)
++
++    async def execute(self, target: dict, action: str, arguments: dict, *, timeout_ms=30000, manage=False, expected_revision=None):
++        if not self.connected or self._commands >= 32:
++            raise RemoteError("unavailable", "gateway not ready or command budget exhausted")
++        self._commands += 1
++        try:
++            return await self._command(target, action, arguments, timeout_ms, manage, expected_revision)
++        finally:
++            self._commands -= 1
++
++    async def _command(self, target, action, arguments, timeout_ms, manage, expected_revision):
++        request = {"request_id": str(uuid4()), "admit_before": (datetime.now(timezone.utc) + timedelta(seconds=30)).isoformat(timespec="milliseconds").replace("+00:00", "Z"),
++                   "target": target, "action": action, "arguments": arguments, "timeout_ms": timeout_ms}
++        if expected_revision is not None:
++            request["expected_revision"] = expected_revision
++        accepted = await self.rpc("zha.manage" if manage else "zha.command", request)
++        oid = accepted["operation_id"]
++        current = self._operations.get(oid, accepted)
++        if current["status"] in ("queued", "running"):
++            future = asyncio.get_running_loop().create_future()
++            self._waiters[oid] = future
++            try:
++                async with asyncio.timeout(timeout_ms / 1000 + 5):
++                    current = await future
++            except TimeoutError as exc:
++                raise RemoteError("unknown", "command outcome timed out; inspect its operation", oid) from exc
++            finally:
++                self._waiters.pop(oid, None)
++        if current["status"] != "succeeded":
++            raise RemoteError(current["status"], "remote command did not complete successfully", oid)
++        return current
+--- /dev/null
++++ b/homeassistant/components/zha/remote/dispatch.py
+@@ -0,0 +1,69 @@
++"""Translate declared HA management calls; reject unsupported radio operations."""
++from homeassistant.exceptions import HomeAssistantError, ServiceValidationError
++from ..helpers import get_zha_data
++
++SUPPORTED = {"zha/devices", "zha/device", "zha/groups", "zha/group", "zha/devices/permit"}
++
++
++def proxy(hass):
++    data = get_zha_data(hass)
++    if data.config_entry and "zeesm_remote" in data.config_entry.data:
++        return data.gateway_proxy
++    return None
++
++
++def device_info(gateway_proxy, device):
++    refs = gateway_proxy.ha_entity_refs.get(device.device.ieee, ())
++    return {**device.device_info, "active_coordinator": False,
++            "available": device.remote.resource["availability"] == "online",
++            "entities": [{"entity_id": ref.ha_entity_id, "name": device.device_info["name"]} for ref in refs],
++            "neighbors": [], "routes": [], "lqi": None, "rssi": None,
++            "zeesm_resource_id": device.remote.resource["id"]}
++
++
++async def permit(gateway_proxy, data):
++    if any(data.get(key) is not None for key in ("ieee", "source_ieee", "install_code", "qr_code")):
++        raise HomeAssistantError("zeesm: targeted/install-code pairing is not supported by this gateway contract")
++    network = gateway_proxy.config_entry.data["zeesm_remote"]["network_id"]
++    return await gateway_proxy.gateway.execute({"kind":"network","id":network}, "network.permit_join", {"seconds":data["duration"]}, manage=True)
++
++
++async def websocket(hass, connection, msg):
++    gateway_proxy = proxy(hass)
++    if gateway_proxy is None:
++        return False
++    try:
++        kind = msg["type"]
++        if kind == "zha/devices":
++            result = [device_info(gateway_proxy, d) for d in gateway_proxy.device_proxies.values()]
++        elif kind == "zha/device":
++            device = gateway_proxy.device_proxies.get(msg["ieee"])
++            if device is None:
++                connection.send_error(msg["id"], "not_found", "ZHA device not found")
++                return True
++            result = device_info(gateway_proxy, device)
++        elif kind in ("zha/groups", "zha/group"):
++            # Canonical membership is retained in the result for recovery diagnostics.
++            groups = [{"group_id": g["zigbee_group_id"], "name": g["name"], "members": g["members"], "zeesm_group": g}
++                      for g in gateway_proxy.gateway.groups.values()]
++            result = groups if kind == "zha/groups" else next((g for g in groups if g["group_id"] == msg["group_id"]), None)
++        elif kind == "zha/devices/permit":
++            await permit(gateway_proxy, msg)
++            result = None
++        else:
++            connection.send_error(msg["id"], "not_supported", "This ZHA management operation has no declared zeesm mapping")
++            return True
++        connection.send_result(msg["id"], result)
++    except (HomeAssistantError, KeyError, ValueError) as error:
++        connection.send_error(msg["id"], "zeesm_error", str(error))
++    return True
++
++
++async def service(call):
++    gateway_proxy = proxy(call.hass)
++    if gateway_proxy is None:
++        return False
++    if call.service == "permit":
++        await permit(gateway_proxy, call.data)
++        return True
++    raise ServiceValidationError("This ZHA service has no declared zeesm mapping")
+--- /dev/null
++++ b/homeassistant/components/zha/remote/flow.py
+@@ -0,0 +1,67 @@
++"""Explicit remote gateway setup; credentials remain in HA config storage."""
++import aiohttp
++import probatio
++from uuid import UUID
++
++from homeassistant.config_entries import OptionsFlow
++from homeassistant.helpers.aiohttp_client import async_get_clientsession
++from homeassistant.helpers.selector import TextSelector, TextSelectorConfig, TextSelectorType
++
++from .client import Gateway, RemoteError
++
++
++def schema(defaults=None):
++    defaults = defaults or {}
++    return probatio.Schema({
++        probatio.Required("url", default=defaults.get("url", "wss://gateway.example/api/v1/zha/ws")): str,
++        probatio.Required("network_id", default=defaults.get("network_id", "")): str,
++        probatio.Required("token"): TextSelector(TextSelectorConfig(type=TextSelectorType.PASSWORD)),
++    })
++
++
++async def check(hass, settings):
++    network = str(UUID(settings["network_id"]))
++    gateway = Gateway(async_get_clientsession(hass), settings["url"], settings["token"], networks=[network])
++    try:
++        await gateway.connect()
++        if network not in gateway.networks:
++            raise ValueError("network outside credential grants")
++        return gateway.networks[network]["name"]
++    finally:
++        await gateway.close()
++
++
++async def async_step_zeesm(flow, user_input=None):
++    if flow.hass.config_entries.async_entries("zha", include_ignore=False):
++        return flow.async_abort(reason="already_configured")
++    errors = {}
++    if user_input is not None:
++        try:
++            name = await check(flow.hass, user_input)
++        except (RemoteError, aiohttp.ClientError, OSError, ValueError, TimeoutError):
++            errors["base"] = "cannot_connect"
++        else:
++            await flow.async_set_unique_id(f"zeesm:{UUID(user_input['network_id'])}")
++            flow._abort_if_unique_id_configured()
++            return flow.async_create_entry(title=f"zeesm: {name}", data={"zeesm_remote": user_input})
++    return flow.async_show_form(step_id="zeesm", data_schema=schema(), errors=errors)
++
++
++class RemoteOptionsFlow(OptionsFlow):
++    def __init__(self, entry):
++        super().__init__()
++        self._entry = entry
++
++    async def async_step_init(self, user_input=None):
++        settings = {**self._entry.data["zeesm_remote"], **self._entry.options.get("zeesm_remote", {})}
++        errors = {}
++        if user_input is not None:
++            try:
++                if UUID(user_input["network_id"]) != UUID(settings["network_id"]):
++                    raise ValueError("network migration requires explicit identity reconciliation")
++                await check(self.hass, user_input)
++            except (RemoteError, aiohttp.ClientError, OSError, ValueError, TimeoutError):
++                errors["base"] = "cannot_connect"
++            else:
++                return self.async_create_entry(title="", data={"zeesm_remote": {**settings, **user_input}})
++        return self.async_show_form(step_id="init", data_schema=schema(settings), errors=errors)
+--- /dev/null
++++ b/homeassistant/components/zha/remote/model.py
+@@ -0,0 +1,121 @@
++"""Bounded device/entity facades. Zigbee interpretation remains in the daemon."""
++
++from dataclasses import dataclass, fields, replace
++from types import SimpleNamespace
++from typing import Any, Callable
++
++
++@dataclass(frozen=True, slots=True)
++class EntityState:
++    unique_id: str
++    available: bool = False
++    primary: bool = False
++    fallback_name: str | None = None
++    entity_category: str | None = None
++    entity_registry_enabled_default: bool = True
++    translation_key: str | None = None
++    translation_placeholders: dict | None = None
++    device_class: str | None = None
++    state_class: str | None = None
++    unit: str | None = None
++    suggested_display_precision: int | None = None
++    is_on: bool | None = None
++    native_value: float | None = None
++    mode: str = "slider"
++    native_min_value: float = 0
++    native_max_value: float = 254
++    native_step: float = 1
++    native_unit_of_measurement: str | None = None
++    extra_state_attribute_names: tuple = ()
++
++    @property
++    def extra_state_attributes(self):
++        return {}
++
++
++class Entity:
++    """Presentation object consumed by HA's existing ZHA entity wrappers."""
++
++    icon = None
++    entity_description = None
++
++    def __init__(self, gateway, resource: dict, descriptor: dict, unique_id: str):
++        self.gateway = gateway
++        self.resource_id = resource["id"]
++        self.descriptor = descriptor
++        self.PLATFORM = descriptor["domain"]
++        self.identifiers = SimpleNamespace(unique_id=unique_id)
++        self.device_class = descriptor["device_class"]
++        self._listeners: list[Callable] = []
++        self.state = EntityState(
++            unique_id=unique_id,
++            fallback_name=descriptor["role"].replace(":", " "),
++            device_class=self.device_class,
++            state_class="measurement" if self.PLATFORM == "sensor" else None,
++            unit=descriptor["unit"],
++            native_unit_of_measurement=descriptor["unit"],
++        )
++
++    def update(self, resource: dict | None, observation: dict | None, connected: bool):
++        observation = observation or {}
++        available = bool(connected and resource and resource["availability"] == "online"
++                         and resource["zha"]["exposed"] and not observation.get("stale", True))
++        value = observation.get("value") if observation.get("quality") == "known" else None
++        if self.PLATFORM in ("switch", "binary_sensor"):
++            if value is not None and not isinstance(value, bool):
++                raise ValueError("invalid boolean observation")
++            next_state = replace(self.state, available=available, is_on=value)
++        else:
++            if value is not None and (isinstance(value, bool) or not isinstance(value, (int, float))):
++                raise ValueError("invalid numeric observation")
++            next_state = replace(self.state, available=available, native_value=value)
++        diff = {f.name: getattr(next_state, f.name) for f in fields(next_state)
++                if getattr(self.state, f.name) != getattr(next_state, f.name)}
++        self.state = next_state
++        if diff:
++            event = SimpleNamespace(state_diff=diff)
++            for callback in tuple(self._listeners):
++                callback(event)
++
++    def subscribe_state(self, callback: Callable):
++        if len(self._listeners) >= 64:
++            raise ValueError("entity listener budget exhausted")
++        self._listeners.append(callback)
++        callback(SimpleNamespace(state_diff={f.name: getattr(self.state, f.name) for f in fields(self.state)}))
++
++        def unsubscribe():
++            if callback in self._listeners:
++                self._listeners.remove(callback)
++        return unsubscribe
++
++    def disable(self):
++        """HA disabling presentation does not disable a shared physical device."""
++
++    async def async_update(self):
++        return await self.gateway.command(self.descriptor["component_id"], "device.read", {})
++
++    async def async_turn_on(self):
++        return await self.gateway.command(self.descriptor["component_id"], "switch.set", {"on": True})
++
++    async def async_turn_off(self):
++        return await self.gateway.command(self.descriptor["component_id"], "switch.set", {"on": False})
++
++    async def async_set_native_value(self, value: float):
++        if isinstance(value, bool) or not 0 <= value <= 254 or int(value) != value:
++            raise ValueError("level must be an integer from 0 through 254")
++        return await self.gateway.command(self.descriptor["component_id"], "level.set", {"level": int(value)})
++
++
++class Device:
++    def __init__(self, resource: dict):
++        self.resource = resource
++        raw = resource["external_ids"]["ieee"].removeprefix("0x")
++        if len(raw) != 16:
++            raise ValueError("invalid IEEE address")
++        int(raw, 16)
++        self.ieee = ":".join(raw[i:i + 2] for i in range(0, 16, 2))
++
++    @property
++    def device_info(self):
++        return {"ieee": self.ieee, "name": self.resource["name"],
++                "manufacturer": self.resource["manufacturer"], "model": self.resource["model"]}
+--- a/homeassistant/components/zha/services.py
++++ b/homeassistant/components/zha/services.py
+@@ -190,6 +190,9 @@
+ 
+ async def _permit(service: ServiceCall) -> None:
+     """Allow devices to join this network."""
++    from .remote.dispatch import service as remote_service
++    if await remote_service(service):
++        return
+     application_controller = _get_gateway(service).application_controller
+     duration: int = service.data[ATTR_DURATION]
+     ieee: EUI64 | None = service.data.get(ATTR_IEEE)
+@@ -221,6 +224,9 @@
+ 
+ async def _remove(service: ServiceCall) -> None:
+     """Remove a node from the network."""
++    from .remote.dispatch import service as remote_service
++    if await remote_service(service):
++        return
+     zha_gateway = _get_gateway(service)
+     ieee: EUI64 = service.data[ATTR_IEEE]
+     _LOGGER.info("Removing node %s", ieee)
+@@ -229,6 +235,9 @@
+ 
+ async def _set_zigbee_cluster_attributes(service: ServiceCall) -> None:
+     """Set zigbee attribute for cluster on zha entity."""
++    from .remote.dispatch import service as remote_service
++    if await remote_service(service):
++        return
+     zha_gateway = _get_gateway(service)
+     ieee: EUI64 = service.data[ATTR_IEEE]
+     endpoint_id: int = service.data[ATTR_ENDPOINT_ID]
+@@ -277,6 +286,9 @@
+ 
+ async def _issue_zigbee_cluster_command(service: ServiceCall) -> None:
+     """Issue command on zigbee cluster on ZHA entity."""
++    from .remote.dispatch import service as remote_service
++    if await remote_service(service):
++        return
+     zha_gateway = _get_gateway(service)
+     ieee: EUI64 = service.data[ATTR_IEEE]
+     endpoint_id: int = service.data[ATTR_ENDPOINT_ID]
+@@ -332,6 +344,9 @@
+ 
+ async def _issue_zigbee_group_command(service: ServiceCall) -> None:
+     """Issue command on zigbee cluster on a zigbee group."""
++    from .remote.dispatch import service as remote_service
++    if await remote_service(service):
++        return
+     zha_gateway = _get_gateway(service)
+     group_id: int = service.data[ATTR_GROUP]
+     cluster_id: int = service.data[ATTR_CLUSTER_ID]
+@@ -366,6 +381,9 @@
+ 
+ async def _warning_device_squawk(service: ServiceCall) -> None:
+     """Issue the squawk command for an IAS warning device."""
++    from .remote.dispatch import service as remote_service
++    if await remote_service(service):
++        return
+     zha_gateway = _get_gateway(service)
+     ieee: EUI64 = service.data[ATTR_IEEE]
+     mode: int = service.data[ATTR_WARNING_DEVICE_MODE]
+@@ -380,6 +398,9 @@
+ 
+ async def _warning_device_warn(service: ServiceCall) -> None:
+     """Issue the warning command for an IAS warning device."""
++    from .remote.dispatch import service as remote_service
++    if await remote_service(service):
++        return
+     zha_gateway = _get_gateway(service)
+     ieee: EUI64 = service.data[ATTR_IEEE]
+     mode: int = service.data[ATTR_WARNING_DEVICE_MODE]
+--- a/homeassistant/components/zha/strings.json
++++ b/homeassistant/components/zha/strings.json
+@@ -144,6 +144,22 @@
+       "verify_radio": {
+         "description": "The adapter you are using ({name}) is not recommended and support for it may be removed in the future. Please see the Zigbee Home Automation integration's documentation for [a list of recommended adapters]({docs_recommended_adapters_url}).",
+         "title": "Adapter is not recommended"
++      },
++      "user": {
++        "title": "Zigbee gateway",
++        "menu_options": {
++          "choose_serial_port": "Local coordinator",
++          "zeesm": "Remote zeesm gateway"
++        }
++      },
++      "zeesm": {
++        "title": "Connect to zeesm",
++        "description": "Connect to an existing Zigbee network managed by zeesm.",
++        "data": {
++          "url": "Gateway WebSocket URL",
++          "network_id": "zeesm network UUID",
++          "token": "Scoped API token"
++        }
+       }
+     }
+   },
+@@ -2412,7 +2428,12 @@
+       },
+       "init": {
+         "description": "A backup will be performed and ZHA will be stopped. Do you wish to continue?",
+-        "title": "Change ZHA adapter settings"
++        "title": "Change ZHA adapter settings",
++        "data": {
++          "url": "Gateway WebSocket URL",
++          "network_id": "zeesm network UUID",
++          "token": "Scoped API token"
++        }
+       },
+       "intent_migrate": {
+         "description": "Before plugging in your new adapter, your old adapter needs to be reset. An automatic backup will be performed. If you are using a combined Z-Wave and Zigbee adapter like the HUSBZB-1, this will only reset the Zigbee portion.\n\n*Note: if you are migrating from a **ConBee/RaspBee**, make sure it is running firmware `0x26720700` or newer! Otherwise, some devices may not be controllable after migrating until they are power cycled.*\n\nDo you wish to continue?",
+--- a/homeassistant/components/zha/websocket_api.py
++++ b/homeassistant/components/zha/websocket_api.py
+@@ -174,6 +174,9 @@
+     hass: HomeAssistant, connection: ActiveConnection, msg: dict[str, Any]
+ ) -> None:
+     """Permit ZHA zigbee devices."""
++    from .remote.dispatch import websocket as remote_websocket
++    if await remote_websocket(hass, connection, msg):
++        return
+     zha_gateway_proxy = get_zha_gateway_proxy(hass)
+     duration: int = msg[ATTR_DURATION]
+     ieee: EUI64 | None = msg.get(ATTR_IEEE)
+@@ -223,6 +226,9 @@
+     hass: HomeAssistant, connection: ActiveConnection, msg: dict[str, Any]
+ ) -> None:
+     """Get ZHA devices."""
++    from .remote.dispatch import websocket as remote_websocket
++    if await remote_websocket(hass, connection, msg):
++        return
+     zha_gateway_proxy: ZHAGatewayProxy = get_zha_gateway_proxy(hass)
+     devices = [
+         device.zha_device_info for device in zha_gateway_proxy.device_proxies.values()
+@@ -253,6 +259,9 @@
+     hass: HomeAssistant, connection: ActiveConnection, msg: dict[str, Any]
+ ) -> None:
+     """Get ZHA devices that can be grouped."""
++    from .remote.dispatch import websocket as remote_websocket
++    if await remote_websocket(hass, connection, msg):
++        return
+     zha_gateway_proxy = get_zha_gateway_proxy(hass)
+ 
+     devices = [
+@@ -292,6 +301,9 @@
+     hass: HomeAssistant, connection: ActiveConnection, msg: dict[str, Any]
+ ) -> None:
+     """Get ZHA groups."""
++    from .remote.dispatch import websocket as remote_websocket
++    if await remote_websocket(hass, connection, msg):
++        return
+     zha_gateway_proxy = get_zha_gateway_proxy(hass)
+     groups = [group.group_info for group in zha_gateway_proxy.group_proxies.values()]
+     connection.send_result(msg[ID], groups)
+@@ -309,6 +321,9 @@
+     hass: HomeAssistant, connection: ActiveConnection, msg: dict[str, Any]
+ ) -> None:
+     """Get ZHA devices."""
++    from .remote.dispatch import websocket as remote_websocket
++    if await remote_websocket(hass, connection, msg):
++        return
+     zha_gateway_proxy = get_zha_gateway_proxy(hass)
+     ieee: EUI64 = msg[ATTR_IEEE]
+ 
+@@ -336,6 +351,9 @@
+     hass: HomeAssistant, connection: ActiveConnection, msg: dict[str, Any]
+ ) -> None:
+     """Get ZHA group."""
++    from .remote.dispatch import websocket as remote_websocket
++    if await remote_websocket(hass, connection, msg):
++        return
+     zha_gateway_proxy = get_zha_gateway_proxy(hass)
+     group_id: int = msg[GROUP_ID]
+ 
+@@ -367,6 +385,9 @@
+     hass: HomeAssistant, connection: ActiveConnection, msg: dict[str, Any]
+ ) -> None:
+     """Add a new ZHA group."""
++    from .remote.dispatch import websocket as remote_websocket
++    if await remote_websocket(hass, connection, msg):
++        return
+     zha_gateway = get_zha_gateway_proxy(hass)
+     group_name: str = msg[GROUP_NAME]
+     group_id: int | None = msg.get(GROUP_ID)
+@@ -394,6 +415,9 @@
+     hass: HomeAssistant, connection: ActiveConnection, msg: dict[str, Any]
+ ) -> None:
+     """Remove the specified ZHA groups."""
++    from .remote.dispatch import websocket as remote_websocket
++    if await remote_websocket(hass, connection, msg):
++        return
+     zha_gateway = get_zha_gateway_proxy(hass)
+     group_ids: list[int] = msg[GROUP_IDS]
+ 
+@@ -424,6 +448,9 @@
+     hass: HomeAssistant, connection: ActiveConnection, msg: dict[str, Any]
+ ) -> None:
+     """Add members to a ZHA group."""
++    from .remote.dispatch import websocket as remote_websocket
++    if await remote_websocket(hass, connection, msg):
++        return
+     zha_gateway = get_zha_gateway(hass)
+     zha_gateway_proxy = get_zha_gateway_proxy(hass)
+     group_id: int = msg[GROUP_ID]
+@@ -458,6 +485,9 @@
+     hass: HomeAssistant, connection: ActiveConnection, msg: dict[str, Any]
+ ) -> None:
+     """Remove members from a ZHA group."""
++    from .remote.dispatch import websocket as remote_websocket
++    if await remote_websocket(hass, connection, msg):
++        return
+     zha_gateway = get_zha_gateway(hass)
+     zha_gateway_proxy = get_zha_gateway_proxy(hass)
+     group_id: int = msg[GROUP_ID]
+@@ -489,6 +519,9 @@
+     hass: HomeAssistant, connection: ActiveConnection, msg: dict[str, Any]
+ ) -> None:
+     """Reconfigure a ZHA node by its ieee address with a prior re-interview."""
++    from .remote.dispatch import websocket as remote_websocket
++    if await remote_websocket(hass, connection, msg):
++        return
+     zha_gateway = get_zha_gateway(hass)
+     ieee: EUI64 = msg[ATTR_IEEE]
+ 
+@@ -530,6 +563,9 @@
+     hass: HomeAssistant, connection: ActiveConnection, msg: dict[str, Any]
+ ) -> None:
+     """Update the ZHA network topology."""
++    from .remote.dispatch import websocket as remote_websocket
++    if await remote_websocket(hass, connection, msg):
++        return
+     zha_gateway = get_zha_gateway(hass)
+     hass.async_create_task(zha_gateway.application_controller.topology.scan())
+ 
+@@ -546,6 +582,9 @@
+     hass: HomeAssistant, connection: ActiveConnection, msg: dict[str, Any]
+ ) -> None:
+     """Return a list of device clusters."""
++    from .remote.dispatch import websocket as remote_websocket
++    if await remote_websocket(hass, connection, msg):
++        return
+     zha_gateway = get_zha_gateway(hass)
+     ieee: EUI64 = msg[ATTR_IEEE]
+     zha_device = zha_gateway.get_device(ieee)
+@@ -590,6 +629,9 @@
+     hass: HomeAssistant, connection: ActiveConnection, msg: dict[str, Any]
+ ) -> None:
+     """Return a list of cluster attributes."""
++    from .remote.dispatch import websocket as remote_websocket
++    if await remote_websocket(hass, connection, msg):
++        return
+     zha_gateway = get_zha_gateway(hass)
+     ieee: EUI64 = msg[ATTR_IEEE]
+     endpoint_id: int = msg[ATTR_ENDPOINT_ID]
+@@ -635,6 +677,9 @@
+     hass: HomeAssistant, connection: ActiveConnection, msg: dict[str, Any]
+ ) -> None:
+     """Return a list of cluster commands."""
++    from .remote.dispatch import websocket as remote_websocket
++    if await remote_websocket(hass, connection, msg):
++        return
+     from probatio import to_field_list  # noqa: PLC0415
+ 
+     zha_gateway = get_zha_gateway(hass)
+@@ -707,6 +752,9 @@
+     hass: HomeAssistant, connection: ActiveConnection, msg: dict[str, Any]
+ ) -> None:
+     """Read zigbee attribute for cluster on ZHA entity."""
++    from .remote.dispatch import websocket as remote_websocket
++    if await remote_websocket(hass, connection, msg):
++        return
+     zha_gateway = get_zha_gateway(hass)
+     ieee: EUI64 = msg[ATTR_IEEE]
+     endpoint_id: int = msg[ATTR_ENDPOINT_ID]
+@@ -759,6 +807,9 @@
+     hass: HomeAssistant, connection: ActiveConnection, msg: dict[str, Any]
+ ) -> None:
+     """Directly bind devices."""
++    from .remote.dispatch import websocket as remote_websocket
++    if await remote_websocket(hass, connection, msg):
++        return
+     zha_gateway_proxy = get_zha_gateway_proxy(hass)
+     source_ieee: EUI64 = msg[ATTR_IEEE]
+     source_device = zha_gateway_proxy.device_proxies.get(source_ieee)
+@@ -794,6 +845,9 @@
+     hass: HomeAssistant, connection: ActiveConnection, msg: dict[str, Any]
+ ) -> None:
+     """Directly bind devices."""
++    from .remote.dispatch import websocket as remote_websocket
++    if await remote_websocket(hass, connection, msg):
++        return
+     zha_gateway = get_zha_gateway(hass)
+     source_ieee: EUI64 = msg[ATTR_SOURCE_IEEE]
+     target_ieee: EUI64 = msg[ATTR_TARGET_IEEE]
+@@ -823,6 +877,9 @@
+     hass: HomeAssistant, connection: ActiveConnection, msg: dict[str, Any]
+ ) -> None:
+     """Remove a direct binding between devices."""
++    from .remote.dispatch import websocket as remote_websocket
++    if await remote_websocket(hass, connection, msg):
++        return
+     zha_gateway = get_zha_gateway(hass)
+     source_ieee: EUI64 = msg[ATTR_SOURCE_IEEE]
+     target_ieee: EUI64 = msg[ATTR_TARGET_IEEE]
+@@ -855,6 +912,9 @@
+     hass: HomeAssistant, connection: ActiveConnection, msg: dict[str, Any]
+ ) -> None:
+     """Directly bind a device to a group."""
++    from .remote.dispatch import websocket as remote_websocket
++    if await remote_websocket(hass, connection, msg):
++        return
+     zha_gateway = get_zha_gateway(hass)
+     source_ieee: EUI64 = msg[ATTR_SOURCE_IEEE]
+     group_id: int = msg[GROUP_ID]
+@@ -881,6 +941,9 @@
+     hass: HomeAssistant, connection: ActiveConnection, msg: dict[str, Any]
+ ) -> None:
+     """Unbind a device from a group."""
++    from .remote.dispatch import websocket as remote_websocket
++    if await remote_websocket(hass, connection, msg):
++        return
+     zha_gateway = get_zha_gateway(hass)
+     source_ieee: EUI64 = msg[ATTR_SOURCE_IEEE]
+     group_id: int = msg[GROUP_ID]
+@@ -946,6 +1009,9 @@
+     hass: HomeAssistant, connection: ActiveConnection, msg: dict[str, Any]
+ ) -> None:
+     """Get ZHA configuration."""
++    from .remote.dispatch import websocket as remote_websocket
++    if await remote_websocket(hass, connection, msg):
++        return
+     config_entry: ConfigEntry = get_config_entry(hass)
+     from probatio import to_field_list  # noqa: PLC0415
+ 
+@@ -991,6 +1057,9 @@
+     hass: HomeAssistant, connection: ActiveConnection, msg: dict[str, Any]
+ ) -> None:
+     """Update the ZHA configuration."""
++    from .remote.dispatch import websocket as remote_websocket
++    if await remote_websocket(hass, connection, msg):
++        return
+     config_entry: ConfigEntry = get_config_entry(hass)
+     options = config_entry.options
+     data_to_save = {**options, CUSTOM_CONFIGURATION: msg["data"]}
+@@ -1035,6 +1104,9 @@
+     hass: HomeAssistant, connection: ActiveConnection, msg: dict[str, Any]
+ ) -> None:
+     """Get ZHA network settings."""
++    from .remote.dispatch import websocket as remote_websocket
++    if await remote_websocket(hass, connection, msg):
++        return
+     backup = async_get_active_network_settings(hass)
+     zha_gateway = get_zha_gateway(hass)
+     config_entry: ConfigEntry = get_config_entry(hass)
+@@ -1055,6 +1127,9 @@
+     hass: HomeAssistant, connection: ActiveConnection, msg: dict[str, Any]
+ ) -> None:
+     """Get ZHA network settings."""
++    from .remote.dispatch import websocket as remote_websocket
++    if await remote_websocket(hass, connection, msg):
++        return
+     zha_gateway = get_zha_gateway(hass)
+     application_controller = zha_gateway.application_controller
+ 
+@@ -1073,6 +1148,9 @@
+     hass: HomeAssistant, connection: ActiveConnection, msg: dict[str, Any]
+ ) -> None:
+     """Create a ZHA network backup."""
++    from .remote.dispatch import websocket as remote_websocket
++    if await remote_websocket(hass, connection, msg):
++        return
+     zha_gateway = get_zha_gateway(hass)
+     application_controller = zha_gateway.application_controller
+ 
+@@ -1100,6 +1178,9 @@
+     hass: HomeAssistant, connection: ActiveConnection, msg: dict[str, Any]
+ ) -> None:
+     """Restore a ZHA network backup."""
++    from .remote.dispatch import websocket as remote_websocket
++    if await remote_websocket(hass, connection, msg):
++        return
+     zha_gateway = get_zha_gateway(hass)
+     application_controller = zha_gateway.application_controller
+     backup = msg["backup"]
+@@ -1132,6 +1213,9 @@
+     hass: HomeAssistant, connection: ActiveConnection, msg: dict[str, Any]
+ ) -> None:
+     """Migrate the Zigbee network to a new channel."""
++    from .remote.dispatch import websocket as remote_websocket
++    if await remote_websocket(hass, connection, msg):
++        return
+     new_channel = cast(Literal["auto"] | int, msg[ATTR_NEW_CHANNEL])
+     await async_change_channel(hass, new_channel=new_channel)
+     connection.send_result(msg[ID])

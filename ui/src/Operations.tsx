@@ -1,0 +1,7 @@
+import type {Json} from './api';
+import OperationEvidence from './OperationEvidence';
+import {t, formatDate} from './i18n';
+import {statusLabel} from './labels';
+export default function Operations({items}: {items: Json[]}) {
+  return <section class="panel"><p>{t('Accepted commands are tracked separately from observed device state. Up to {count} recent operations are shown.', {count: 250})}</p><div class="table-scroll" tabIndex={0} role="region" aria-label={t('Operation history')}><table><thead><tr><th scope="col">{t('Action')}</th><th scope="col">{t('Outcome')}</th><th scope="col">{t('Updated')}</th><th scope="col">{t('Evidence')}</th></tr></thead><tbody>{items.slice().sort((a, b) => b.updated_at.localeCompare(a.updated_at)).map(operation => <tr key={operation.operation_id}><td>{operation.action}</td><td><span class={`badge ${operation.status === 'succeeded' ? 'success' : ''}`}>{statusLabel(operation.status)}</span>{operation.progress && ['queued', 'running'].includes(operation.status) && <p>{operation.progress.stage.replaceAll('_', ' ')} · {operation.progress.completed}/{operation.progress.total}</p>}{operation.error && <p class="error">{operation.error.message}</p>}</td><td>{formatDate(operation.updated_at, 'time')}</td><td><OperationEvidence items={operation.evidence}/></td></tr>)}</tbody></table></div>{!items.length && <p class="empty">{t('No operations yet.')}</p>}</section>;
+}

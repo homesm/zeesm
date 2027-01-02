@@ -1,0 +1,28 @@
+# Reproducible release builder: pinned Rust toolchain, musl targets, the Windows x86-64 target and
+# zig as the C cross-compiler/linker for bundled SQLite and ring. No gateway runtime dependency.
+# The toolchain variable selects the image's Rust 1.99.1 (the one rust-toolchain.toml pins) directly,
+# so rustup does not add rust-toolchain.toml's rustfmt in every build container.
+FROM rust:1.99-bookworm
+ARG ZIG_VERSION=0.13.0
+# 0.24.1 drops the linker option --fix-cortex-a53-843419, which Rust 1.99 passes for ARM 64-bit
+# and zig's linker does not take.
+ARG CARGO_ZIGBUILD_VERSION=0.24.1
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends python3 xz-utils dpkg-dev zstd \
+ && rm -rf /var/lib/apt/lists/*
+ENV RUSTUP_TOOLCHAIN=1.99.1
+RUN rustup toolchain install 1.99.1 --profile minimal \
+ && rustup target add --toolchain 1.99.1 x86_64-unknown-linux-musl aarch64-unknown-linux-musl armv7-unknown-linux-musleabihf \
+      riscv64gc-unknown-linux-musl
+RUN curl -fsSL "https://ziglang.org/download/${ZIG_VERSION}/zig-linux-x86_64-${ZIG_VERSION}.tar.xz" -o /tmp/zig.tar.xz \
+ && mkdir /opt/zig && tar -xJf /tmp/zig.tar.xz -C /opt/zig --strip-components=1 && rm /tmp/zig.tar.xz \
+ && ln -s /opt/zig/zig /usr/local/bin/zig
+RUN cargo install --locked --version "${CARGO_ZIGBUILD_VERSION}" cargo-zigbuild
+# Windows builds link with zig's MinGW runtime (docs/building.md#windows-build); Clippy checks them.
+# rustc needs MinGW's dlltool for crates that declare their Windows imports inline (raw-dylib).
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends binutils-mingw-w64-x86-64 \
+ && rm -rf /var/lib/apt/lists/* \
+ && rustup target add --toolchain 1.99.1 x86_64-pc-windows-gnu \
+ && rustup component add --toolchain 1.99.1 clippy
+WORKDIR /buildsrc

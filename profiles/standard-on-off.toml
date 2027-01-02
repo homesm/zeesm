@@ -1,0 +1,30 @@
+schema_version = 1
+id = "standard.on_off"
+version = "1.1.0"
+runtime_api = 1
+vendor = "Zigbee standard"
+model = "On/off endpoint"
+description = "Conservative standard On/Off server mapping. Emulator tested; physical compatibility unverified."
+[[matches]]
+endpoint = 1
+input_clusters = [6]
+[[components]]
+key = "output"
+capabilities = ["zeesm.switch@1"]
+[[mappings]]
+component = "output"
+capability = "zeesm.switch@1"
+primitive = "zcl.on_off"
+endpoint = 1
+cluster = 6
+attribute = 0
+[[setup]]
+kind = "bind"
+component = "output"
+cluster = 6
+[[setup]]
+kind = "report"
+component = "output"
+property = "on"
+minimum_interval_s = 0
+maximum_interval_s = 3600
